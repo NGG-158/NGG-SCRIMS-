@@ -63,11 +63,6 @@
       background: #10b981;
     }
   </style>
-  <meta name="theme-color" content="#10b981" />
-  <meta name="description" content="Competitive esports tournament and scrims hub with instant slot registration, auto-UPI payment, and direct WhatsApp confirmation." />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
@@ -101,6 +96,11 @@
         <button id="btnAdminPanel" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-xs sm:text-sm border border-slate-700 transition">
           <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
           <span class="hidden sm:inline">Admin Panel</span>
+        </button>
+
+        <button id="btnPlayerProfile" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold text-xs sm:text-sm border border-slate-700/80 transition">
+          <i data-lucide="user-circle" class="w-4 h-4 text-cyan-400"></i>
+          <span id="playerProfileLabel">Player Login</span>
         </button>
 
         <button id="btnAdminAuth" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold text-xs sm:text-sm border border-slate-700/80 transition">
@@ -217,8 +217,14 @@
         <span>&bull;</span>
         <span>Only Admin can create or manage tournaments</span>
       </div>
-      <div class="flex items-center gap-3">
-        <span>Data stored locally with JSON backup &amp; restore</span>
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" data-policy="privacy" class="hover:text-emerald-400 transition">Privacy Policy</button>
+        <span>&bull;</span>
+        <button type="button" data-policy="terms" class="hover:text-emerald-400 transition">Terms &amp; Conditions</button>
+        <span>&bull;</span>
+        <button type="button" data-policy="refund" class="hover:text-emerald-400 transition">Refund Policy</button>
+        <span>&bull;</span>
+        <button type="button" data-policy="fairplay" class="hover:text-emerald-400 transition">Fair Play Policy</button>
       </div>
     </div>
   </footer>
@@ -260,6 +266,12 @@
           Unlock Admin Controls
         </button>
       </form>
+      <div id="googleLoginDivider" class="mt-4 pt-4 border-t border-slate-800 space-y-2">
+        <button id="btnGoogleSignIn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm flex items-center justify-center gap-2 transition">
+          <i data-lucide="log-in" class="w-4 h-4 text-emerald-600"></i>
+          <span>Continue with Google</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -633,6 +645,155 @@
     </div>
   </div>
 
+  <!-- 7. Player Profile & Menu Modal -->
+  <div id="modalProfile" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6 shadow-2xl my-auto space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-white">Player Profile &amp; Menu</h2>
+        <button type="button" data-close="modalProfile" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- User Card -->
+      <div class="p-4 rounded-2xl bg-slate-900/95 border border-slate-800 text-center space-y-3">
+        <div id="profAvatar" class="w-16 h-16 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 font-black text-xl flex items-center justify-center mx-auto border-2 border-amber-400">
+          NG
+        </div>
+        <div>
+          <div id="profName" class="text-base font-extrabold text-white">Guest Player</div>
+          <div id="profEmail" class="text-xs text-slate-400">Sign in with Google to sync your profile</div>
+        </div>
+        <div id="profGoogleBtnWrap">
+          <button id="btnProfGoogleLogin" type="button" class="w-full py-2 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs flex items-center justify-center gap-2 transition">
+            <i data-lucide="log-in" class="w-4 h-4 text-emerald-600"></i>
+            <span>Sign in with Google</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800 text-xs">
+          <div><div id="profPlayed" class="text-base font-extrabold text-white">0</div><div class="text-[10px] text-slate-400">Matches Played</div></div>
+          <div><div id="profWon" class="text-base font-extrabold text-emerald-400">0</div><div class="text-[10px] text-slate-400">Matches Won</div></div>
+          <div><div id="profWinnings" class="text-base font-extrabold text-amber-300">₹0</div><div class="text-[10px] text-slate-400">Total Winnings</div></div>
+        </div>
+      </div>
+
+      <!-- Menu List -->
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 divide-y divide-slate-800 text-sm">
+        <div class="px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i data-lucide="bell" class="w-4 h-4 text-amber-400"></i>
+            <span class="font-medium text-slate-200">Notifications</span>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="toggleNotif" type="checkbox" checked class="sr-only peer" />
+            <div class="w-9 h-5 bg-slate-700 peer-checked:bg-amber-400 rounded-full after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+          </label>
+        </div>
+
+        <button id="btnOpenMatchHistory" type="button" class="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-800/60 transition text-left">
+          <div class="flex items-center gap-3"><i data-lucide="history" class="w-4 h-4 text-cyan-400"></i><span class="font-medium text-slate-200">Match History</span></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+        </button>
+
+        <button id="btnOpenReferEarn" type="button" class="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-800/60 transition text-left">
+          <div class="flex items-center gap-3"><i data-lucide="user-plus" class="w-4 h-4 text-amber-400"></i><span class="font-medium text-slate-200">Refer &amp; Earn</span></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+        </button>
+
+        <button id="btnContactUs" type="button" class="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-800/60 transition text-left">
+          <div class="flex items-center gap-3"><i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i><span class="font-medium text-slate-200">Contact Us (WhatsApp)</span></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+        </button>
+
+        <button type="button" data-policy="privacy" class="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-800/60 transition text-left">
+          <div class="flex items-center gap-3"><i data-lucide="shield" class="w-4 h-4 text-amber-400"></i><span class="font-medium text-slate-200">Privacy Policy</span></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+        </button>
+
+        <button type="button" data-policy="terms" class="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-800/60 transition text-left">
+          <div class="flex items-center gap-3"><i data-lucide="file-text" class="w-4 h-4 text-amber-400"></i><span class="font-medium text-slate-200">Terms and Conditions</span></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+        </button>
+
+        <button type="button" data-policy="refund" class="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-800/60 transition text-left">
+          <div class="flex items-center gap-3"><i data-lucide="refresh-cw" class="w-4 h-4 text-amber-400"></i><span class="font-medium text-slate-200">Refund and Cancellation</span></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+        </button>
+
+        <button type="button" data-policy="fairplay" class="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-800/60 transition text-left">
+          <div class="flex items-center gap-3"><i data-lucide="badge-check" class="w-4 h-4 text-amber-400"></i><span class="font-medium text-slate-200">Fair Play Policy</span></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+        </button>
+
+        <button id="btnProfLogout" type="button" class="hidden w-full px-4 py-3 items-center gap-3 text-rose-400 hover:bg-rose-500/10 transition text-left font-bold">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Match History Modal -->
+  <div id="modalMatchHistory" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-card rounded-2xl w-full max-w-lg p-6 shadow-2xl my-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="history" class="w-5 h-5 text-cyan-400"></i>
+          <h2 class="text-lg font-bold text-white">Match History</h2>
+        </div>
+        <button type="button" data-close="modalMatchHistory" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="matchHistoryList" class="max-h-80 overflow-y-auto space-y-2.5 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- 8B. Refer & Earn Modal -->
+  <div id="modalReferEarn" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6 shadow-2xl my-auto space-y-4 text-center">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="user-plus" class="w-5 h-5 text-amber-400"></i>
+          <h2 class="text-lg font-bold text-white">Refer &amp; Earn</h2>
+        </div>
+        <button type="button" data-close="modalReferEarn" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Invite your squad &amp; friends to join <strong>NGG Scrims</strong>! Share your referral code below when they register for paid or free scrims.
+      </p>
+      <div class="p-4 rounded-xl bg-slate-900 border border-amber-500/30 space-y-2">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Your Referral Code</div>
+        <div id="referCodeText" class="text-xl font-black tracking-widest text-amber-300 select-all">NGG-SQUAD</div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="btnCopyReferCode" type="button" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-4 h-4 text-cyan-400"></i>
+          <span>Copy Code</span>
+        </button>
+        <button id="btnShareReferWa" type="button" class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="share-2" class="w-4 h-4"></i>
+          <span>Share WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Policy & Legal Modal -->
+  <div id="modalPolicy" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-card rounded-2xl w-full max-w-lg p-6 shadow-2xl my-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="policyTitle" class="text-lg font-extrabold text-white">Policy</h2>
+        <button type="button" data-close="modalPolicy" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="policyBody" class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-xs sm:text-sm text-slate-300 whitespace-pre-line leading-relaxed max-h-80 overflow-y-auto"></div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 border border-emerald-500/40 text-sm text-white shadow-2xl">
     <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0"></i>
@@ -733,8 +894,10 @@
         ]
       };
 
+      const ADMIN_EMAIL = 'madhadpratik14@gmail.com';
       let state = loadState();
       let isAdmin = false;
+      let currentUser = null;
       let failedAttempts = 0;
       let lockoutUntil = 0;
       let idleTimer = null;
@@ -1535,6 +1698,7 @@
           players,
           utr,
           notes,
+          userEmail: currentUser ? currentUser.email : '',
           createdAt: new Date().toISOString()
         };
 
@@ -1767,16 +1931,210 @@
         showToast('Registrations CSV exported!');
       });
 
+      const POLICIES = {
+        privacy: {
+          title: 'Privacy Policy — NGG Scrims',
+          body: '1. Information We Collect: When you register for a tournament or sign in with Google, NGG Scrims collects your name, email address, team name, in-game IDs (UID), and WhatsApp number solely to manage tournament slots and prize distribution.\n\n2. How We Use Your Data: Your registration details are shared directly with the NGG Scrims Admin via WhatsApp and stored in our secure tournament database.\n\n3. Data Protection: We never sell, rent, or share your personal phone number or email with third-party advertisers.\n\n4. Contact: For data removal requests, contact the NGG Scrims Admin via WhatsApp from the Contact Us menu.'
+        },
+        terms: {
+          title: 'Terms and Conditions — NGG Scrims',
+          body: '1. Eligibility: Players must use valid in-game accounts and follow all tournament rules set by NGG Scrims.\n\n2. Registration: A slot is confirmed only after submitting accurate team details (and completing entry payment for paid scrims).\n\n3. Room ID & Password: Room credentials are shared 10–15 minutes before match start. Sharing room details with unregistered players leads to immediate disqualification.\n\n4. Admin Decision: The NGG Scrims Admin reserves the right to verify screenshots, pause matches, or disqualify rule-breakers. Admin decisions are final.'
+        },
+        refund: {
+          title: 'Refund and Cancellation Policy',
+          body: '1. Cancelled Tournaments: If NGG Scrims cancels a paid tournament due to technical or server issues, 100% of the entry fee is refunded via UPI within 24–48 hours.\n\n2. No-Show Policy: If a registered team fails to join the custom room before the match starts, no refund will be issued.\n\n3. Disqualification: Teams disqualified for cheating, teaming, or using emulators in mobile-only lobbies are not eligible for refunds.\n\n4. Duplicate Payment: Accidental double payments are refunded after verifying the UTR ID on WhatsApp.'
+        },
+        fairplay: {
+          title: 'Fair Play Policy — Anti-Cheat Rules',
+          body: '1. Zero Tolerance for Cheating: Aimbot, wallhacks, ESP, GFX config exploits, scripts, or modified game files result in a permanent ban from all NGG Scrims events.\n\n2. Device Rules: Mobile-only tournaments strictly prohibit emulators, iPads/tablets (unless specified), and external triggers.\n\n3. No Teaming or Stream Sniping: Teaming with rival squads or stream sniping is strictly prohibited.\n\n4. Proof Requirement: Winners must submit end-match result screenshots on WhatsApp when requested by the Admin.'
+        }
+      };
+
+      function updateProfileUI() {
+        const nameEl = document.getElementById('profName');
+        const emailEl = document.getElementById('profEmail');
+        const avatarEl = document.getElementById('profAvatar');
+        const btnWrap = document.getElementById('profGoogleBtnWrap');
+        const logoutBtn = document.getElementById('btnProfLogout');
+        const headerLabel = document.getElementById('playerProfileLabel');
+
+        if (currentUser) {
+          const displayName = currentUser.displayName || currentUser.email.split('@')[0];
+          nameEl.textContent = displayName;
+          emailEl.textContent = currentUser.email;
+          const initials = displayName.slice(0, 2).toUpperCase();
+          avatarEl.textContent = initials;
+          headerLabel.textContent = displayName.split(' ')[0];
+          btnWrap.classList.add('hidden');
+          logoutBtn.classList.remove('hidden');
+          logoutBtn.classList.add('flex');
+        } else {
+          nameEl.textContent = 'Guest Player';
+          emailEl.textContent = 'Sign in with Google to sync your profile';
+          avatarEl.textContent = 'NG';
+          headerLabel.textContent = 'Player Login';
+          btnWrap.classList.remove('hidden');
+          logoutBtn.classList.add('hidden');
+          logoutBtn.classList.remove('flex');
+        }
+
+        const myRegs = currentUser
+          ? state.registrations.filter(r => r.userEmail === currentUser.email || r.captainName === currentUser.displayName)
+          : state.registrations;
+        document.getElementById('profPlayed').textContent = myRegs.length;
+        const completedCount = myRegs.filter(r => {
+          const t = state.tournaments.find(x => x.id === r.tournamentId);
+          return t && t.status === 'COMPLETED';
+        }).length;
+        document.getElementById('profWon').textContent = completedCount > 0 ? 'Check Logs' : '0';
+        document.getElementById('profWinnings').textContent = '₹0';
+      }
+
+      async function handleGoogleLogin() {
+        if (!fbAuth || typeof firebase === 'undefined') {
+          showToast('Firebase Google Sign-In requires live Firebase setup.');
+          return;
+        }
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          const result = await fbAuth.signInWithPopup(provider);
+          currentUser = result.user;
+          if (currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+            isAdmin = true;
+            resetIdleTimer();
+            showToast('Welcome Admin! Full controls unlocked.');
+          } else {
+            isAdmin = false;
+            showToast('Signed in as ' + (currentUser.displayName || currentUser.email));
+          }
+          closeModal('modalAdminLogin');
+          updateProfileUI();
+          renderAll();
+        } catch (err) {
+          if (err && err.code === 'auth/popup-blocked') {
+            try {
+              const provider = new firebase.auth.GoogleAuthProvider();
+              await fbAuth.signInWithRedirect(provider);
+            } catch (e2) {
+              showToast(e2.message || 'Google Sign-In failed.');
+            }
+          } else {
+            showToast((err && err.message) || 'Google Sign-In cancelled.');
+          }
+        }
+      }
+
+      if (fbAuth) {
+        fbAuth.onAuthStateChanged((user) => {
+          currentUser = user || null;
+          if (currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+            isAdmin = true;
+            resetIdleTimer();
+          }
+          updateProfileUI();
+          renderAll();
+        });
+      }
+
+      document.getElementById('btnPlayerProfile').addEventListener('click', () => {
+        updateProfileUI();
+        openModal('modalProfile');
+        lucide.createIcons();
+      });
+
+      document.getElementById('btnGoogleSignIn').addEventListener('click', handleGoogleLogin);
+      document.getElementById('btnProfGoogleLogin').addEventListener('click', handleGoogleLogin);
+
+      document.getElementById('btnProfLogout').addEventListener('click', () => {
+        if (fbAuth) { try { fbAuth.signOut(); } catch (e) {} }
+        currentUser = null;
+        isAdmin = false;
+        updateProfileUI();
+        renderAll();
+        closeModal('modalProfile');
+        showToast('Signed out.');
+      });
+
+      document.getElementById('btnOpenMatchHistory').addEventListener('click', () => {
+        closeModal('modalProfile');
+        const listEl = document.getElementById('matchHistoryList');
+        const regs = currentUser
+          ? state.registrations.filter(r => !r.userEmail || r.userEmail === currentUser.email)
+          : state.registrations;
+
+        if (regs.length === 0) {
+          listEl.innerHTML = '<div class="text-xs text-slate-400 p-6 text-center rounded-xl bg-slate-900 border border-slate-800">No match history yet. Register for a tournament to see it here!</div>';
+        } else {
+          listEl.innerHTML = regs.slice().reverse().map(r => {
+            const t = state.tournaments.find(x => x.id === r.tournamentId);
+            return `
+              <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm text-white">${escapeHtml(t ? t.title : 'Tournament')}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400">${escapeHtml(t ? t.status : 'SAVED')}</span>
+                </div>
+                <div class="text-xs text-slate-300">Team: <strong>${escapeHtml(r.teamName)}</strong> &bull; Slot #${r.slotNumber}</div>
+                <div class="text-[11px] text-slate-400">${escapeHtml(t ? t.date : '')} &bull; ID: ${escapeHtml(r.id)}</div>
+              </div>
+            `;
+          }).join('');
+        }
+        openModal('modalMatchHistory');
+        lucide.createIcons();
+      });
+
+      function getReferCode() {
+        if (currentUser && currentUser.email) {
+          const clean = currentUser.email.split('@')[0].replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 6);
+          return 'NGG-' + (clean || 'PLAYER');
+        }
+        return 'NGG-SQUAD';
+      }
+
+      document.getElementById('btnOpenReferEarn').addEventListener('click', () => {
+        closeModal('modalProfile');
+        document.getElementById('referCodeText').textContent = getReferCode();
+        openModal('modalReferEarn');
+        lucide.createIcons();
+      });
+
+      document.getElementById('btnCopyReferCode').addEventListener('click', () => {
+        const code = getReferCode();
+        if (navigator.clipboard) navigator.clipboard.writeText(code);
+        showToast('Referral code copied: ' + code);
+      });
+
+      document.getElementById('btnShareReferWa').addEventListener('click', () => {
+        const code = getReferCode();
+        const url = window.location.href;
+        const msg = encodeURIComponent(`Join me on NGG Scrims for daily BGMI, Free Fire & Valorant tournaments! Use my referral code ${code} at ${url}`);
+        window.open(`https://wa.me/?text=${msg}`, '_blank');
+      });
+
+      document.getElementById('btnContactUs').addEventListener('click', () => {
+        const wa = cleanPhone(state.adminWhatsapp);
+        const url = wa ? `https://wa.me/${wa}?text=${encodeURIComponent('Hi NGG Scrims Admin, I need help!')}` : 'https://wa.me/';
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      document.addEventListener('click', (e) => {
+        const pBtn = e.target.closest('[data-policy]');
+        if (!pBtn) return;
+        const p = POLICIES[pBtn.dataset.policy];
+        if (!p) return;
+        document.getElementById('policyTitle').textContent = p.title;
+        document.getElementById('policyBody').textContent = p.body;
+        openModal('modalPolicy');
+      });
+
+      document.getElementById('toggleNotif').addEventListener('change', (e) => {
+        showToast(e.target.checked ? 'Match notifications enabled!' : 'Notifications muted.');
+      });
+
       // Initial render
+      updateProfileUI();
       renderAll();
     })();
-  </script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
-      });
-    }
   </script>
 </body>
 </html>
