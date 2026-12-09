@@ -64,7 +64,7 @@
   <!-- Announcement Strip -->
   <div class="bg-zinc-900/70 border-b border-zinc-800/60 py-1.5 px-4 text-center text-[11px] font-medium text-zinc-300" id="announcementBar">
     <span class="inline-block w-2 h-2 rounded-full bg-red-500 mr-1.5 animate-pulse"></span>
-    <span>Daily Scrims Live &bull; Instant Slot Registration &amp; Room ID in My Match</span>
+    <span id="announcementText">Daily Scrims Live &bull; Instant Slot Registration &amp; Room ID in My Match</span>
   </div>
 
   <!-- Main Content Container -->
@@ -94,6 +94,21 @@
             <button type="button" data-nav="ranking" class="py-2.5 px-4 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-bold text-xs sm:text-sm border border-zinc-700 transition">
               Team ranking
             </button>
+          </div>
+
+          <div class="mt-5 grid grid-cols-3 gap-2 w-full max-w-sm pt-4 border-t border-zinc-800/80">
+            <div class="rounded-2xl bg-zinc-950/70 border border-zinc-800/80 p-2.5">
+              <div id="heroStatScrims" class="text-base font-black text-white">0</div>
+              <div class="text-[10px] text-zinc-400 font-semibold">Active Scrims</div>
+            </div>
+            <div class="rounded-2xl bg-zinc-950/70 border border-zinc-800/80 p-2.5">
+              <div id="heroStatTeams" class="text-base font-black text-red-400">0</div>
+              <div class="text-[10px] text-zinc-400 font-semibold">Teams Joined</div>
+            </div>
+            <div class="rounded-2xl bg-zinc-950/70 border border-zinc-800/80 p-2.5">
+              <div class="text-base font-black text-emerald-400">24/7</div>
+              <div class="text-[10px] text-zinc-400 font-semibold">WhatsApp Help</div>
+            </div>
           </div>
 
         </div>
@@ -200,14 +215,17 @@
 
     <!-- ==================== TAB 2: SCRIMS ==================== -->
     <section id="tab-scrims" class="tab-view hidden space-y-4">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-2">
         <h2 class="text-2xl font-black tracking-tight">Scrims</h2>
-        <select id="filterGame" class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-200 focus:outline-none">
-          <option value="ALL">All Games</option>
-          <option value="Free Fire">Free Fire</option>
-          <option value="BGMI">BGMI</option>
-          <option value="Valorant">Valorant</option>
-        </select>
+        <div class="flex items-center gap-2">
+          <button id="btnOpenPoints" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">Point System</button>
+          <select id="filterGame" class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-200 focus:outline-none">
+            <option value="ALL">All Games</option>
+            <option value="Free Fire">Free Fire</option>
+            <option value="BGMI">BGMI</option>
+            <option value="Valorant">Valorant</option>
+          </select>
+        </div>
       </div>
 
       <div class="flex items-center gap-2">
@@ -363,6 +381,10 @@
       <!-- PLAYER & POLICIES -->
       <div class="space-y-1">
         <div class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 px-2 pb-1">ACCOUNT &amp; POLICIES</div>
+        <button id="btnDrawerSquad" type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-zinc-900 text-xs font-semibold text-left">
+          <span class="flex items-center gap-2.5"><i data-lucide="users" class="w-4 h-4 text-red-400"></i>My Saved Squad (Auto-Fill)</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-zinc-500"></i>
+        </button>
         <button id="btnDrawerHistory" type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-zinc-900 text-xs font-semibold text-left">
           <span class="flex items-center gap-2.5"><i data-lucide="history" class="w-4 h-4 text-cyan-400"></i>Match History</span>
           <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-zinc-500"></i>
@@ -613,6 +635,10 @@
               <label class="block text-[11px] text-zinc-400 mb-1">Admin WhatsApp (with 91)</label>
               <input id="setWa" type="text" placeholder="919876543210" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
             </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] text-zinc-400 mb-1">Top Announcement Banner Text</label>
+              <input id="setAnnouncement" type="text" placeholder="Daily Scrims Live..." class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
+            </div>
             <div>
               <label class="block text-[11px] text-zinc-400 mb-1">Admin UPI ID</label>
               <input id="setUpi" type="text" placeholder="name@upi" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white" />
@@ -690,6 +716,122 @@
     </div>
   </div>
 
+  <!-- ==================== TEAM TRIALS MODAL ==================== -->
+  <div id="modalTrials" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="w-full max-w-lg rounded-3xl bg-zinc-900 border border-zinc-800 p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-red-400">NGG ROSTER TRYOUTS</div>
+          <h2 class="text-lg font-black">Team Trials Application</h2>
+        </div>
+        <button type="button" data-close="modalTrials" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="formTrials" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">In-Game Name (IGN) *</label>
+            <input id="trialIgn" type="text" required placeholder="e.g. NGG_PRATIK" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-red-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">In-Game UID *</label>
+            <input id="trialUid" type="text" required placeholder="Player UID" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-red-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Game *</label>
+            <select id="trialGame" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100">
+              <option value="Free Fire">Free Fire</option>
+              <option value="BGMI">BGMI</option>
+              <option value="Valorant">Valorant</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Primary Role *</label>
+            <select id="trialRole" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100">
+              <option value="Rusher / Assaulter">Rusher / Assaulter</option>
+              <option value="IGL (In-Game Leader)">IGL (In-Game Leader)</option>
+              <option value="Sniper / Marksman">Sniper / Marksman</option>
+              <option value="Support / Grenadier">Support / Grenadier</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Device &amp; FPS *</label>
+            <input id="trialDevice" type="text" required placeholder="e.g. iQOO / 90 FPS" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-red-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Your WhatsApp Number *</label>
+            <input id="trialPhone" type="tel" required placeholder="10-digit number" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-red-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Experience / Achievements</label>
+          <textarea id="trialExp" rows="2" placeholder="Past scrims, K/D, tournament experience..." class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-red-500"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Send Trial Application on WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIM DETAILS MODAL ==================== -->
+  <div id="modalScrimDetails" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="w-full max-w-lg rounded-3xl bg-zinc-900 border border-zinc-800 p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <div id="detGame" class="text-[10px] font-bold uppercase tracking-widest text-red-400"></div>
+          <h2 id="detTitle" class="text-lg font-black"></h2>
+        </div>
+        <button type="button" data-close="modalScrimDetails" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="detBody" class="space-y-2.5 text-xs text-zinc-300"></div>
+      <button id="btnDetRegister" type="button" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition">Register Squad Now</button>
+    </div>
+  </div>
+
+  <!-- ==================== SAVED SQUAD MODAL ==================== -->
+  <div id="modalSquad" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="w-full max-w-md rounded-3xl bg-zinc-900 border border-zinc-800 p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-black">My Saved Squad</h2>
+          <p class="text-xs text-zinc-400">Save once — auto-fills every scrim registration in 1 tap!</p>
+        </div>
+        <button type="button" data-close="modalSquad" class="p-1.5 rounded-lg text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="formSaveSquad" class="space-y-3">
+        <input id="sqTeam" type="text" required placeholder="Team / Squad Name" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white" />
+        <input id="sqCap" type="text" required placeholder="Captain IGN" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white" />
+        <input id="sqWa" type="tel" required placeholder="WhatsApp Number" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white" />
+        <input id="sqUid" type="text" required placeholder="Captain UID" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white" />
+        <textarea id="sqRoster" rows="2" placeholder="Player 1, Player 2, Player 3, Player 4" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm">Save Squad Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== POINT SYSTEM MODAL ==================== -->
+  <div id="modalPoints" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="w-full max-w-md rounded-3xl bg-zinc-900 border border-zinc-800 p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-black">NGG Scoring &amp; Point System</h2>
+        <button type="button" data-close="modalPoints" class="p-1.5 rounded-lg text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex justify-between"><span class="font-bold text-amber-300">#1 Booyah / Chicken Dinner</span><span class="font-black">12 Pts</span></div>
+        <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex justify-between"><span>#2 Runner Up</span><span class="font-bold">9 Pts</span></div>
+        <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex justify-between"><span>#3 Third Place</span><span class="font-bold">8 Pts</span></div>
+        <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex justify-between"><span>#4 – #5</span><span class="font-bold">7 – 6 Pts</span></div>
+        <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex justify-between"><span>Each Elimination / Kill</span><span class="font-black text-red-400">+1 Pt</span></div>
+      </div>
+      <p class="text-[11px] text-zinc-400">Clash Squad: Win = +3 Pts, MVP Bonus = +1 Pt. Points update live on the Ranking tab.</p>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-zinc-800 border border-zinc-700 text-white text-xs font-bold shadow-xl"></div>
 
@@ -719,7 +861,7 @@
       const STORAGE_KEY = 'ngg_scrims_v2_state';
       const defaultState = {
         settings: {
-          whatsapp: '', upi: '', qrDataUrl: '',
+          whatsapp: '919426673024', upi: '', qrDataUrl: '',
           discord: 'https://discord.com', instagram: 'https://instagram.com',
           youtube: 'https://youtube.com', whatsappChannel: 'https://whatsapp.com'
         },
@@ -785,6 +927,7 @@
       let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || JSON.parse(JSON.stringify(defaultState));
       if (!state.feed) state.feed = defaultState.feed;
       if (!state.rankings) state.rankings = [];
+      if (!state.settings || !state.settings.whatsapp) { state.settings = { ...defaultState.settings, ...(state.settings || {}), whatsapp: '919426673024' }; }
 
       let currentUser = null;
       let isAdmin = false;
@@ -827,7 +970,33 @@
             if (Array.isArray(d.feed)) state.feed = d.feed;
             if (Array.isArray(d.rankings)) state.rankings = d.rankings;
             saveStateLocal();
-            renderAll();
+      
+      document.getElementById('btnOpenPoints').addEventListener('click', () => openModal('modalPoints'));
+      document.getElementById('btnDrawerSquad').addEventListener('click', () => {
+        closeDrawer();
+        const sq = JSON.parse(localStorage.getItem('ngg_saved_squad') || 'null');
+        if (sq) {
+          document.getElementById('sqTeam').value = sq.team || '';
+          document.getElementById('sqCap').value = sq.cap || '';
+          document.getElementById('sqWa').value = sq.wa || '';
+          document.getElementById('sqUid').value = sq.uid || '';
+          document.getElementById('sqRoster').value = sq.roster || '';
+        }
+        openModal('modalSquad');
+      });
+      document.getElementById('formSaveSquad').addEventListener('submit', (e) => {
+        e.preventDefault();
+        localStorage.setItem('ngg_saved_squad', JSON.stringify({
+          team: document.getElementById('sqTeam').value.trim(),
+          cap: document.getElementById('sqCap').value.trim(),
+          wa: document.getElementById('sqWa').value.trim(),
+          uid: document.getElementById('sqUid').value.trim(),
+          roster: document.getElementById('sqRoster').value.trim()
+        }));
+        closeModal('modalSquad');
+        showToast('Squad saved for 1-Tap Auto-Fill!');
+      });
+      renderAll();
           }
         });
         fbDb.collection('ngg_scrims_regs').onSnapshot((snap) => {
@@ -1078,11 +1247,19 @@
                 <i data-lucide="trophy" class="w-3.5 h-3.5 shrink-0"></i>
                 <span>${escapeHtml(t.map)}</span>
               </div>
-              <div class="flex items-center justify-between pt-1">
-                <span class="text-xs text-zinc-400 font-semibold">${regCount} / ${escapeHtml(t.slots)} teams</span>
-                <button type="button" data-reg-id="${escapeHtml(t.id)}" ${isFull ? 'disabled' : ''} class="px-4 py-1.5 rounded-full ${isFull ? 'bg-zinc-800 text-zinc-500' : 'bg-red-600 hover:bg-red-500 text-white'} text-xs font-bold transition">
-                  ${isFull ? 'Full' : 'Register >'}
-                </button>
+              <div class="space-y-1.5 pt-1">
+                <div class="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                  <div class="h-full rounded-full ${isFull ? 'bg-zinc-500' : 'bg-gradient-to-r from-red-600 to-amber-400'}" style="width:${Math.min(100, Math.round((regCount / Math.max(1, Number(t.slots))) * 100))}%"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-xs text-zinc-400 font-semibold">${regCount} / ${escapeHtml(t.slots)} teams</span>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-det-id="${escapeHtml(t.id)}" class="px-3 py-1.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold transition">Details</button>
+                    <button type="button" data-reg-id="${escapeHtml(t.id)}" ${isFull ? 'disabled' : ''} class="px-4 py-1.5 rounded-full ${isFull ? 'bg-zinc-800 text-zinc-500' : 'bg-red-600 hover:bg-red-500 text-white'} text-xs font-bold transition">
+                      ${isFull ? 'Full' : 'Register >'}
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1115,6 +1292,13 @@
         document.querySelectorAll('[data-reg-id]').forEach(btn => {
           btn.addEventListener('click', () => openRegisterModal(btn.getAttribute('data-reg-id')));
         });
+        document.querySelectorAll('[data-det-id]').forEach(btn => {
+          btn.addEventListener('click', () => openDetailsModal(btn.getAttribute('data-det-id')));
+        });
+        const hs = document.getElementById('heroStatScrims');
+        const ht = document.getElementById('heroStatTeams');
+        if (hs) hs.textContent = state.tournaments.length;
+        if (ht) ht.textContent = state.registrations.length;
       }
 
       document.querySelectorAll('.day-pill').forEach(btn => {
@@ -1138,7 +1322,14 @@
         document.getElementById('regTournamentId').value = t.id;
         document.getElementById('regModalTitle').textContent = t.title;
         document.getElementById('regModalSub').textContent = `${t.game} • ${t.date}`;
-        if (currentUser && currentUser.displayName) {
+        const savedSq = JSON.parse(localStorage.getItem('ngg_saved_squad') || 'null');
+        if (savedSq) {
+          document.getElementById('regTeamName').value = savedSq.team || '';
+          document.getElementById('regCaptainName').value = savedSq.cap || (currentUser && currentUser.displayName) || '';
+          document.getElementById('regWhatsapp').value = savedSq.wa || '';
+          document.getElementById('regUid').value = savedSq.uid || '';
+          document.getElementById('regRoster').value = savedSq.roster || '';
+        } else if (currentUser && currentUser.displayName) {
           document.getElementById('regCaptainName').value = currentUser.displayName;
         }
         const isFree = !t.fee || t.fee === '0' || t.fee.toLowerCase() === 'free';
@@ -1220,8 +1411,17 @@
               <span class="text-[10px] text-zinc-400">${escapeHtml(f.time)}</span>
             </div>
             <p class="text-xs text-zinc-300 leading-relaxed">${escapeHtml(f.body)}</p>
+            <div class="pt-1 flex items-center gap-2">
+              <button type="button" data-like-feed="${escapeHtml(f.id)}" class="px-3 py-1 rounded-full bg-zinc-950 border border-zinc-800 hover:border-red-500/40 text-[11px] font-bold text-zinc-300 flex items-center gap-1">
+                <span>&#128293;</span> <span>${f.likes || 0}</span>
+              </button>
+            </div>
           </div>
         `).join('');
+        el.querySelectorAll('[data-like-feed]').forEach(b => b.addEventListener('click', () => {
+          const item = state.feed.find(x => x.id === b.getAttribute('data-like-feed'));
+          if (item) { item.likes = (item.likes || 0) + 1; saveStateLocal(); renderFeed(); }
+        }));
       }
 
       function renderRanking() {
@@ -1298,7 +1498,7 @@
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400">Slot #${r.slotNumber}</span>
               </div>
               <div class="text-xs text-zinc-400">Team: <strong class="text-zinc-200">${escapeHtml(r.teamName)}</strong> &bull; ${escapeHtml(t ? t.date : '')}</div>
-              ${t && t.roomId ? `<div class="p-2.5 rounded-xl bg-zinc-950 border border-emerald-500/30 text-xs text-emerald-300 font-mono">Room ID: <strong>${escapeHtml(t.roomId)}</strong> &bull; Pass: <strong>${escapeHtml(t.roomPass || '—')}</strong></div>` : '<div class="text-[11px] text-zinc-500">Room ID &amp; Password will appear here 15 min before match.</div>'}
+              ${t && t.roomId ? `<div class="p-3 rounded-xl bg-zinc-950 border border-emerald-500/30 flex items-center justify-between gap-2 text-xs text-emerald-300 font-mono"><div>ID: <strong>${escapeHtml(t.roomId)}</strong> &bull; Pass: <strong>${escapeHtml(t.roomPass || '—')}</strong></div><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('${escapeHtml(t.roomId)}');showToast('Room ID copied!');" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-sans font-bold text-[10px]">Copy ID</button></div>` : '<div class="text-[11px] text-zinc-500">Room ID &amp; Password will appear here 15 min before match.</div>'}
             </div>`;
         }).join('');
       }
@@ -1350,8 +1550,9 @@
 
         document.getElementById('adminRegList').innerHTML = state.registrations.length
           ? state.registrations.slice().reverse().map(r => `
-              <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs flex justify-between">
+              <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs flex items-center justify-between gap-2">
                 <div><strong>${escapeHtml(r.teamName)}</strong> (Slot #${r.slotNumber})<div class="text-zinc-400">Cap: ${escapeHtml(r.captainName)} • WA: ${escapeHtml(r.whatsapp)} ${r.utr ? '• UTR: ' + escapeHtml(r.utr) : ''}</div></div>
+                <a href="https://wa.me/${escapeHtml((r.whatsapp || '').replace(/\D/g,''))}?text=${encodeURIComponent('Hi ' + r.captainName + ', your slot #' + r.slotNumber + ' for ' + r.teamName + ' is CONFIRMED on NGG SCRIMS!')}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px] shrink-0">Notify WA</a>
               </div>`).join('')
           : '<div class="text-xs text-zinc-500">No registrations yet.</div>';
 
@@ -1361,6 +1562,7 @@
         document.getElementById('setInsta').value = state.settings.instagram || '';
         document.getElementById('setYt').value = state.settings.youtube || '';
         document.getElementById('setWaChan').value = state.settings.whatsappChannel || '';
+        document.getElementById('setAnnouncement').value = state.settings.announcement || '';
       }
 
       document.getElementById('formAddTournament').addEventListener('submit', (e) => {
@@ -1427,6 +1629,7 @@
         state.settings.instagram = document.getElementById('setInsta').value.trim();
         state.settings.youtube = document.getElementById('setYt').value.trim();
         state.settings.whatsappChannel = document.getElementById('setWaChan').value.trim();
+        state.settings.announcement = document.getElementById('setAnnouncement').value.trim();
         const qrInput = document.getElementById('setQrFile');
         if (qrInput.files && qrInput.files[0]) {
           const reader = new FileReader();
@@ -1499,8 +1702,8 @@
       });
 
       document.getElementById('btnDrawerContact').addEventListener('click', () => {
-        const wa = (state.settings.whatsapp || '').replace(/\D/g, '');
-        window.open(wa ? `https://wa.me/${wa}?text=Hello%20NGG%20Scrims%20Admin` : 'https://wa.me/?text=Hello%20NGG%20Scrims', '_blank');
+        const wa = (state.settings.whatsapp || '919426673024').replace(/\D/g, '');
+        window.open(`https://wa.me/${wa}?text=${encodeURIComponent('Hello NGG Scrims Admin, I need help!')}`, '_blank');
       });
 
       document.getElementById('btnDrawerGuide').addEventListener('click', () => {
@@ -1514,10 +1717,51 @@
         document.getElementById('policyBody').innerHTML = '<p>NGG SCRIMS is an independent competitive esports arena hosting daily Free Fire, BGMI, and Valorant scrims with transparent rankings and instant WhatsApp support.</p>';
         openModal('modalPolicy');
       });
+      function openDetailsModal(tid) {
+        const t = state.tournaments.find(x => x.id === tid);
+        if (!t) return;
+        const regCount = state.registrations.filter(r => r.tournamentId === t.id).length;
+        document.getElementById('detGame').textContent = 'NGG SCRIMS • ' + t.game;
+        document.getElementById('detTitle').textContent = t.title;
+        document.getElementById('detBody').innerHTML = `
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800"><div class="text-zinc-400">Schedule</div><div class="font-bold text-white mt-0.5">${escapeHtml(t.date)}</div></div>
+            <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800"><div class="text-zinc-400">Mode</div><div class="font-bold text-white mt-0.5">${escapeHtml(t.mode)}</div></div>
+            <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800"><div class="text-zinc-400">Prize / Reward</div><div class="font-bold text-amber-300 mt-0.5">${escapeHtml(t.prize)}</div></div>
+            <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800"><div class="text-zinc-400">Entry Fee</div><div class="font-bold text-emerald-400 mt-0.5">${!t.fee || t.fee === '0' ? 'FREE' : '₹' + escapeHtml(t.fee)}</div></div>
+          </div>
+          <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+            <div class="font-bold text-white mb-1">Match Rules &amp; Info</div>
+            <p class="text-zinc-400">${escapeHtml(t.map)} • Slots: ${regCount}/${t.slots}. Join 15 mins before match start. No hacks or teaming allowed (Fair Play Policy applies).</p>
+          </div>`;
+        const btn = document.getElementById('btnDetRegister');
+        btn.onclick = () => { closeModal('modalScrimDetails'); openRegisterModal(t.id); };
+        openModal('modalScrimDetails');
+      }
+
       document.getElementById('btnTeamTrials').addEventListener('click', () => {
-        const wa = (state.settings.whatsapp || '').replace(/\D/g, '');
-        const msg = encodeURIComponent('Hi NGG Scrims Admin, I want to apply for Team Trials!\nIGN:\nUID:\nRole:\nDevice:');
-        window.open(wa ? `https://wa.me/${wa}?text=${msg}` : `https://wa.me/?text=${msg}`, '_blank');
+        if (currentUser && currentUser.displayName) {
+          document.getElementById('trialIgn').value = currentUser.displayName;
+        }
+        openModal('modalTrials');
+      });
+
+      document.getElementById('formTrials').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const wa = (state.settings.whatsapp || '919426673024').replace(/\D/g, '');
+        const msg = encodeURIComponent(
+          `*NGG SCRIMS TEAM TRIALS*\n` +
+          `IGN: ${document.getElementById('trialIgn').value.trim()}\n` +
+          `UID: ${document.getElementById('trialUid').value.trim()}\n` +
+          `Game: ${document.getElementById('trialGame').value}\n` +
+          `Role: ${document.getElementById('trialRole').value}\n` +
+          `Device: ${document.getElementById('trialDevice').value.trim()}\n` +
+          `WhatsApp: ${document.getElementById('trialPhone').value.trim()}\n` +
+          `Experience: ${document.getElementById('trialExp').value.trim() || 'N/A'}`
+        );
+        closeModal('modalTrials');
+        showToast('Opening WhatsApp to send Trial Application...');
+        window.open(`https://wa.me/${wa}?text=${msg}`, '_blank');
       });
 
       document.getElementById('btnExportCsv').addEventListener('click', () => {
@@ -1554,6 +1798,8 @@
 
       function syncSocialLinks() {
         const s = state.settings;
+        const ann = document.getElementById('announcementText');
+        if (ann && s.announcement) ann.textContent = s.announcement;
         ['linkDiscordCard', 'drawerDiscord'].forEach(id => document.getElementById(id).href = s.discord || '#');
         ['linkInstaCard', 'drawerInsta'].forEach(id => document.getElementById(id).href = s.instagram || '#');
         ['linkYtCard', 'drawerYt'].forEach(id => document.getElementById(id).href = s.youtube || '#');
