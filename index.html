@@ -6,6 +6,9 @@
   <title>NGG Scrims — Esports Tournament Hub</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -61,7 +64,7 @@
     }
   </style>
   <meta name="theme-color" content="#10b981" />
-  <meta name="description" content="Competitive esports tournament and scrims hub with instant slot registration and direct WhatsApp confirmation." />
+  <meta name="description" content="Competitive esports tournament and scrims hub with instant slot registration, auto-UPI payment, and direct WhatsApp confirmation." />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -241,10 +244,14 @@
       </div>
 
       <form id="formAdminLogin" class="space-y-4">
+        <div id="firebaseEmailWrap" class="hidden">
+          <label for="adminEmailInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Admin Email (Firebase Auth)</label>
+          <input id="adminEmailInput" type="email" placeholder="admin@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
         <div>
-          <label for="adminPinInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Enter Admin PIN</label>
-          <input id="adminPinInput" type="password" required placeholder="Enter PIN..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500" />
-          <p class="text-[11px] text-slate-400 mt-1.5">Default PIN: <code class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 font-mono">NGG2026</code> (change anytime in Admin Panel)</p>
+          <label id="adminPinLabel" for="adminPinInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Enter Admin PIN</label>
+          <input id="adminPinInput" type="password" required placeholder="Enter PIN or Password..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500" />
+          <p id="adminLoginHint" class="text-[11px] text-slate-400 mt-1.5">Default PIN: <code class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400 font-mono">NGG2026</code> (or Firebase Password when connected)</p>
         </div>
         <div id="loginErrorMsg" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2">
           Incorrect Admin PIN. Please try again.
@@ -311,8 +318,13 @@
           </div>
 
           <div>
-            <label for="tournEntry" class="block text-xs font-semibold text-slate-300 mb-1">Entry Fee *</label>
+            <label for="tournEntry" class="block text-xs font-semibold text-slate-300 mb-1">Entry Fee Label *</label>
             <input id="tournEntry" type="text" required placeholder="e.g. Free or ₹50 / Team" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div>
+            <label for="tournEntryAmount" class="block text-xs font-semibold text-slate-300 mb-1">Paid Amount in ₹ (0 = Free)</label>
+            <input id="tournEntryAmount" type="number" min="0" value="0" placeholder="e.g. 50" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500" />
           </div>
 
           <div>
@@ -384,7 +396,42 @@
 
           <div class="sm:col-span-2">
             <label for="regNotes" class="block text-xs font-semibold text-slate-300 mb-1">Discord Tag / Extra Notes (Optional)</label>
-            <input id="regNotes" type="text" placeholder="e.g. Substitute available, paid via UPI" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500" />
+            <input id="regNotes" type="text" placeholder="e.g. Substitute available" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <!-- Paid Scrim Auto UPI & QR Payment Box -->
+        <div id="regUpiBox" class="hidden p-4 rounded-xl bg-amber-500/10 border border-amber-500/35 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="indian-rupee" class="w-4 h-4 text-amber-400"></i>
+              <span class="text-xs sm:text-sm font-extrabold text-amber-300">Paid Scrim Entry: <span id="regUpiAmountLabel">₹0</span></span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">UPI Payment</span>
+          </div>
+
+          <div id="regQrContainer" class="hidden flex-col items-center justify-center p-3 rounded-xl bg-white">
+            <img id="regQrImage" src="" alt="Admin UPI QR Code" class="w-44 h-44 object-contain" />
+            <span class="text-[11px] font-bold text-slate-800 mt-1.5">Scan with GPay / PhonePe / Paytm</span>
+          </div>
+
+          <div id="regUpiIdRow" class="hidden flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800 text-xs">
+            <span class="text-slate-300 truncate">UPI ID: <strong id="regUpiIdText" class="text-emerald-400"></strong></span>
+            <button id="btnCopyUpiId" type="button" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold shrink-0 transition">Copy UPI</button>
+          </div>
+
+          <a id="btnLaunchUpi" href="upi://pay" class="hidden w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm items-center justify-center gap-2 transition shadow-lg shadow-amber-500/20">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+            <span id="btnLaunchUpiLabel">Open UPI App &amp; Pay</span>
+          </a>
+
+          <div id="regUpiNotSetNote" class="hidden text-[11px] text-amber-200/90">
+            Admin has not added a UPI ID or QR code yet. Submit the form to coordinate payment on WhatsApp.
+          </div>
+
+          <div>
+            <label for="regUtr" class="block text-xs font-semibold text-slate-300 mb-1">UPI Transaction / UTR ID (After Paying)</label>
+            <input id="regUtr" type="text" placeholder="e.g. 432198765432 (Optional)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-amber-400" />
           </div>
         </div>
 
@@ -415,6 +462,10 @@
           <a id="btnOpenWhatsappDirect" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
             <span>Send on WhatsApp</span>
+          </a>
+          <a id="btnSuccessPayUpi" href="upi://pay" class="hidden py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm items-center justify-center gap-2 transition">
+            <i data-lucide="indian-rupee" class="w-4 h-4"></i>
+            <span>Pay via UPI</span>
           </a>
           <button id="btnCopyRegText" type="button" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm flex items-center justify-center gap-2 transition">
             <i data-lucide="copy" class="w-4 h-4"></i>
@@ -477,7 +528,7 @@
 
       <!-- Tabs -->
       <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-3 mb-5">
-        <button type="button" data-admin-tab="settings" class="admin-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950">WhatsApp &amp; PIN</button>
+        <button type="button" data-admin-tab="settings" class="admin-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950">WhatsApp, UPI &amp; PIN</button>
         <button type="button" data-admin-tab="backup" class="admin-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">Backup &amp; Restore</button>
         <button type="button" data-admin-tab="registrations" class="admin-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">All Registrations</button>
       </div>
@@ -489,6 +540,28 @@
             <label for="settingWaNumber" class="block text-sm font-bold text-white">Admin WhatsApp Number (with Country Code)</label>
             <p class="text-xs text-slate-400">All player registration forms will open directly in a chat to this WhatsApp number (e.g. <code class="text-emerald-400">919876543210</code> for India +91).</p>
             <input id="settingWaNumber" type="tel" placeholder="e.g. 919876543210" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
+            <label for="settingUpiId" class="block text-sm font-bold text-white">Admin UPI ID (For Paid Scrims)</label>
+            <p class="text-xs text-slate-400">When a tournament has a Paid Entry (&gt; ₹0), players get an automatic button to open their UPI app and pay directly to this UPI ID.</p>
+            <input id="settingUpiId" type="text" placeholder="e.g. yourname@okicici or 9876543210@ybl" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
+            <label for="settingQrFile" class="block text-sm font-bold text-white">Upload Payment QR Code Image</label>
+            <p class="text-xs text-slate-400">Players registering for Paid Scrims will automatically see your QR code to scan and pay.</p>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="cursor-pointer px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold border border-slate-700 inline-flex items-center gap-2 transition">
+                <i data-lucide="qr-code" class="w-4 h-4 text-amber-400"></i>
+                <span>Choose QR Image</span>
+                <input id="settingQrFile" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="btnRemoveQr" type="button" class="hidden px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold border border-rose-500/30 transition">Remove QR</button>
+            </div>
+            <div id="adminQrPreviewWrap" class="hidden pt-2">
+              <img id="adminQrPreview" src="" alt="Saved QR Preview" class="w-32 h-32 object-contain rounded-xl bg-white p-1.5 border border-slate-700" />
+            </div>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
@@ -570,9 +643,36 @@
     (function () {
       const STORAGE_KEY = 'ngg_scrims_app_v1';
 
+      // PASTE YOUR FIREBASE CONFIG HERE TO ENABLE LIVE CLOUD SYNC + SERVER AUTH:
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyDqtGPYkqyVGt1nxL6L4GhxWV2Qx1Uh13o",
+        authDomain: "ngg-scrims-c858f.firebaseapp.com",
+        projectId: "ngg-scrims-c858f",
+        storageBucket: "ngg-scrims-c858f.firebasestorage.app",
+        messagingSenderId: "644039265968",
+        appId: "1:644039265968:web:923c96e39b330908797575",
+        measurementId: "G-8K63XQWXHC"
+      };
+
+      const isFirebaseConfigured = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId && typeof firebase !== 'undefined');
+      let fbAuth = null;
+      let fbDb = null;
+      if (isFirebaseConfigured) {
+        try {
+          if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+          fbAuth = firebase.auth();
+          fbDb = firebase.firestore();
+        } catch (err) {
+          console.warn('Firebase init error:', err);
+        }
+      }
+
+      const DEFAULT_PIN_HASH = '79ea7b9cf8f01703a266cd1a6787258c7b6a666a2648d57fc25b1f5c6f054dea';
       const DEFAULT_STATE = {
-        adminPin: 'NGG2026',
+        adminPinHash: DEFAULT_PIN_HASH,
         adminWhatsapp: '',
+        adminUpi: '',
+        adminQrCode: '',
         lastBackupAt: null,
         tournaments: [
           {
@@ -584,6 +684,7 @@
             map: 'Erangel + Miramar',
             prize: '₹2,500 Prize Pool',
             entry: 'Free Entry',
+            entryAmount: 0,
             maxSlots: 25,
             status: 'OPEN',
             rules: '1. Mobile devices only (no emulators or iPads).\n2. Join custom room 10 minutes before match time.\n3. No teaming, hacking, or stream sniping.\n4. Screenshot of results required for prize claim.'
@@ -597,6 +698,7 @@
             map: 'Bermuda + Purgatory',
             prize: '₹1,500 + MVP Bonus',
             entry: '₹50 / Squad',
+            entryAmount: 50,
             maxSlots: 12,
             status: 'OPEN',
             rules: '1. Level 40+ accounts only.\n2. Character skills enabled.\n3. Room ID & Password shared 15 mins before start on WhatsApp.'
@@ -610,6 +712,7 @@
             map: 'Ascent / Haven (BO1)',
             prize: '₹5,000',
             entry: '₹200 / Team',
+            entryAmount: 200,
             maxSlots: 16,
             status: 'LIVE',
             rules: '1. Mumbai server.\n2. Standard competitive ruleset.\n3. All 5 players must check in 15 mins prior.'
@@ -632,6 +735,36 @@
 
       let state = loadState();
       let isAdmin = false;
+      let failedAttempts = 0;
+      let lockoutUntil = 0;
+      let idleTimer = null;
+
+      async function hashPin(pin) {
+        const raw = String(pin || '') + '::ngg_salt_v1';
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Fallback deterministic hash for non-HTTPS file:// previews
+        let h = 2166136261;
+        for (let i = 0; i < raw.length; i++) {
+          h ^= raw.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'fb_' + (h >>> 0).toString(16);
+      }
+
+      function resetIdleTimer() {
+        clearTimeout(idleTimer);
+        if (isAdmin) {
+          idleTimer = setTimeout(() => {
+            isAdmin = false;
+            renderAll();
+            showToast('Admin session locked after 15 mins of inactivity.');
+          }, 15 * 60 * 1000);
+        }
+      }
+      ['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, resetIdleTimer, { passive: true }));
       let currentFilter = 'ALL';
       let currentGame = 'ALL';
       let searchQuery = '';
@@ -646,8 +779,10 @@
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.tournaments) && Array.isArray(parsed.registrations)) {
               return {
-                adminPin: parsed.adminPin || 'NGG2026',
+                adminPinHash: parsed.adminPinHash || DEFAULT_PIN_HASH,
                 adminWhatsapp: parsed.adminWhatsapp || '',
+                adminUpi: parsed.adminUpi || '',
+                adminQrCode: parsed.adminQrCode || '',
                 lastBackupAt: parsed.lastBackupAt || null,
                 tournaments: parsed.tournaments,
                 registrations: parsed.registrations
@@ -666,6 +801,32 @@
         } catch (e) {
           // Ignore storage errors
         }
+        if (fbDb && isAdmin) {
+          fbDb.collection('ngg_scrims').doc('public_data').set({
+            tournaments: state.tournaments,
+            adminWhatsapp: state.adminWhatsapp,
+            adminUpi: state.adminUpi,
+            adminQrCode: state.adminQrCode,
+            updatedAt: new Date().toISOString()
+          }).catch(() => {});
+        }
+      }
+
+      if (fbDb) {
+        fbDb.collection('ngg_scrims').doc('public_data').onSnapshot((doc) => {
+          if (doc.exists) {
+            const d = doc.data();
+            if (Array.isArray(d.tournaments)) state.tournaments = d.tournaments;
+            if (typeof d.adminWhatsapp === 'string') state.adminWhatsapp = d.adminWhatsapp;
+            if (typeof d.adminUpi === 'string') state.adminUpi = d.adminUpi;
+            if (typeof d.adminQrCode === 'string') state.adminQrCode = d.adminQrCode;
+            renderAll();
+          }
+        });
+        fbDb.collection('ngg_scrims_regs').onSnapshot((snap) => {
+          state.registrations = snap.docs.map(doc => doc.data());
+          renderAll();
+        });
       }
 
       function showToast(msg) {
@@ -696,6 +857,21 @@
 
       function cleanPhone(num) {
         return String(num || '').replace(/[^\d]/g, '');
+      }
+
+      function getEntryAmount(t) {
+        if (!t) return 0;
+        if (typeof t.entryAmount === 'number' && t.entryAmount > 0) return t.entryAmount;
+        if (/free/i.test(t.entry || '')) return 0;
+        const m = String(t.entry || '').match(/\d+/);
+        return m ? parseInt(m[0], 10) : 0;
+      }
+
+      function buildUpiUrl(t, amount) {
+        const pa = encodeURIComponent(state.adminUpi.trim());
+        const pn = encodeURIComponent('NGG Scrims');
+        const tn = encodeURIComponent(t ? t.title : 'NGG Scrims Entry');
+        return `upi://pay?pa=${pa}&pn=${pn}&am=${amount}&cu=INR&tn=${tn}`;
       }
 
       function getRegistrationsFor(tournId) {
@@ -884,6 +1060,7 @@
         document.getElementById('tournamentFormTitle').textContent = 'Create New Tournament';
         document.getElementById('formTournament').reset();
         document.getElementById('tournId').value = '';
+        document.getElementById('tournEntryAmount').value = 0;
         document.getElementById('tournSlots').value = 25;
         openModal('modalTournamentForm');
       }
@@ -901,6 +1078,7 @@
         document.getElementById('tournMap').value = t.map || '';
         document.getElementById('tournPrize').value = t.prize;
         document.getElementById('tournEntry').value = t.entry;
+        document.getElementById('tournEntryAmount').value = getEntryAmount(t);
         document.getElementById('tournSlots').value = t.maxSlots;
         document.getElementById('tournStatus').value = t.status;
         document.getElementById('tournRules').value = t.rules || '';
@@ -930,7 +1108,62 @@
           <span>&bull;</span>
           <span><strong>Slots Left:</strong> ${t.maxSlots - regs.length}</span>
         `;
+
+        const amount = getEntryAmount(t);
+        const upiBox = document.getElementById('regUpiBox');
+        const qrContainer = document.getElementById('regQrContainer');
+        const qrImg = document.getElementById('regQrImage');
+        const upiRow = document.getElementById('regUpiIdRow');
+        const upiText = document.getElementById('regUpiIdText');
+        const launchBtn = document.getElementById('btnLaunchUpi');
+        const launchLabel = document.getElementById('btnLaunchUpiLabel');
+        const notSetNote = document.getElementById('regUpiNotSetNote');
+
+        if (amount > 0) {
+          upiBox.classList.remove('hidden');
+          document.getElementById('regUpiAmountLabel').textContent = '₹' + amount;
+
+          if (state.adminQrCode) {
+            qrImg.src = state.adminQrCode;
+            qrContainer.classList.remove('hidden');
+            qrContainer.classList.add('flex');
+          } else {
+            qrContainer.classList.add('hidden');
+            qrContainer.classList.remove('flex');
+          }
+
+          if (state.adminUpi) {
+            upiText.textContent = state.adminUpi;
+            upiRow.classList.remove('hidden');
+            upiRow.classList.add('flex');
+            const upiUrl = buildUpiUrl(t, amount);
+            launchBtn.href = upiUrl;
+            launchLabel.textContent = 'Open UPI App & Pay ₹' + amount;
+            launchBtn.classList.remove('hidden');
+            launchBtn.classList.add('flex');
+            notSetNote.classList.add('hidden');
+          } else {
+            upiRow.classList.add('hidden');
+            upiRow.classList.remove('flex');
+            launchBtn.classList.add('hidden');
+            launchBtn.classList.remove('flex');
+            notSetNote.classList.toggle('hidden', Boolean(state.adminQrCode));
+          }
+        } else {
+          upiBox.classList.add('hidden');
+        }
+
         openModal('modalRegister');
+        lucide.createIcons();
+
+        // If paid scrim and Admin UPI is configured, automatically trigger UPI intent
+        if (amount > 0 && state.adminUpi) {
+          setTimeout(() => {
+            try {
+              window.location.href = buildUpiUrl(t, amount);
+            } catch (err) {}
+          }, 350);
+        }
       }
 
       function openDetailsModal(id) {
@@ -999,10 +1232,26 @@
         lucide.createIcons();
       }
 
+      function renderAdminQrPreview() {
+        const wrap = document.getElementById('adminQrPreviewWrap');
+        const img = document.getElementById('adminQrPreview');
+        const rmBtn = document.getElementById('btnRemoveQr');
+        if (state.adminQrCode) {
+          img.src = state.adminQrCode;
+          wrap.classList.remove('hidden');
+          rmBtn.classList.remove('hidden');
+        } else {
+          wrap.classList.add('hidden');
+          rmBtn.classList.add('hidden');
+        }
+      }
+
       function openAdminPanelModal(initialTab) {
         if (!isAdmin) return;
         document.getElementById('settingWaNumber').value = state.adminWhatsapp || '';
+        document.getElementById('settingUpiId').value = state.adminUpi || '';
         document.getElementById('settingNewPin').value = '';
+        renderAdminQrPreview();
         document.getElementById('lastBackupText').textContent = state.lastBackupAt
           ? 'Last exported: ' + new Date(state.lastBackupAt).toLocaleString()
           : 'Last exported: Never';
@@ -1089,25 +1338,74 @@
       document.getElementById('btnAdminAuth').addEventListener('click', () => {
         if (isAdmin) {
           isAdmin = false;
+          if (fbAuth) { try { fbAuth.signOut(); } catch (e) {} }
           renderAll();
           showToast('Logged out of Admin mode.');
         } else {
           document.getElementById('formAdminLogin').reset();
           document.getElementById('loginErrorMsg').classList.add('hidden');
+          if (fbAuth) {
+            document.getElementById('firebaseEmailWrap').classList.remove('hidden');
+            document.getElementById('adminEmailInput').required = true;
+            document.getElementById('adminPinLabel').textContent = 'Admin Password (Firebase)';
+            document.getElementById('adminLoginHint').textContent = 'Sign in with your Firebase Admin email & password.';
+          } else {
+            document.getElementById('firebaseEmailWrap').classList.add('hidden');
+            document.getElementById('adminEmailInput').required = false;
+            document.getElementById('adminPinLabel').textContent = 'Enter Admin PIN';
+          }
           openModal('modalAdminLogin');
         }
       });
 
-      document.getElementById('formAdminLogin').addEventListener('submit', (e) => {
+      document.getElementById('formAdminLogin').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const errEl = document.getElementById('loginErrorMsg');
+        const now = Date.now();
+        if (now < lockoutUntil) {
+          const secs = Math.ceil((lockoutUntil - now) / 1000);
+          errEl.textContent = `Too many wrong attempts. Try again in ${secs}s.`;
+          errEl.classList.remove('hidden');
+          return;
+        }
         const pin = document.getElementById('adminPinInput').value.trim();
-        if (pin === state.adminPin) {
+        if (fbAuth) {
+          const email = document.getElementById('adminEmailInput').value.trim();
+          try {
+            await fbAuth.signInWithEmailAndPassword(email, pin);
+            failedAttempts = 0;
+            lockoutUntil = 0;
+            isAdmin = true;
+            resetIdleTimer();
+            closeModal('modalAdminLogin');
+            renderAll();
+            showToast('Firebase Admin signed in!');
+          } catch (authErr) {
+            failedAttempts += 1;
+            errEl.textContent = authErr.message || 'Invalid Firebase credentials.';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+        const enteredHash = await hashPin(pin);
+        if (enteredHash === state.adminPinHash) {
+          failedAttempts = 0;
+          lockoutUntil = 0;
           isAdmin = true;
+          resetIdleTimer();
           closeModal('modalAdminLogin');
           renderAll();
-          showToast('Admin mode unlocked!');
+          showToast('Admin mode unlocked (Secured Session)!');
         } else {
-          document.getElementById('loginErrorMsg').classList.remove('hidden');
+          failedAttempts += 1;
+          if (failedAttempts >= 5) {
+            lockoutUntil = Date.now() + 60000;
+            failedAttempts = 0;
+            errEl.textContent = '5 wrong attempts. Locked for 60 seconds.';
+          } else {
+            errEl.textContent = `Incorrect PIN (${5 - failedAttempts} attempts left).`;
+          }
+          errEl.classList.remove('hidden');
         }
       });
 
@@ -1134,6 +1432,7 @@
           map: document.getElementById('tournMap').value.trim(),
           prize: document.getElementById('tournPrize').value.trim(),
           entry: document.getElementById('tournEntry').value.trim(),
+          entryAmount: Math.max(0, parseInt(document.getElementById('tournEntryAmount').value, 10) || 0),
           maxSlots: Math.max(2, parseInt(document.getElementById('tournSlots').value, 10) || 25),
           status: document.getElementById('tournStatus').value,
           rules: document.getElementById('tournRules').value.trim()
@@ -1221,6 +1520,8 @@
         const whatsapp = document.getElementById('regWhatsapp').value.trim();
         const players = document.getElementById('regPlayers').value.trim();
         const notes = document.getElementById('regNotes').value.trim();
+        const utr = document.getElementById('regUtr').value.trim();
+        const amount = getEntryAmount(t);
         const slotNumber = existing.length + 1;
         const regId = 'NGG-' + String(Math.floor(1000 + Math.random() * 9000));
 
@@ -1232,11 +1533,15 @@
           captainName,
           whatsapp,
           players,
+          utr,
           notes,
           createdAt: new Date().toISOString()
         };
 
         state.registrations.push(newReg);
+        if (fbDb) {
+          fbDb.collection('ngg_scrims_regs').doc(regId).set(newReg).catch(() => {});
+        }
         saveState();
         renderAll();
 
@@ -1252,6 +1557,8 @@
           `*IGL / Captain:* ${captainName}`,
           `*Player WhatsApp:* ${whatsapp}`,
           `*Roster / UIDs:*\n${players}`,
+          amount > 0 ? `*Entry Fee:* ₹${amount}` : '',
+          utr ? `*UPI UTR / Ref:* ${utr}` : '',
           notes ? `*Notes:* ${notes}` : ''
         ].filter(Boolean).join('\n');
 
@@ -1272,6 +1579,16 @@
 
         const waBtn = document.getElementById('btnOpenWhatsappDirect');
         waBtn.href = lastWhatsappUrl;
+
+        const successUpiBtn = document.getElementById('btnSuccessPayUpi');
+        if (amount > 0 && state.adminUpi) {
+          successUpiBtn.href = buildUpiUrl(t, amount);
+          successUpiBtn.classList.remove('hidden');
+          successUpiBtn.classList.add('flex');
+        } else {
+          successUpiBtn.classList.add('hidden');
+          successUpiBtn.classList.remove('flex');
+        }
 
         // Open WhatsApp directly
         window.open(lastWhatsappUrl, '_blank', 'noopener,noreferrer');
@@ -1303,20 +1620,66 @@
         document.body.removeChild(ta);
       }
 
+      // Copy UPI ID button
+      document.getElementById('btnCopyUpiId').addEventListener('click', () => {
+        if (!state.adminUpi) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(state.adminUpi).then(() => showToast('UPI ID copied!')).catch(() => fallbackCopy(state.adminUpi));
+        } else {
+          fallbackCopy(state.adminUpi);
+        }
+      });
+
+      // QR Image Upload
+      document.getElementById('settingQrFile').addEventListener('change', (e) => {
+        if (!isAdmin) return;
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          state.adminQrCode = ev.target.result;
+          saveState();
+          renderAdminQrPreview();
+          showToast('Payment QR Code saved!');
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btnRemoveQr').addEventListener('click', () => {
+        if (!isAdmin) return;
+        state.adminQrCode = '';
+        saveState();
+        renderAdminQrPreview();
+        showToast('QR Code removed.');
+      });
+
       // Admin Settings Save
-      document.getElementById('formAdminSettings').addEventListener('submit', (e) => {
+      document.getElementById('formAdminSettings').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!isAdmin) return;
         const wa = cleanPhone(document.getElementById('settingWaNumber').value);
+        const upi = document.getElementById('settingUpiId').value.trim();
         const newPin = document.getElementById('settingNewPin').value.trim();
 
+        if (upi && !/^[a-zA-Z0-9.\-_]{2,}@[a-zA-Z]{2,}$/.test(upi)) {
+          showToast('Invalid UPI ID format (e.g. name@okicici).');
+          return;
+        }
+        if (newPin && newPin.length < 6) {
+          showToast('Admin PIN must be at least 6 characters.');
+          return;
+        }
+
         state.adminWhatsapp = wa;
+        state.adminUpi = upi;
         if (newPin) {
-          state.adminPin = newPin;
+          state.adminPinHash = await hashPin(newPin);
+          document.getElementById('settingNewPin').value = '';
         }
         saveState();
         renderAll();
-        showToast('Admin settings saved!');
+        showToast('Secured Admin settings saved!');
       });
 
       // Download JSON Backup
@@ -1353,8 +1716,10 @@
               return;
             }
             state = {
-              adminPin: parsed.adminPin || state.adminPin,
+              adminPinHash: parsed.adminPinHash || state.adminPinHash,
               adminWhatsapp: parsed.adminWhatsapp || '',
+              adminUpi: parsed.adminUpi || '',
+              adminQrCode: parsed.adminQrCode || '',
               lastBackupAt: parsed.lastBackupAt || null,
               tournaments: parsed.tournaments,
               registrations: parsed.registrations
