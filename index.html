@@ -98,6 +98,20 @@
         </div>
       </div>
 
+      <!-- Scam Protection Verified Banner -->
+      <div id="btnScamShield" class="cursor-pointer rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-3.5 flex items-center justify-between gap-3 hover:bg-emerald-500/15 transition">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-xs font-black text-emerald-300">Scam Protection Active</div>
+            <div class="text-[11px] text-zinc-300">Official Support: +91 9426673024 &bull; Tap to verify or report</div>
+          </div>
+        </div>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      </div>
+
       <!-- Today's Scrims -->
       <div class="space-y-4">
         <div class="flex items-center justify-between">
@@ -360,6 +374,10 @@
           <span class="flex items-center gap-2.5"><i data-lucide="user-plus" class="w-4 h-4 text-amber-400"></i>Refer &amp; Earn</span>
           <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-zinc-500"></i>
         </button>
+        <button id="btnDrawerScam" type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-zinc-900 text-xs font-semibold text-left">
+          <span class="flex items-center gap-2.5"><i data-lucide="shield-alert" class="w-4 h-4 text-emerald-400"></i>Scam Protection &amp; Report</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-zinc-500"></i>
+        </button>
         <button id="btnDrawerContact" type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-zinc-900 text-xs font-semibold text-left">
           <span class="flex items-center gap-2.5"><i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>Contact Us (WhatsApp)</span>
           <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-zinc-500"></i>
@@ -602,6 +620,30 @@
     </div>
   </div>
 
+  <div id="modalScam" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="w-full max-w-md rounded-3xl bg-zinc-900 border border-emerald-500/30 p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+          <h2 class="text-lg font-black">NGG Scam Protection</h2>
+        </div>
+        <button type="button" data-close="modalScam" class="p-1.5 rounded-lg text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-1.5 text-xs">
+        <div class="font-bold text-emerald-400">Only Pay &amp; Trust Official NGG Channels:</div>
+        <div>Official WhatsApp: <strong class="text-white" id="scamOfficialWa">+91 9426673024</strong></div>
+        <div>Official UPI ID: <strong class="text-amber-300" id="scamOfficialUpi">Shown inside Paid Scrim form only</strong></div>
+        <div class="text-zinc-400 pt-1">NGG Admin will NEVER ask for your Google password or OTP. All paid UTRs are verified before Room IDs unlock.</div>
+      </div>
+      <form id="formReportScam" class="space-y-2.5">
+        <div class="text-xs font-bold text-rose-400">Report a Scammer / Fake Admin / Cheater</div>
+        <input id="scamTarget" type="text" required placeholder="Scammer Name / Number / Team" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+        <textarea id="scamDetails" rows="2" required placeholder="Describe what happened..." class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white"></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs">Send Scam Report on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-zinc-800 border border-zinc-700 text-white text-xs font-bold shadow-xl"></div>
 
@@ -718,6 +760,24 @@
             renderAll();
           }
         });
+        fbDb.collection('ngg_scrims_likes').onSnapshot((snap) => {
+          const likesMap = {};
+          snap.forEach(doc => { likesMap[doc.id] = doc.data().count || 0; });
+          state.feed.forEach(f => { if (likesMap[f.id] !== undefined) f.likes = likesMap[f.id]; });
+          renderFeed();
+        });
+      }
+
+      let roomsMap = {};
+      let roomsSubscribed = false;
+      function subscribeRoomsIfLoggedIn() {
+        if (!fbDb || !currentUser || roomsSubscribed) return;
+        roomsSubscribed = true;
+        fbDb.collection('ngg_scrims_rooms').onSnapshot((snap) => {
+          roomsMap = {};
+          snap.forEach(doc => { roomsMap[doc.id] = doc.data(); });
+          renderMyMatch();
+        }, () => {});
       }
 
       // Navigation & Drawer
@@ -846,6 +906,7 @@
       if (fbAuth) {
         fbAuth.onAuthStateChanged((user) => {
           currentUser = user || null;
+          if (currentUser) subscribeRoomsIfLoggedIn();
           updateAuthUI();
           renderAll();
         });
@@ -1019,6 +1080,31 @@
           return;
         }
 
+        const waDigits = wa.replace(/\D/g, '');
+        if (waDigits.length < 10) {
+          showToast('Enter a valid 10-digit WhatsApp number.');
+          return;
+        }
+        const isFreeTourn = !t || !t.fee || t.fee === '0' || String(t.fee).toLowerCase() === 'free';
+        const utrVal = document.getElementById('regUtr').value.trim();
+        if (!isFreeTourn) {
+          if (!/^\d{12}$/.test(utrVal)) {
+            showToast('Enter a valid 12-digit numeric UPI UTR ID!');
+            return;
+          }
+          const dupUtr = state.registrations.find(r => r.utr && r.utr === utrVal);
+          if (dupUtr) {
+            showToast('Scam Alert: This UTR ID has already been used!');
+            return;
+          }
+        }
+        const lastSub = Number(localStorage.getItem('ngg_last_reg_ts') || '0');
+        if (Date.now() - lastSub < 15000) {
+          showToast('Please wait 15 seconds before submitting again.');
+          return;
+        }
+        localStorage.setItem('ngg_last_reg_ts', String(Date.now()));
+
         const reg = {
           id: 'REG-' + Date.now().toString().slice(-6),
           tournamentId: tid,
@@ -1027,7 +1113,8 @@
           whatsapp: wa,
           uid,
           roster: document.getElementById('regRoster').value.trim(),
-          utr: document.getElementById('regUtr').value.trim(),
+          utr: utrVal,
+          status: isFreeTourn ? 'VERIFIED' : 'PENDING',
           userEmail: currentUser ? currentUser.email : '',
           slotNumber: existing.length + 1,
           createdAt: Date.now()
@@ -1073,9 +1160,21 @@
               </button>
             </div>
           </div>`).join('');
-        el.querySelectorAll('[data-like-feed]').forEach(b => b.addEventListener('click', () => {
-          const item = state.feed.find(x => x.id === b.getAttribute('data-like-feed'));
-          if (item) { item.likes = (item.likes || 0) + 1; saveStateLocal(); renderFeed(); }
+        el.querySelectorAll('[data-like-feed]').forEach(b => b.addEventListener('click', async () => {
+          const fid = b.getAttribute('data-like-feed');
+          const item = state.feed.find(x => x.id === fid);
+          if (item) {
+            item.likes = (item.likes || 0) + 1;
+            saveStateLocal();
+            renderFeed();
+            if (fbDb && currentUser && typeof firebase !== 'undefined') {
+              try {
+                await fbDb.collection('ngg_scrims_likes').doc(fid).set({
+                  count: firebase.firestore.FieldValue.increment(1)
+                }, { merge: true });
+              } catch (e) {}
+            }
+          }
         }));
       }
 
@@ -1155,14 +1254,17 @@
         }
         el.innerHTML = regs.slice().reverse().map(r => {
           const t = state.tournaments.find(x => x.id === r.tournamentId);
+          const st = r.status || 'VERIFIED';
+          const badgeCls = st === 'REJECTED' ? 'bg-rose-500/20 text-rose-400' : (st === 'PENDING' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/15 text-emerald-400');
+          const canSeeRoom = (st === 'VERIFIED');
           return `
             <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-2">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <span class="font-bold text-sm">${escapeHtml(t ? t.title : 'Scrim')}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400">Slot #${r.slotNumber}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">Slot #${r.slotNumber} &bull; ${escapeHtml(st)}</span>
               </div>
               <div class="text-xs text-zinc-400">Team: <strong class="text-zinc-200">${escapeHtml(r.teamName)}</strong> &bull; ${escapeHtml(t ? t.date : '')}</div>
-              ${t && t.roomId ? `<div class="p-3 rounded-xl bg-zinc-950 border border-emerald-500/30 flex items-center justify-between gap-2 text-xs text-emerald-300 font-mono"><div>ID: <strong>${escapeHtml(t.roomId)}</strong> &bull; Pass: <strong>${escapeHtml(t.roomPass || '—')}</strong></div><button type="button" data-copy-room="${escapeHtml(t.roomId)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-sans font-bold text-[10px]">Copy ID</button></div>` : '<div class="text-[11px] text-zinc-500">Room ID &amp; Password will appear here 15 min before match.</div>'}
+              ${(() => { const rm = roomsMap[r.tournamentId] || t || {}; if (!canSeeRoom) return '<div class="text-[11px] text-amber-300">Room ID locked until Admin verifies your payment UTR.</div>'; return rm.roomId ? `<div class="p-3 rounded-xl bg-zinc-950 border border-emerald-500/30 flex items-center justify-between gap-2 text-xs text-emerald-300 font-mono"><div>ID: <strong>${escapeHtml(rm.roomId)}</strong> &bull; Pass: <strong>${escapeHtml(rm.roomPass || '—')}</strong></div><button type="button" data-copy-room="${escapeHtml(rm.roomId)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-sans font-bold text-[10px]">Copy ID</button></div>` : '<div class="text-[11px] text-zinc-500">Room ID &amp; Password will appear here 15 min before match.</div>'; })()}
             </div>`;
         }).join('');
         el.querySelectorAll('[data-copy-room]').forEach(btn => {
@@ -1287,6 +1389,24 @@
         }));
         closeModal('modalSquad');
         showToast('Squad saved for 1-Tap Auto-Fill!');
+      });
+
+      function openScamModal() {
+        const wa = state.settings.whatsapp || '919426673024';
+        document.getElementById('scamOfficialWa').textContent = '+' + wa.replace(/\D/g, '');
+        document.getElementById('scamOfficialUpi').textContent = state.settings.upi || 'Ask Official WhatsApp';
+        openModal('modalScam');
+      }
+      document.getElementById('btnScamShield').addEventListener('click', openScamModal);
+      document.getElementById('btnDrawerScam').addEventListener('click', () => { closeDrawer(); openScamModal(); });
+      document.getElementById('formReportScam').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const wa = (state.settings.whatsapp || '919426673024').replace(/\D/g, '');
+        const msg = encodeURIComponent(
+          `*NGG SCRIMS SCAM REPORT*\nSuspect: ${document.getElementById('scamTarget').value.trim()}\nDetails: ${document.getElementById('scamDetails').value.trim()}`
+        );
+        closeModal('modalScam');
+        window.open(`https://wa.me/${wa}?text=${msg}`, '_blank');
       });
 
       function syncSocialLinks() {

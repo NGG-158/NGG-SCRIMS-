@@ -253,8 +253,9 @@
       async function saveCloud() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         if (fbDb && isStaff) {
+          const publicTourns = state.tournaments.map(({ roomId, roomPass, ...rest }) => rest);
           const payload = {
-            tournaments: state.tournaments,
+            tournaments: publicTourns,
             feed: state.feed,
             rankings: state.rankings,
             updatedAt: Date.now()
@@ -280,6 +281,13 @@
             evaluateAccess();
             renderAll();
           }
+        });
+        fbDb.collection('ngg_scrims_rooms').onSnapshot((snap) => {
+          snap.forEach(doc => {
+            const t = state.tournaments.find(x => x.id === doc.id);
+            if (t) { t.roomId = doc.data().roomId || ''; t.roomPass = doc.data().roomPass || ''; }
+          });
+          renderAll();
         });
         fbDb.collection('ngg_scrims_regs').onSnapshot((snap) => {
           const regs = [];
@@ -397,14 +405,30 @@
         }));
 
         // Registrations
-        document.getElementById('adminRegList').innerHTML = state.registrations.slice().reverse().map(r => `
-          <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs flex items-center justify-between gap-2">
-            <div><strong>${escapeHtml(r.teamName)}</strong> (Slot #${r.slotNumber})<div class="text-zinc-400">Cap: ${escapeHtml(r.captainName)} • WA: ${escapeHtml(r.whatsapp)} ${r.utr ? '• UTR: ' + escapeHtml(r.utr) : ''}</div></div>
-            <div class="flex gap-1.5">
-              <a href="https://wa.me/${escapeHtml((r.whatsapp || '').replace(/\D/g,''))}?text=${encodeURIComponent('Hi ' + r.captainName + ', your slot #' + r.slotNumber + ' for ' + r.teamName + ' is CONFIRMED on NGG SCRIMS!')}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px]">Notify WA</a>
+        document.getElementById('adminRegList').innerHTML = state.registrations.slice().reverse().map(r => {
+          const st = r.status || 'VERIFIED';
+          return `
+          <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div><strong>${escapeHtml(r.teamName)}</strong> (Slot #${r.slotNumber}) <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${st === 'VERIFIED' ? 'bg-emerald-500/20 text-emerald-400' : (st === 'REJECTED' ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-300')}">${escapeHtml(st)}</span><div class="text-zinc-400">Cap: ${escapeHtml(r.captainName)} • WA: ${escapeHtml(r.whatsapp)} ${r.utr ? '• UTR: ' + escapeHtml(r.utr) : ''}</div></div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-ver-reg="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 text-emerald-300 font-bold text-[10px]">Verify</button>
+              <button type="button" data-rej-reg="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold text-[10px]">Reject</button>
+              <a href="https://wa.me/${escapeHtml((r.whatsapp || '').replace(/\D/g,''))}?text=${encodeURIComponent('Hi ' + r.captainName + ', your slot #' + r.slotNumber + ' for ' + r.teamName + ' is ' + st + ' on NGG SCRIMS!')}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px]">Notify WA</a>
               <button type="button" data-del-reg="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 font-bold text-[10px]">Del</button>
             </div>
-          </div>`).join('') || '<div class="text-xs text-zinc-500">No registrations yet.</div>';
+          </div>`;
+        }).join('') || '<div class="text-xs text-zinc-500">No registrations yet.</div>';
+
+        document.querySelectorAll('[data-ver-reg]').forEach(b => b.addEventListener('click', async () => {
+          const rid = b.getAttribute('data-ver-reg');
+          const r = state.registrations.find(x => x.id === rid);
+          if (r) { r.status = 'VERIFIED'; if (fbDb && isStaff) await fbDb.collection('ngg_scrims_regs').doc(rid).set({ status: 'VERIFIED' }, { merge: true }); renderAll(); showToast('Slot Verified!'); }
+        }));
+        document.querySelectorAll('[data-rej-reg]').forEach(b => b.addEventListener('click', async () => {
+          const rid = b.getAttribute('data-rej-reg');
+          const r = state.registrations.find(x => x.id === rid);
+          if (r) { r.status = 'REJECTED'; if (fbDb && isStaff) await fbDb.collection('ngg_scrims_regs').doc(rid).set({ status: 'REJECTED' }, { merge: true }); renderAll(); showToast('Slot Rejected!'); }
+        }));
 
         document.querySelectorAll('[data-del-reg]').forEach(b => b.addEventListener('click', async () => {
           const rid = b.getAttribute('data-del-reg');
@@ -500,7 +524,13 @@
         e.target.reset();
         document.getElementById('editTournId').value = '';
         document.getElementById('btnCancelEditTourn').classList.add('hidden');
-        saveCloud(); renderAll(); showToast('Scrim saved!');
+        if (fbDb && isStaff) {
+          fbDb.collection('ngg_scrims_rooms').doc(obj.id).set({
+            roomId: obj.roomId || '',
+            roomPass: obj.roomPass || ''
+          }).catch(() => {});
+        }
+        saveCloud(); renderAll(); showToast('Scrim & Room saved!');
       });
 
       document.getElementById('formFeed').addEventListener('submit', (e) => {
