@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NGG.STAFF — Boss &amp; Admin Control Panel</title>
+  <meta name="theme-color" content="#09090b" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } }
+      };
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen pb-12">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
+    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-red-600 flex items-center justify-center text-zinc-950 font-black text-xs">NG</div>
+        <div>
+          <span class="font-black text-sm tracking-tight uppercase">NGG.STAFF</span>
+          <span id="roleBadge" class="ml-2 px-2 py-0.5 rounded-full text-[10px] font-black bg-zinc-800 text-zinc-400">LOCKED</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="./" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300 hover:text-white">Public App</a>
+        <button id="btnLogout" type="button" class="hidden px-3 py-1.5 rounded-full bg-rose-500/20 text-rose-400 text-xs font-bold">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-6">
+
+    <!-- ==================== LOGIN GATE ==================== -->
+    <section id="loginView" class="max-w-md mx-auto rounded-3xl bg-zinc-900 border border-zinc-800 p-6 shadow-2xl space-y-5 mt-8">
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <h1 class="text-xl font-black">NGG.STAFF Login</h1>
+        <p class="text-xs text-zinc-400">Boss &amp; Boss-approved Admins only. Unauthorised users are blocked.</p>
+      </div>
+
+      <button id="btnGoogleLogin" type="button" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-zinc-100 text-zinc-900 font-bold text-sm flex items-center justify-center gap-2.5 transition">
+        <i data-lucide="log-in" class="w-4 h-4 text-red-600"></i>
+        <span>Sign in with Google</span>
+      </button>
+
+      <div class="flex items-center gap-3 text-[11px] text-zinc-500">
+        <div class="flex-1 h-px bg-zinc-800"></div><span>OR EMAIL &amp; PASSWORD</span><div class="flex-1 h-px bg-zinc-800"></div>
+      </div>
+
+      <form id="formEmailLogin" class="space-y-3">
+        <input id="loginEmail" type="email" required placeholder="Staff Email" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white" />
+        <input id="loginPass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white" />
+        <div id="loginError" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm">Log in to Staff Panel</button>
+      </form>
+    </section>
+
+    <!-- ==================== ACCESS DENIED ==================== -->
+    <section id="deniedView" class="hidden max-w-md mx-auto rounded-3xl bg-zinc-900 border border-rose-500/40 p-6 text-center space-y-4 mt-8">
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto">
+        <i data-lucide="ban" class="w-6 h-6"></i>
+      </div>
+      <h2 class="text-lg font-black text-rose-400">Access Denied</h2>
+      <p id="deniedEmailText" class="text-xs text-zinc-300"></p>
+      <p class="text-xs text-zinc-400">Only the Boss or approved Staff emails can access this panel.</p>
+      <button id="btnDeniedLogout" type="button" class="px-5 py-2 rounded-full bg-zinc-800 text-xs font-bold">Switch Account</button>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD ==================== -->
+    <section id="dashboardView" class="hidden space-y-5">
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-tab="tournaments" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-red-600 text-white">Tournaments</button>
+        <button type="button" data-tab="registrations" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Registrations</button>
+        <button type="button" data-tab="feed" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Feed Posts</button>
+        <button type="button" data-tab="ranking" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Rankings</button>
+        <button id="tabBtnStaff" type="button" data-tab="staff" class="hidden tab-btn px-4 py-2 rounded-full text-xs font-bold bg-amber-500/20 border border-amber-500/40 text-amber-300">Boss: Staff &amp; Admins</button>
+        <button id="tabBtnSettings" type="button" data-tab="settings" class="hidden tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Boss: Settings &amp; Backup</button>
+      </div>
+
+      <!-- TAB 1: TOURNAMENTS -->
+      <div id="pane-tournaments" class="pane space-y-4">
+        <form id="formTourn" class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
+          <div class="text-xs font-bold text-amber-400 uppercase" id="formTournHeading">Add / Edit Scrim</div>
+          <input type="hidden" id="editTournId" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="tTitle" type="text" required placeholder="Title (e.g. 2 PM CLASH SQUAD)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <select id="tGame" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
+              <option value="Free Fire">Free Fire</option><option value="BGMI">BGMI</option><option value="Valorant">Valorant</option>
+            </select>
+            <input id="tDate" type="text" required placeholder="Time (e.g. Today, 2:00 PM IST)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <select id="tDay" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
+              <option value="TODAY">TODAY</option><option value="UPCOMING">TOMORROW / UPCOMING</option>
+            </select>
+            <input id="tMode" type="text" required placeholder="Mode (e.g. CS 4v4 / Squad BR)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <input id="tMap" type="text" required placeholder="Highlight / Note (e.g. MVP Shoutout)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <input id="tPrize" type="text" required placeholder="Prize (e.g. ₹1,500 or Certificate)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <input id="tFee" type="text" required placeholder="Entry Fee (0 for Free, or 50)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <input id="tSlots" type="number" required value="12" min="2" max="100" placeholder="Max Teams" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <select id="tStatus" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
+              <option value="OPEN">OPEN</option><option value="LIVE">LIVE</option><option value="COMPLETED">COMPLETED</option>
+            </select>
+            <input id="tRoomId" type="text" placeholder="Room ID (visible in My Match)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <input id="tRoomPass" type="text" placeholder="Room Password" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs">Save Scrim</button>
+            <button id="btnCancelEditTourn" type="button" class="hidden px-4 py-2 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-xs">Cancel Edit</button>
+          </div>
+        </form>
+        <div id="adminTournList" class="space-y-2"></div>
+      </div>
+
+      <!-- TAB 2: REGISTRATIONS -->
+      <div id="pane-registrations" class="pane hidden space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-zinc-400">All Registered Squads</span>
+          <button id="btnExportCsv" type="button" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Export CSV</button>
+        </div>
+        <div id="adminRegList" class="space-y-2"></div>
+      </div>
+
+      <!-- TAB 3: FEED POSTS -->
+      <div id="pane-feed" class="pane hidden space-y-3">
+        <form id="formFeed" class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-2.5">
+          <input id="feedTitle" type="text" required placeholder="Announcement Title" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+          <textarea id="feedBody" rows="2" required placeholder="Message for players..." class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white"></textarea>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-xs">Publish to Feed</button>
+        </form>
+        <div id="adminFeedList" class="space-y-2"></div>
+      </div>
+
+      <!-- TAB 4: RANKINGS -->
+      <div id="pane-ranking" class="pane hidden space-y-3">
+        <form id="formRank" class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <input id="rankTeam" type="text" required placeholder="Team Name" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+          <select id="rankMode" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
+            <option value="BR">Battle Royale</option><option value="CS">Clash Squad</option>
+          </select>
+          <select id="rankPeriod" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
+            <option value="MONTH">This Month</option><option value="ALL">All Time</option>
+          </select>
+          <input id="rankPts" type="number" required placeholder="Points" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+          <button type="submit" class="px-3 py-2 rounded-xl bg-red-600 text-white font-bold text-xs">Add Team</button>
+        </form>
+        <div id="adminRankList" class="space-y-2"></div>
+      </div>
+
+      <!-- TAB 5: BOSS ONLY - STAFF & ADMINS -->
+      <div id="pane-staff" class="pane hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2">
+          <div class="text-xs font-black text-amber-300 uppercase">Boss Protection Active</div>
+          <p class="text-xs text-zinc-300">Only you (<strong>madhadpratik14@gmail.com</strong>) are the permanent <strong>BOSS</strong>. Nobody can remove you, and Sub-Admins cannot add or remove other Admins.</p>
+        </div>
+
+        <form id="formAddAdmin" class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex flex-col sm:flex-row gap-2">
+          <input id="newAdminEmail" type="email" required placeholder="Enter Sub-Admin Gmail (e.g. friend@gmail.com)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs">Make Sub-Admin</button>
+        </form>
+
+        <div id="adminStaffList" class="space-y-2"></div>
+      </div>
+
+      <!-- TAB 6: BOSS ONLY - SETTINGS & BACKUP -->
+      <div id="pane-settings" class="pane hidden space-y-4">
+        <form id="formSettings" class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-[11px] text-zinc-400 mb-1">Admin WhatsApp (with 91)</label><input id="setWa" type="text" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
+            <div><label class="block text-[11px] text-zinc-400 mb-1">Admin UPI ID</label><input id="setUpi" type="text" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
+            <div class="sm:col-span-2"><label class="block text-[11px] text-zinc-400 mb-1">Top Announcement Banner Text</label><input id="setAnnouncement" type="text" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
+            <div><label class="block text-[11px] text-zinc-400 mb-1">Discord URL</label><input id="setDiscord" type="url" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
+            <div><label class="block text-[11px] text-zinc-400 mb-1">Instagram URL</label><input id="setInsta" type="url" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
+            <div><label class="block text-[11px] text-zinc-400 mb-1">YouTube URL</label><input id="setYt" type="url" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
+            <div><label class="block text-[11px] text-zinc-400 mb-1">WhatsApp Channel URL</label><input id="setWaChan" type="url" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
+          </div>
+          <div><label class="block text-[11px] text-zinc-400 mb-1">Upload UPI QR Code</label><input id="setQrFile" type="file" accept="image/*" class="text-xs text-zinc-300" /></div>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-red-600 text-white font-bold text-xs">Save Settings</button>
+        </form>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="btnBackupJson" type="button" class="px-4 py-2 rounded-xl bg-zinc-800 text-xs font-bold">Download JSON Backup</button>
+          <label class="px-4 py-2 rounded-xl bg-zinc-800 text-xs font-bold cursor-pointer">Restore JSON <input id="inputRestoreJson" type="file" accept=".json" class="hidden" /></label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-zinc-800 border border-zinc-700 text-white text-xs font-bold shadow-xl"></div>
+
+  <script>
+    (function () {
+      const BOSS_EMAIL = 'madhadpratik14@gmail.com';
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyDqtGPYkqyVGt1nxL6L4GhxWV2Qx1Uh13o",
+        authDomain: "ngg-scrims-c858f.firebaseapp.com",
+        projectId: "ngg-scrims-c858f",
+        storageBucket: "ngg-scrims-c858f.firebasestorage.app",
+        messagingSenderId: "644039265968",
+        appId: "1:644039265968:web:923c96e39b330908797575",
+        measurementId: "G-8K63XQWXHC"
+      };
+
+      let fbAuth = null, fbDb = null;
+      try {
+        if (typeof firebase !== 'undefined') {
+          if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+          fbAuth = firebase.auth();
+          fbDb = firebase.firestore();
+        }
+      } catch (e) {}
+
+      const STORAGE_KEY = 'ngg_scrims_v2_state';
+      let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+        settings: { whatsapp: '919426673024', upi: '', qrDataUrl: '', discord: 'https://discord.com', instagram: 'https://instagram.com', youtube: 'https://youtube.com', whatsappChannel: 'https://whatsapp.com', announcement: 'Daily Scrims Live • Instant Slot Registration & Room ID in My Match' },
+        tournaments: [],
+        registrations: [],
+        feed: [],
+        rankings: [],
+        admins: []
+      };
+      if (!Array.isArray(state.admins)) state.admins = [];
+
+      let currentUser = null;
+      let isBoss = false;
+      let isStaff = false;
+
+      function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(window.__tt);
+        window.__tt = setTimeout(() => el.classList.add('hidden'), 3000);
+      }
+
+      async function saveCloud() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (fbDb && isStaff) {
+          const payload = {
+            tournaments: state.tournaments,
+            feed: state.feed,
+            rankings: state.rankings,
+            updatedAt: Date.now()
+          };
+          if (isBoss) {
+            payload.settings = state.settings;
+            payload.admins = state.admins.filter(e => e.toLowerCase() !== BOSS_EMAIL);
+          }
+          try { await fbDb.collection('ngg_scrims').doc('public_data').set(payload, { merge: true }); }
+          catch (err) { showToast('Firebase sync error: check Firestore Rules.'); }
+        }
+      }
+
+      if (fbDb) {
+        fbDb.collection('ngg_scrims').doc('public_data').onSnapshot((doc) => {
+          if (doc.exists) {
+            const d = doc.data();
+            if (d.settings) state.settings = d.settings;
+            if (Array.isArray(d.tournaments)) state.tournaments = d.tournaments;
+            if (Array.isArray(d.feed)) state.feed = d.feed;
+            if (Array.isArray(d.rankings)) state.rankings = d.rankings;
+            if (Array.isArray(d.admins)) state.admins = d.admins;
+            evaluateAccess();
+            renderAll();
+          }
+        });
+        fbDb.collection('ngg_scrims_regs').onSnapshot((snap) => {
+          const regs = [];
+          snap.forEach(doc => regs.push({ id: doc.id, ...doc.data() }));
+          state.registrations = regs;
+          renderAll();
+        });
+      }
+
+      function evaluateAccess() {
+        const email = (currentUser && currentUser.email ? currentUser.email.toLowerCase() : '');
+        isBoss = (email === BOSS_EMAIL);
+        isStaff = isBoss || (email !== '' && state.admins.map(a => a.toLowerCase()).includes(email));
+
+        document.getElementById('loginView').classList.toggle('hidden', !!currentUser);
+        document.getElementById('deniedView').classList.toggle('hidden', !currentUser || isStaff);
+        document.getElementById('dashboardView').classList.toggle('hidden', !currentUser || !isStaff);
+        document.getElementById('btnLogout').classList.toggle('hidden', !currentUser);
+
+        const badge = document.getElementById('roleBadge');
+        if (isBoss) {
+          badge.textContent = 'BOSS (OWNER)';
+          badge.className = 'ml-2 px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-zinc-950';
+        } else if (isStaff) {
+          badge.textContent = 'SUB-ADMIN';
+          badge.className = 'ml-2 px-2 py-0.5 rounded-full text-[10px] font-black bg-red-600 text-white';
+        } else {
+          badge.textContent = 'LOCKED';
+          badge.className = 'ml-2 px-2 py-0.5 rounded-full text-[10px] font-black bg-zinc-800 text-zinc-400';
+        }
+
+        document.getElementById('tabBtnStaff').classList.toggle('hidden', !isBoss);
+        document.getElementById('tabBtnSettings').classList.toggle('hidden', !isBoss);
+        if (currentUser && !isStaff) {
+          document.getElementById('deniedEmailText').textContent = `Signed in as: ${currentUser.email}`;
+        }
+      }
+
+      document.getElementById('btnGoogleLogin').addEventListener('click', async () => {
+        if (!fbAuth) return;
+        try {
+          const res = await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+          currentUser = res.user;
+          evaluateAccess();
+          renderAll();
+        } catch (err) { showToast(err.message || 'Login cancelled.'); }
+      });
+
+      document.getElementById('formEmailLogin').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('loginError');
+        errBox.classList.add('hidden');
+        try {
+          const res = await fbAuth.signInWithEmailAndPassword(document.getElementById('loginEmail').value.trim(), document.getElementById('loginPass').value);
+          currentUser = res.user;
+          evaluateAccess();
+          renderAll();
+        } catch (err) {
+          errBox.textContent = err.message || 'Login failed.';
+          errBox.classList.remove('hidden');
+        }
+      });
+
+      function doLogout() { if (fbAuth) fbAuth.signOut(); currentUser = null; evaluateAccess(); }
+      document.getElementById('btnLogout').addEventListener('click', doLogout);
+      document.getElementById('btnDeniedLogout').addEventListener('click', doLogout);
+
+      if (fbAuth) {
+        fbAuth.onAuthStateChanged((user) => { currentUser = user || null; evaluateAccess(); renderAll(); });
+      }
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(b => b.className = `tab-btn px-4 py-2 rounded-full text-xs font-bold ${b === btn ? 'bg-red-600 text-white' : 'bg-zinc-900 border border-zinc-800 text-zinc-300'}`);
+          document.querySelectorAll('.pane').forEach(p => p.classList.add('hidden'));
+          document.getElementById('pane-' + t).classList.remove('hidden');
+        });
+      });
+
+      function renderAll() {
+        // Tournaments
+        document.getElementById('adminTournList').innerHTML = state.tournaments.map(t => `
+          <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-between gap-2 text-xs">
+            <div><strong>${escapeHtml(t.title)}</strong> <span class="text-zinc-400">(${escapeHtml(t.status)})</span><div class="text-zinc-400">${escapeHtml(t.date)} • Room: ${escapeHtml(t.roomId || 'Not set')}</div></div>
+            <div class="flex gap-1.5">
+              <button type="button" data-edit-t="${escapeHtml(t.id)}" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-amber-300 font-bold">Edit</button>
+              <button type="button" data-del-t="${escapeHtml(t.id)}" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 font-bold">Del</button>
+            </div>
+          </div>`).join('') || '<div class="text-xs text-zinc-500">No scrims yet.</div>';
+
+        document.querySelectorAll('[data-edit-t]').forEach(b => b.addEventListener('click', () => {
+          const t = state.tournaments.find(x => x.id === b.getAttribute('data-edit-t'));
+          if (!t) return;
+          document.getElementById('editTournId').value = t.id;
+          document.getElementById('tTitle').value = t.title;
+          document.getElementById('tGame').value = t.game;
+          document.getElementById('tDate').value = t.date;
+          document.getElementById('tDay').value = t.day || 'TODAY';
+          document.getElementById('tMode').value = t.mode;
+          document.getElementById('tMap').value = t.map;
+          document.getElementById('tPrize').value = t.prize;
+          document.getElementById('tFee').value = t.fee;
+          document.getElementById('tSlots').value = t.slots;
+          document.getElementById('tStatus').value = t.status;
+          document.getElementById('tRoomId').value = t.roomId || '';
+          document.getElementById('tRoomPass').value = t.roomPass || '';
+          document.getElementById('btnCancelEditTourn').classList.remove('hidden');
+        }));
+
+        document.querySelectorAll('[data-del-t]').forEach(b => b.addEventListener('click', () => {
+          state.tournaments = state.tournaments.filter(x => x.id !== b.getAttribute('data-del-t'));
+          saveCloud(); renderAll(); showToast('Scrim deleted.');
+        }));
+
+        // Registrations
+        document.getElementById('adminRegList').innerHTML = state.registrations.slice().reverse().map(r => `
+          <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs flex items-center justify-between gap-2">
+            <div><strong>${escapeHtml(r.teamName)}</strong> (Slot #${r.slotNumber})<div class="text-zinc-400">Cap: ${escapeHtml(r.captainName)} • WA: ${escapeHtml(r.whatsapp)} ${r.utr ? '• UTR: ' + escapeHtml(r.utr) : ''}</div></div>
+            <div class="flex gap-1.5">
+              <a href="https://wa.me/${escapeHtml((r.whatsapp || '').replace(/\D/g,''))}?text=${encodeURIComponent('Hi ' + r.captainName + ', your slot #' + r.slotNumber + ' for ' + r.teamName + ' is CONFIRMED on NGG SCRIMS!')}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px]">Notify WA</a>
+              <button type="button" data-del-reg="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 font-bold text-[10px]">Del</button>
+            </div>
+          </div>`).join('') || '<div class="text-xs text-zinc-500">No registrations yet.</div>';
+
+        document.querySelectorAll('[data-del-reg]').forEach(b => b.addEventListener('click', async () => {
+          const rid = b.getAttribute('data-del-reg');
+          state.registrations = state.registrations.filter(x => x.id !== rid);
+          if (fbDb && isStaff) { try { await fbDb.collection('ngg_scrims_regs').doc(rid).delete(); } catch (e) {} }
+          renderAll(); showToast('Registration removed.');
+        }));
+
+        // Feed List (with Delete!)
+        document.getElementById('adminFeedList').innerHTML = state.feed.slice().reverse().map(f => `
+          <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs flex items-center justify-between gap-2">
+            <div><strong>${escapeHtml(f.title)}</strong><div class="text-zinc-400">${escapeHtml(f.body)}</div></div>
+            <button type="button" data-del-feed="${escapeHtml(f.id)}" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 font-bold shrink-0">Del</button>
+          </div>`).join('') || '<div class="text-xs text-zinc-500">No feed posts yet.</div>';
+
+        document.querySelectorAll('[data-del-feed]').forEach(b => b.addEventListener('click', () => {
+          state.feed = state.feed.filter(x => x.id !== b.getAttribute('data-del-feed'));
+          saveCloud(); renderAll(); showToast('Post deleted.');
+        }));
+
+        // Rankings List (with Delete!)
+        document.getElementById('adminRankList').innerHTML = state.rankings.map((r, i) => `
+          <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs flex items-center justify-between gap-2">
+            <div><strong>${escapeHtml(r.team)}</strong> <span class="text-zinc-400">(${escapeHtml(r.mode)} • ${escapeHtml(r.period || 'MONTH')})</span></div>
+            <div class="flex items-center gap-2"><span class="font-black text-red-400">${r.points} pts</span><button type="button" data-del-rank="${i}" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 font-bold">Del</button></div>
+          </div>`).join('') || '<div class="text-xs text-zinc-500">No rankings yet.</div>';
+
+        document.querySelectorAll('[data-del-rank]').forEach(b => b.addEventListener('click', () => {
+          state.rankings.splice(Number(b.getAttribute('data-del-rank')), 1);
+          saveCloud(); renderAll(); showToast('Team removed from ranking.');
+        }));
+
+        // Boss Staff List
+        document.getElementById('adminStaffList').innerHTML = `
+          <div class="p-3.5 rounded-xl bg-zinc-900 border border-amber-500/40 flex items-center justify-between text-xs">
+            <div><strong>${BOSS_EMAIL}</strong><div class="text-[11px] text-amber-300">Permanent Owner — Cannot be removed</div></div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-500 text-zinc-950 font-black text-[10px]">BOSS</span>
+          </div>` +
+          state.admins.filter(e => e.toLowerCase() !== BOSS_EMAIL).map(email => `
+            <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-between text-xs">
+              <div><strong>${escapeHtml(email)}</strong><div class="text-[11px] text-zinc-400">Sub-Admin (Cannot edit Staff or Boss)</div></div>
+              <button type="button" data-rm-admin="${escapeHtml(email)}" class="px-3 py-1 rounded-lg bg-rose-500/20 text-rose-400 font-bold">Remove</button>
+            </div>`).join('');
+
+        document.querySelectorAll('[data-rm-admin]').forEach(b => b.addEventListener('click', () => {
+          if (!isBoss) return;
+          const target = b.getAttribute('data-rm-admin').toLowerCase();
+          if (target === BOSS_EMAIL) return;
+          state.admins = state.admins.filter(e => e.toLowerCase() !== target);
+          saveCloud(); renderAll(); showToast('Sub-Admin removed.');
+        }));
+
+        // Settings
+        document.getElementById('setWa').value = state.settings.whatsapp || '';
+        document.getElementById('setUpi').value = state.settings.upi || '';
+        document.getElementById('setAnnouncement').value = state.settings.announcement || '';
+        document.getElementById('setDiscord').value = state.settings.discord || '';
+        document.getElementById('setInsta').value = state.settings.instagram || '';
+        document.getElementById('setYt').value = state.settings.youtube || '';
+        document.getElementById('setWaChan').value = state.settings.whatsappChannel || '';
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      // Forms
+      document.getElementById('btnCancelEditTourn').addEventListener('click', () => {
+        document.getElementById('formTourn').reset();
+        document.getElementById('editTournId').value = '';
+        document.getElementById('btnCancelEditTourn').classList.add('hidden');
+      });
+
+      document.getElementById('formTourn').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editTournId').value;
+        const obj = {
+          id: editId || 'scrim_' + Date.now(),
+          title: document.getElementById('tTitle').value.trim(),
+          game: document.getElementById('tGame').value,
+          date: document.getElementById('tDate').value.trim(),
+          day: document.getElementById('tDay').value,
+          mode: document.getElementById('tMode').value.trim(),
+          map: document.getElementById('tMap').value.trim(),
+          prize: document.getElementById('tPrize').value.trim(),
+          fee: document.getElementById('tFee').value.trim(),
+          slots: Number(document.getElementById('tSlots').value) || 12,
+          status: document.getElementById('tStatus').value,
+          roomId: document.getElementById('tRoomId').value.trim(),
+          roomPass: document.getElementById('tRoomPass').value.trim()
+        };
+        if (editId) {
+          const i = state.tournaments.findIndex(x => x.id === editId);
+          if (i > -1) state.tournaments[i] = obj;
+        } else { state.tournaments.unshift(obj); }
+        e.target.reset();
+        document.getElementById('editTournId').value = '';
+        document.getElementById('btnCancelEditTourn').classList.add('hidden');
+        saveCloud(); renderAll(); showToast('Scrim saved!');
+      });
+
+      document.getElementById('formFeed').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.feed.push({
+          id: 'feed_' + Date.now(),
+          title: document.getElementById('feedTitle').value.trim(),
+          body: document.getElementById('feedBody').value.trim(),
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          likes: 0
+        });
+        e.target.reset();
+        saveCloud(); renderAll(); showToast('Feed published!');
+      });
+
+      document.getElementById('formRank').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.rankings.push({
+          team: document.getElementById('rankTeam').value.trim(),
+          mode: document.getElementById('rankMode').value,
+          period: document.getElementById('rankPeriod').value,
+          points: Number(document.getElementById('rankPts').value) || 0
+        });
+        e.target.reset();
+        saveCloud(); renderAll(); showToast('Team added to ranking!');
+      });
+
+      document.getElementById('formAddAdmin').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isBoss) return;
+        const email = document.getElementById('newAdminEmail').value.trim().toLowerCase();
+        if (email === BOSS_EMAIL) { showToast('You are already the Boss!'); return; }
+        if (!state.admins.map(a => a.toLowerCase()).includes(email)) {
+          state.admins.push(email);
+          saveCloud(); renderAll();
+          showToast(email + ' is now a Sub-Admin!');
+        }
+        e.target.reset();
+      });
+
+      document.getElementById('formSettings').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isBoss) return;
+        state.settings.whatsapp = document.getElementById('setWa').value.trim();
+        state.settings.upi = document.getElementById('setUpi').value.trim();
+        state.settings.announcement = document.getElementById('setAnnouncement').value.trim();
+        state.settings.discord = document.getElementById('setDiscord').value.trim();
+        state.settings.instagram = document.getElementById('setInsta').value.trim();
+        state.settings.youtube = document.getElementById('setYt').value.trim();
+        state.settings.whatsappChannel = document.getElementById('setWaChan').value.trim();
+        const f = document.getElementById('setQrFile').files[0];
+        if (f) {
+          const r = new FileReader();
+          r.onload = () => { state.settings.qrDataUrl = r.result; saveCloud(); showToast('Settings & QR saved!'); };
+          r.readAsDataURL(f);
+        } else { saveCloud(); showToast('Settings saved!'); }
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const rows = [['ID', 'Tournament', 'Team', 'Captain', 'WhatsApp', 'UID', 'UTR']];
+        state.registrations.forEach(r => rows.push([r.id, r.tournamentId, r.teamName, r.captainName, r.whatsapp, r.uid, r.utr || '']));
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv' }));
+        a.download = 'ngg-registrations.csv';
+        a.click();
+      });
+
+      document.getElementById('btnBackupJson').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+        a.download = 'ngg-scrims-backup.json';
+        a.click();
+      });
+
+      document.getElementById('inputRestoreJson').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f || !isBoss) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try { state = JSON.parse(r.result); saveCloud(); renderAll(); showToast('Backup restored!'); }
+          catch (err) { showToast('Invalid JSON.'); }
+        };
+        r.readAsText(f);
+      });
+
+      evaluateAccess();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
