@@ -123,6 +123,15 @@
         <div id="homeScrimsList" class="space-y-4"></div>
       </div>
 
+      <!-- Recent Winners & MVP -->
+      <div id="homeWinnersWrap" class="hidden space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-black tracking-tight">Recent Winners &amp; MVP</h2>
+          <span class="text-[11px] font-bold text-amber-400 uppercase">Verified Results</span>
+        </div>
+        <div id="homeWinnersList" class="space-y-2.5"></div>
+      </div>
+
       <!-- Explore What We Offer -->
       <div class="space-y-3">
         <div class="text-[11px] font-bold uppercase tracking-widest text-zinc-400">OUR TOP CATEGORIES</div>
@@ -202,6 +211,9 @@
           <button type="button" data-policy="terms" class="text-left hover:text-red-400">Terms &amp; Conditions</button>
           <button type="button" data-policy="refund" class="text-left hover:text-red-400">Refund &amp; Cancellation</button>
           <button type="button" data-policy="fairplay" class="text-left hover:text-red-400">Fair Play Policy</button>
+        </div>
+        <div class="p-3 rounded-2xl bg-zinc-900/70 border border-zinc-800 text-[11px] text-zinc-400 leading-relaxed">
+          <strong class="text-zinc-200">Skill-Based Esports Disclaimer (2026):</strong> NGG SCRIMS hosts skill-based competitive Free Fire, BGMI &amp; Valorant esports scrims. We do not promote gambling or betting. Grievance / Dispute? <button type="button" id="btnFooterGrievance" class="text-red-400 underline font-semibold">File Grievance</button>
         </div>
         <div class="text-[11px] text-zinc-500">&copy; 2026 NGG SCRIMS ESPORTS. All rights reserved.</div>
       </footer>
@@ -609,14 +621,19 @@
         <h2 class="text-lg font-black">NGG Scoring &amp; Point System</h2>
         <button type="button" data-close="modalPoints" class="p-1.5 rounded-lg text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div class="space-y-2 text-xs">
-        <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex justify-between"><span class="font-bold text-amber-300">#1 Booyah / Chicken Dinner</span><span class="font-black">12 Pts</span></div>
-        <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex justify-between"><span>#2 Runner Up</span><span class="font-bold">9 Pts</span></div>
-        <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex justify-between"><span>#3 Third Place</span><span class="font-bold">8 Pts</span></div>
-        <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex justify-between"><span>#4 – #5</span><span class="font-bold">7 – 6 Pts</span></div>
-        <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex justify-between"><span>Each Elimination / Kill</span><span class="font-black text-red-400">+1 Pt</span></div>
+      <div class="space-y-3 text-xs max-h-80 overflow-y-auto pr-1">
+        <div class="p-3 rounded-xl bg-zinc-950 border border-red-500/30 space-y-1">
+          <div class="font-black text-red-400 uppercase">Free Fire (12-Pt Official)</div>
+          <div class="text-zinc-300">#1 Booyah: <strong>12</strong> &bull; #2: <strong>9</strong> &bull; #3: <strong>8</strong> &bull; #4: <strong>7</strong> &bull; #5: <strong>6</strong> &bull; #6: <strong>5</strong> &bull; #7: <strong>4</strong> &bull; #8: <strong>3</strong> &bull; #9: <strong>2</strong> &bull; #10: <strong>1</strong> &bull; +<strong>1 Pt / Kill</strong></div>
+        </div>
+        <div class="p-3 rounded-xl bg-zinc-950 border border-amber-500/30 space-y-1">
+          <div class="font-black text-amber-300 uppercase">BGMI (10-Pt BGIS 2026 Rule)</div>
+          <div class="text-zinc-300">#1 WWCD: <strong>10</strong> &bull; #2: <strong>6</strong> &bull; #3: <strong>5</strong> &bull; #4: <strong>4</strong> &bull; #5: <strong>3</strong> &bull; #6: <strong>2</strong> &bull; #7–8: <strong>1</strong> &bull; #9–16: <strong>0</strong> &bull; +<strong>1 Pt / Finish</strong></div>
+        </div>
+        <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-300">
+          <strong class="text-white">Tie-Breaker &amp; Slot Rule:</strong> Equal points break by (1) More Booyahs/WWCD, (2) More Kills. Sitting in the wrong custom room slot results in immediate kick.
+        </div>
       </div>
-      <p class="text-[11px] text-zinc-400">Clash Squad: Win = +3 Pts, MVP Bonus = +1 Pt. Points update live on the Ranking tab.</p>
     </div>
   </div>
 
@@ -696,12 +713,16 @@
           body: 'Register your squad for daily Clash Squad & Battle Royale scrims. Room ID & Password appear in My Match.',
           time: 'Today', likes: 0
         }],
-        rankings: []
+        rankings: [],
+        banned: [],
+        results: []
       };
 
       let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || JSON.parse(JSON.stringify(defaultState));
       if (!state.feed) state.feed = defaultState.feed;
       if (!state.rankings) state.rankings = [];
+      if (!state.banned) state.banned = [];
+      if (!state.results) state.results = [];
       if (!state.settings || !state.settings.whatsapp) {
         state.settings = { ...defaultState.settings, ...(state.settings || {}), whatsapp: '919426673024' };
       }
@@ -747,8 +768,27 @@
             if (Array.isArray(d.tournaments)) state.tournaments = d.tournaments;
             if (Array.isArray(d.feed)) state.feed = d.feed;
             if (Array.isArray(d.rankings)) state.rankings = d.rankings;
+            if (Array.isArray(d.banned)) state.banned = d.banned;
+            if (Array.isArray(d.results)) state.results = d.results;
             saveStateLocal();
-            renderAll();
+            document.getElementById('btnFooterGrievance').addEventListener('click', openScamModal);
+
+      function updateCountdowns() {
+        const now = Date.now();
+        document.querySelectorAll('.countdown-badge').forEach(el => {
+          const target = new Date(el.getAttribute('data-start')).getTime();
+          if (isNaN(target)) return;
+          const diff = target - now;
+          if (diff <= 0) { el.textContent = 'Starting / Live!'; return; }
+          const h = Math.floor(diff / 3600000);
+          const m = Math.floor((diff % 3600000) / 60000);
+          const s = Math.floor((diff % 60000) / 1000);
+          el.textContent = `Starts in ${h}h ${m}m ${s}s`;
+        });
+      }
+      setInterval(updateCountdowns, 1000);
+      renderAll();
+      updateCountdowns();
           }
         });
         fbDb.collection('ngg_scrims_regs').onSnapshot((snap) => {
@@ -934,13 +974,19 @@
             <div class="relative h-36 bg-zinc-950">
               <img src="banner.jpg" alt="${escapeHtml(t.title)}" class="w-full h-full object-cover opacity-80" />
               <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/20 to-transparent"></div>
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-500 text-zinc-950 text-[10px] font-black uppercase">${escapeHtml(t.status || 'OPEN')}</span>
+              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500 text-zinc-950 text-[10px] font-black uppercase">${escapeHtml(t.status || 'OPEN')}</span>
+                <span class="px-2.5 py-1 rounded-full bg-zinc-950/85 border border-zinc-700 text-amber-300 text-[10px] font-black uppercase">${escapeHtml(t.tier || 'TIER-3')}</span>
+              </div>
               <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full ${isFree ? 'bg-red-600 text-white' : 'bg-amber-400 text-zinc-950'} text-[10px] font-black uppercase">${feeLabel}</span>
             </div>
             <div class="p-4 space-y-2.5">
               <div class="text-[10px] font-bold uppercase tracking-widest text-red-400">NGG SCRIMS &bull; ${escapeHtml(t.game)}</div>
               <h3 class="text-lg font-black tracking-tight">${escapeHtml(t.title)}</h3>
-              <div class="text-xs text-zinc-400">${escapeHtml(t.date)}</div>
+              <div class="flex items-center justify-between gap-2 text-xs text-zinc-400">
+                <span>${escapeHtml(t.date)}</span>
+                ${t.startTime ? `<span class="countdown-badge text-[10px] font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-2 py-0.5 rounded-full" data-start="${escapeHtml(t.startTime)}">Calculating...</span>` : ''}
+              </div>
               <div class="flex flex-wrap gap-1.5">
                 <span class="px-2.5 py-1 rounded-full bg-zinc-800 text-[10px] font-bold text-zinc-200">${escapeHtml(t.mode)}</span>
                 <span class="px-2.5 py-1 rounded-full bg-zinc-800 text-[10px] font-bold text-zinc-200">${escapeHtml(t.prize)}</span>
@@ -956,6 +1002,7 @@
                 <div class="flex items-center justify-between">
                   <span class="text-xs text-zinc-400 font-semibold">${regCount} / ${escapeHtml(t.slots)} teams</span>
                   <div class="flex items-center gap-2">
+                    <button type="button" data-share-id="${escapeHtml(t.id)}" class="px-2.5 py-1.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-bold transition" title="Share">Share</button>
                     <button type="button" data-det-id="${escapeHtml(t.id)}" class="px-3 py-1.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold transition">Details</button>
                     <button type="button" data-reg-id="${escapeHtml(t.id)}" ${isFull ? 'disabled' : ''} class="px-4 py-1.5 rounded-full ${isFull ? 'bg-zinc-800 text-zinc-500' : 'bg-red-600 hover:bg-red-500 text-white'} text-xs font-bold transition">
                       ${isFull ? 'Full' : 'Register >'}
@@ -992,6 +1039,12 @@
 
         document.querySelectorAll('[data-reg-id]').forEach(btn => btn.addEventListener('click', () => openRegisterModal(btn.getAttribute('data-reg-id'))));
         document.querySelectorAll('[data-det-id]').forEach(btn => btn.addEventListener('click', () => openDetailsModal(btn.getAttribute('data-det-id'))));
+        document.querySelectorAll('[data-share-id]').forEach(btn => btn.addEventListener('click', () => {
+          const t = state.tournaments.find(x => x.id === btn.getAttribute('data-share-id'));
+          if (!t) return;
+          const msg = encodeURIComponent(`Join *${t.title}* (${t.game}) on NGG SCRIMS!\nTime: ${t.date}\nPrize: ${t.prize}\nRegister now: ${window.location.href}`);
+          window.open(`https://wa.me/?text=${msg}`, '_blank');
+        }));
         document.getElementById('heroStatScrims').textContent = state.tournaments.length;
         document.getElementById('heroStatTeams').textContent = state.registrations.length;
       }
@@ -1064,6 +1117,15 @@
         const uid = document.getElementById('regUid').value.trim();
         const wa = document.getElementById('regWhatsapp').value.trim();
 
+        // Ban / Blacklist Protection
+        const isBanned = state.banned.some(b =>
+          b.toLowerCase() === uid.toLowerCase() ||
+          (currentUser && currentUser.email && b.toLowerCase() === currentUser.email.toLowerCase())
+        );
+        if (isBanned) {
+          showToast('Access Blocked: This UID or Email is banned for Fair Play violation.');
+          return;
+        }
         // Anti-Spam Duplicate Protection
         const existing = state.registrations.filter(r => r.tournamentId === tid);
         if (t && existing.length >= Number(t.slots)) {
@@ -1183,7 +1245,7 @@
         const list = state.rankings
           .filter(r => (rankModeFilter === 'ALL' || r.mode === rankModeFilter) && (rankPeriodFilter === 'ALL' || (r.period || 'MONTH') === rankPeriodFilter))
           .slice()
-          .sort((a, b) => Number(b.points) - Number(a.points));
+          .sort((a, b) => (Number(b.points) - Number(a.points)) || (Number(b.booyahs || 0) - Number(a.booyahs || 0)) || (Number(b.kills || 0) - Number(a.kills || 0)));
 
         const top3 = [list[1], list[0], list[2]];
         const podiumOrder = [
@@ -1265,8 +1327,22 @@
               </div>
               <div class="text-xs text-zinc-400">Team: <strong class="text-zinc-200">${escapeHtml(r.teamName)}</strong> &bull; ${escapeHtml(t ? t.date : '')}</div>
               ${(() => { const rm = roomsMap[r.tournamentId] || t || {}; if (!canSeeRoom) return '<div class="text-[11px] text-amber-300">Room ID locked until Admin verifies your payment UTR.</div>'; return rm.roomId ? `<div class="p-3 rounded-xl bg-zinc-950 border border-emerald-500/30 flex items-center justify-between gap-2 text-xs text-emerald-300 font-mono"><div>ID: <strong>${escapeHtml(rm.roomId)}</strong> &bull; Pass: <strong>${escapeHtml(rm.roomPass || '—')}</strong></div><button type="button" data-copy-room="${escapeHtml(rm.roomId)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-sans font-bold text-[10px]">Copy ID</button></div>` : '<div class="text-[11px] text-zinc-500">Room ID &amp; Password will appear here 15 min before match.</div>'; })()}
+              ${canSeeRoom ? `<div class="flex items-center justify-between pt-1"><span class="text-[11px] text-zinc-400">Match Check-In:</span><button type="button" data-checkin-reg="${escapeHtml(r.id)}" class="px-3 py-1 rounded-full text-[11px] font-bold ${r.checkedIn ? 'bg-emerald-600 text-white' : 'bg-zinc-800 text-zinc-200 hover:bg-zinc-700'}">${r.checkedIn ? 'Checked-In ✅' : 'Check-In Ready'}</button></div>` : ''}
             </div>`;
         }).join('');
+        el.querySelectorAll('[data-checkin-reg]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const rid = btn.getAttribute('data-checkin-reg');
+            const reg = state.registrations.find(x => x.id === rid);
+            if (reg && !reg.checkedIn) {
+              reg.checkedIn = true;
+              saveStateLocal();
+              renderMyMatch();
+              if (fbDb) { try { await fbDb.collection('ngg_scrims_regs').doc(rid).set({ checkedIn: true }, { merge: true }); } catch (e) {} }
+              showToast('Checked-In! Admin notified you are ready.');
+            }
+          });
+        });
         el.querySelectorAll('[data-copy-room]').forEach(btn => {
           btn.addEventListener('click', () => {
             const val = btn.getAttribute('data-copy-room');
@@ -1293,6 +1369,12 @@
           <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
             <div class="font-bold text-white mb-1">Match Rules &amp; Info</div>
             <p class="text-zinc-400">${escapeHtml(t.map)} • Slots: ${regCount}/${t.slots}. Join 15 mins before match start. Fair Play Policy applies.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1.5">
+            <div class="font-bold text-white">Registered Squads (${regCount}/${t.slots})</div>
+            <div class="max-h-32 overflow-y-auto space-y-1">
+              ${state.registrations.filter(r => r.tournamentId === t.id).map(r => `<div class="flex justify-between text-[11px]"><span class="text-zinc-200">#${r.slotNumber} ${escapeHtml(r.teamName)}</span><span class="${(r.status || 'VERIFIED') === 'VERIFIED' ? 'text-emerald-400' : 'text-amber-300'} font-bold">${escapeHtml(r.status || 'VERIFIED')}</span></div>`).join('') || '<div class="text-zinc-500">No squads registered yet. Be the first!</div>'}
+            </div>
           </div>`;
         document.getElementById('btnDetRegister').onclick = () => { closeModal('modalScrimDetails'); openRegisterModal(t.id); };
         openModal('modalScrimDetails');
@@ -1419,7 +1501,28 @@
         ['linkWaCard', 'drawerWa'].forEach(id => document.getElementById(id).href = safeUrl(s.whatsappChannel));
       }
 
+      function renderWinners() {
+        const wrap = document.getElementById('homeWinnersWrap');
+        const listEl = document.getElementById('homeWinnersList');
+        if (!state.results || state.results.length === 0) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        wrap.classList.remove('hidden');
+        listEl.innerHTML = state.results.slice().reverse().slice(0, 3).map(res => `
+          <div class="rounded-2xl bg-zinc-900 border border-amber-500/30 p-4 space-y-1.5 text-xs">
+            <div class="flex justify-between items-center">
+              <span class="font-black text-sm text-white">${escapeHtml(res.tournamentTitle)}</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold text-[10px]">RESULT</span>
+            </div>
+            <div class="text-amber-300 font-bold">#1 Winner: ${escapeHtml(res.winner1)}</div>
+            ${res.winner2 ? `<div class="text-zinc-300">#2: ${escapeHtml(res.winner2)} ${res.winner3 ? '&bull; #3: ' + escapeHtml(res.winner3) : ''}</div>` : ''}
+            ${res.mvp ? `<div class="text-emerald-400 font-semibold">MVP: ${escapeHtml(res.mvp)}</div>` : ''}
+          </div>`).join('');
+      }
+
       function renderAll() {
+        renderWinners();
         updateAuthUI();
         renderScrims();
         renderFeed();

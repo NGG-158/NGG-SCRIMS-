@@ -90,6 +90,8 @@
         <button type="button" data-tab="registrations" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Registrations</button>
         <button type="button" data-tab="feed" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Feed Posts</button>
         <button type="button" data-tab="ranking" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Rankings</button>
+        <button type="button" data-tab="results" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Winners &amp; MVP</button>
+        <button type="button" data-tab="bans" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Ban / Blacklist</button>
         <button id="tabBtnStaff" type="button" data-tab="staff" class="hidden tab-btn px-4 py-2 rounded-full text-xs font-bold bg-amber-500/20 border border-amber-500/40 text-amber-300">Boss: Staff &amp; Admins</button>
         <button id="tabBtnSettings" type="button" data-tab="settings" class="hidden tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Boss: Settings &amp; Backup</button>
       </div>
@@ -113,6 +115,10 @@
             <input id="tPrize" type="text" required placeholder="Prize (e.g. ₹1,500 or Certificate)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
             <input id="tFee" type="text" required placeholder="Entry Fee (0 for Free, or 50)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
             <input id="tSlots" type="number" required value="12" min="2" max="100" placeholder="Max Teams" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <select id="tTier" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
+              <option value="TIER-3">Tier-3 (Open)</option><option value="TIER-2">Tier-2 (Semi-Pro)</option><option value="TIER-1">Tier-1 (Pro)</option>
+            </select>
+            <input id="tStartTime" type="datetime-local" title="Countdown Start Time" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
             <select id="tStatus" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
               <option value="OPEN">OPEN</option><option value="LIVE">LIVE</option><option value="COMPLETED">COMPLETED</option>
             </select>
@@ -148,6 +154,18 @@
 
       <!-- TAB 4: RANKINGS -->
       <div id="pane-ranking" class="pane hidden space-y-3">
+        <form id="formAutoCalc" class="p-4 rounded-2xl bg-zinc-900 border border-amber-500/30 space-y-2.5">
+          <div class="text-xs font-black text-amber-300 uppercase">Official Auto-Points Calculator (Free Fire 12-pt / BGMI 10-pt)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <input id="calcTeam" type="text" required placeholder="Team Name" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <select id="calcGame" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
+              <option value="FF">Free Fire (12-pt)</option><option value="BGMI">BGMI (10-pt)</option>
+            </select>
+            <input id="calcPlace" type="number" required min="1" max="25" placeholder="Rank (#1-16)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <input id="calcKills" type="number" required min="0" max="60" placeholder="Kills" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <button type="submit" class="px-3 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs">Calculate &amp; Add</button>
+          </div>
+        </form>
         <form id="formRank" class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 grid grid-cols-2 sm:grid-cols-5 gap-2">
           <input id="rankTeam" type="text" required placeholder="Team Name" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
           <select id="rankMode" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
@@ -160,6 +178,32 @@
           <button type="submit" class="px-3 py-2 rounded-xl bg-red-600 text-white font-bold text-xs">Add Team</button>
         </form>
         <div id="adminRankList" class="space-y-2"></div>
+      </div>
+
+      <!-- TAB 4B: WINNERS & MVP -->
+      <div id="pane-results" class="pane hidden space-y-3">
+        <form id="formResults" class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-2.5">
+          <div class="text-xs font-bold text-amber-400 uppercase">Publish Match Result (Auto-Adds Ranking Points)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="resTourn" type="text" required placeholder="Scrim Title (e.g. 2 PM CLASH SQUAD)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <select id="resMode" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white"><option value="BR">Battle Royale</option><option value="CS">Clash Squad</option></select>
+            <input id="resW1" type="text" required placeholder="#1 Winner Team (+12 pts)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <input id="resW2" type="text" placeholder="#2 Team (+9 pts)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <input id="resW3" type="text" placeholder="#3 Team (+8 pts)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <input id="resMvp" type="text" placeholder="MVP Player IGN" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+          </div>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs">Publish Result &amp; Add Points</button>
+        </form>
+        <div id="adminResultsList" class="space-y-2"></div>
+      </div>
+
+      <!-- TAB 4C: BAN / BLACKLIST -->
+      <div id="pane-bans" class="pane hidden space-y-3">
+        <form id="formBan" class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex gap-2">
+          <input id="banTarget" type="text" required placeholder="Enter Cheater UID or Email to Ban" class="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-bold text-xs">Ban User</button>
+        </form>
+        <div id="adminBanList" class="space-y-2"></div>
       </div>
 
       <!-- TAB 5: BOSS ONLY - STAFF & ADMINS -->
@@ -233,9 +277,13 @@
         registrations: [],
         feed: [],
         rankings: [],
-        admins: []
+        admins: [],
+        banned: [],
+        results: []
       };
       if (!Array.isArray(state.admins)) state.admins = [];
+      if (!Array.isArray(state.banned)) state.banned = [];
+      if (!Array.isArray(state.results)) state.results = [];
 
       let currentUser = null;
       let isBoss = false;
@@ -258,6 +306,8 @@
             tournaments: publicTourns,
             feed: state.feed,
             rankings: state.rankings,
+            banned: state.banned,
+            results: state.results,
             updatedAt: Date.now()
           };
           if (isBoss) {
@@ -278,6 +328,8 @@
             if (Array.isArray(d.feed)) state.feed = d.feed;
             if (Array.isArray(d.rankings)) state.rankings = d.rankings;
             if (Array.isArray(d.admins)) state.admins = d.admins;
+            if (Array.isArray(d.banned)) state.banned = d.banned;
+            if (Array.isArray(d.results)) state.results = d.results;
             evaluateAccess();
             renderAll();
           }
@@ -394,6 +446,8 @@
           document.getElementById('tFee').value = t.fee;
           document.getElementById('tSlots').value = t.slots;
           document.getElementById('tStatus').value = t.status;
+          document.getElementById('tTier').value = t.tier || 'TIER-3';
+          document.getElementById('tStartTime').value = t.startTime || '';
           document.getElementById('tRoomId').value = t.roomId || '';
           document.getElementById('tRoomPass').value = t.roomPass || '';
           document.getElementById('btnCancelEditTourn').classList.remove('hidden');
@@ -409,7 +463,7 @@
           const st = r.status || 'VERIFIED';
           return `
           <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div><strong>${escapeHtml(r.teamName)}</strong> (Slot #${r.slotNumber}) <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${st === 'VERIFIED' ? 'bg-emerald-500/20 text-emerald-400' : (st === 'REJECTED' ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-300')}">${escapeHtml(st)}</span><div class="text-zinc-400">Cap: ${escapeHtml(r.captainName)} • WA: ${escapeHtml(r.whatsapp)} ${r.utr ? '• UTR: ' + escapeHtml(r.utr) : ''}</div></div>
+            <div><strong>${escapeHtml(r.teamName)}</strong> (Slot #${r.slotNumber}) <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${st === 'VERIFIED' ? 'bg-emerald-500/20 text-emerald-400' : (st === 'REJECTED' ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-300')}">${escapeHtml(st)}</span> ${r.checkedIn ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300">READY ✅</span>' : ''}<div class="text-zinc-400">Cap: ${escapeHtml(r.captainName)} • WA: ${escapeHtml(r.whatsapp)} ${r.utr ? '• UTR: ' + escapeHtml(r.utr) : ''}</div></div>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" data-ver-reg="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 text-emerald-300 font-bold text-[10px]">Verify</button>
               <button type="button" data-rej-reg="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold text-[10px]">Reject</button>
@@ -459,6 +513,28 @@
         document.querySelectorAll('[data-del-rank]').forEach(b => b.addEventListener('click', () => {
           state.rankings.splice(Number(b.getAttribute('data-del-rank')), 1);
           saveCloud(); renderAll(); showToast('Team removed from ranking.');
+        }));
+
+        // Results List
+        document.getElementById('adminResultsList').innerHTML = state.results.slice().reverse().map((res, idx) => `
+          <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs flex justify-between items-center gap-2">
+            <div><strong>${escapeHtml(res.tournamentTitle)}</strong><div class="text-amber-300">#1 ${escapeHtml(res.winner1)} ${res.mvp ? '• MVP: ' + escapeHtml(res.mvp) : ''}</div></div>
+            <button type="button" data-del-res="${state.results.length - 1 - idx}" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 font-bold">Del</button>
+          </div>`).join('') || '<div class="text-xs text-zinc-500">No results published yet.</div>';
+        document.querySelectorAll('[data-del-res]').forEach(b => b.addEventListener('click', () => {
+          state.results.splice(Number(b.getAttribute('data-del-res')), 1);
+          saveCloud(); renderAll(); showToast('Result deleted.');
+        }));
+
+        // Ban List
+        document.getElementById('adminBanList').innerHTML = state.banned.map((bVal, i) => `
+          <div class="p-3 rounded-xl bg-zinc-900 border border-rose-500/30 text-xs flex justify-between items-center">
+            <span class="font-mono text-rose-300">${escapeHtml(bVal)}</span>
+            <button type="button" data-unban="${i}" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-200 font-bold">Unban</button>
+          </div>`).join('') || '<div class="text-xs text-zinc-500">No banned UIDs or Emails.</div>';
+        document.querySelectorAll('[data-unban]').forEach(b => b.addEventListener('click', () => {
+          state.banned.splice(Number(b.getAttribute('data-unban')), 1);
+          saveCloud(); renderAll(); showToast('User unbanned.');
         }));
 
         // Boss Staff List
@@ -514,6 +590,8 @@
           fee: document.getElementById('tFee').value.trim(),
           slots: Number(document.getElementById('tSlots').value) || 12,
           status: document.getElementById('tStatus').value,
+          tier: document.getElementById('tTier').value,
+          startTime: document.getElementById('tStartTime').value,
           roomId: document.getElementById('tRoomId').value.trim(),
           roomPass: document.getElementById('tRoomPass').value.trim()
         };
@@ -546,6 +624,29 @@
         saveCloud(); renderAll(); showToast('Feed published!');
       });
 
+      document.getElementById('formAutoCalc').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const team = document.getElementById('calcTeam').value.trim();
+        const game = document.getElementById('calcGame').value;
+        const place = Number(document.getElementById('calcPlace').value);
+        const kills = Number(document.getElementById('calcKills').value) || 0;
+        const ffTable = [12, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+        const bgmiTable = [10, 6, 5, 4, 3, 2, 1, 1];
+        const tbl = game === 'FF' ? ffTable : bgmiTable;
+        const placePts = (place >= 1 && place <= tbl.length) ? tbl[place - 1] : 0;
+        const total = placePts + kills;
+        const existing = state.rankings.find(r => r.team.toLowerCase() === team.toLowerCase() && r.mode === 'BR');
+        if (existing) {
+          existing.points = Number(existing.points || 0) + total;
+          existing.booyahs = Number(existing.booyahs || 0) + (place === 1 ? 1 : 0);
+          existing.kills = Number(existing.kills || 0) + kills;
+        } else {
+          state.rankings.push({ team, mode: 'BR', period: 'MONTH', points: total, booyahs: place === 1 ? 1 : 0, kills });
+        }
+        e.target.reset();
+        saveCloud(); renderAll(); showToast(`${team}: +${total} pts (${placePts} place + ${kills} kills)`);
+      });
+
       document.getElementById('formRank').addEventListener('submit', (e) => {
         e.preventDefault();
         state.rankings.push({
@@ -556,6 +657,38 @@
         });
         e.target.reset();
         saveCloud(); renderAll(); showToast('Team added to ranking!');
+      });
+
+      document.getElementById('formResults').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const mode = document.getElementById('resMode').value;
+        const w1 = document.getElementById('resW1').value.trim();
+        const w2 = document.getElementById('resW2').value.trim();
+        const w3 = document.getElementById('resW3').value.trim();
+        state.results.push({
+          tournamentTitle: document.getElementById('resTourn').value.trim(),
+          winner1: w1, winner2: w2, winner3: w3,
+          mvp: document.getElementById('resMvp').value.trim()
+        });
+        const addPts = (team, pts) => {
+          if (!team) return;
+          const existing = state.rankings.find(r => r.team.toLowerCase() === team.toLowerCase() && r.mode === mode);
+          if (existing) existing.points = Number(existing.points || 0) + pts;
+          else state.rankings.push({ team, mode, period: 'MONTH', points: pts });
+        };
+        addPts(w1, 12); addPts(w2, 9); addPts(w3, 8);
+        e.target.reset();
+        saveCloud(); renderAll(); showToast('Result published & Ranking points added!');
+      });
+
+      document.getElementById('formBan').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = document.getElementById('banTarget').value.trim();
+        if (val && !state.banned.includes(val)) {
+          state.banned.push(val);
+          saveCloud(); renderAll(); showToast('Banned: ' + val);
+        }
+        e.target.reset();
       });
 
       document.getElementById('formAddAdmin').addEventListener('submit', (e) => {
