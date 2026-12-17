@@ -139,6 +139,10 @@
           <span class="text-xs text-zinc-400">All Registered Squads</span>
           <button id="btnExportCsv" type="button" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Export CSV</button>
         </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 rounded-xl bg-zinc-900 border border-zinc-800 p-3">
+          <div class="text-xs text-zinc-300 font-semibold">Verified teams ne auto slot numbers (#1, #2, #3...) aapo</div>
+          <button id="btnAutoAllotSlots" type="button" class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Auto Slot Allotment</button>
+        </div>
         <div id="adminRegList" class="space-y-2"></div>
       </div>
 
@@ -191,10 +195,67 @@
             <input id="resW2" type="text" placeholder="#2 Team (+9 pts)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
             <input id="resW3" type="text" placeholder="#3 Team (+8 pts)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
             <input id="resMvp" type="text" placeholder="MVP Player IGN" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <input id="resPhotoUrl" type="url" placeholder="Winner / Result Screenshot URL (optional)" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white focus:border-red-500 focus:outline-none">
+            <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 flex items-center justify-between gap-2">
+              <label class="text-[11px] text-zinc-300 font-semibold">1-Tap Result Screenshot Scan (OCR)</label>
+              <input id="resOcrFile" type="file" accept="image/*" class="text-[10px] text-zinc-400 max-w-[170px]">
+            </div>
+            <div id="resOcrStatus" class="hidden text-[10px] text-amber-400"></div>
           </div>
           <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs">Publish Result &amp; Add Points</button>
         </form>
         <div id="adminResultsList" class="space-y-2"></div>
+        <div class="mt-4 rounded-2xl bg-zinc-900 border border-emerald-500/30 p-4 space-y-2.5">
+          <h3 class="text-sm font-black text-emerald-400">Prize Payout Proof (Payment Screenshot)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="proofTeam" type="text" placeholder="Winner Team Name" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <input id="proofAmount" type="text" placeholder="Amount (e.g. ₹500)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <input id="proofImgUrl" type="url" placeholder="Screenshot Image URL" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+          </div>
+          <button id="btnAddPayoutProof" type="button" class="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Add Payout Proof</button>
+          <div id="adminProofList" class="space-y-2 pt-2"></div>
+        </div>
+        <div class="mt-4 rounded-2xl bg-zinc-900 border border-emerald-500/30 p-4 space-y-2.5">
+          <h3 class="text-sm font-black text-emerald-400">Prize Wallet Credit &amp; Withdraw Requests</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="walEmail" type="email" placeholder="Player Email" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <input id="walAmount" type="number" placeholder="Add Amount (₹)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <button id="btnCreditWallet" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Credit Wallet</button>
+          </div>
+          <div id="adminWithdrawList" class="space-y-2 pt-2"></div>
+        </div>
+
+        <div class="mt-4 rounded-2xl bg-zinc-900 border border-sky-500/30 p-4 space-y-2.5">
+          <h3 class="text-sm font-black text-sky-400">In-App Live Support Chat (Reply)</h3>
+          <div id="adminChatList" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+          <div class="flex gap-2">
+            <input id="adminChatReply" type="text" placeholder="Reply to player..." class="flex-1 rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <button id="btnAdminChatSend" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">Reply</button>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-2xl bg-zinc-900 border border-amber-500/30 p-4 space-y-2.5">
+          <h3 class="text-sm font-black text-amber-400">Sunday Mega Tournament Bracket (Group A/B/C/D)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <select id="brkGroup" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <option value="A">Group A</option>
+              <option value="B">Group B</option>
+              <option value="C">Group C</option>
+              <option value="D">Group D</option>
+            </select>
+            <input id="brkTeam" type="text" placeholder="Team Name" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <button id="btnAddBracketTeam" type="button" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">Add to Group</button>
+          </div>
+          <div id="adminBracketList" class="text-[11px] text-zinc-300 space-y-1 pt-1"></div>
+        </div>
+        <div class="mt-4 rounded-2xl bg-zinc-900 border border-cyan-500/30 p-4 space-y-2.5">
+          <h3 class="text-sm font-black text-cyan-400">Waiting List &amp; Season Settings</h3>
+          <div id="adminWaitlistEl" class="space-y-1.5 text-xs text-zinc-300"></div>
+          <div class="flex gap-2 pt-2">
+            <input id="admSeasonInput" type="text" placeholder="Season Name (e.g. SEASON 1)" class="flex-1 rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <button id="btnSaveSeason" type="button" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">Save Season</button>
+          </div>
+        </div>
       </div>
 
       <!-- TAB 4C: BAN / BLACKLIST -->
@@ -278,6 +339,13 @@
         feed: [],
         rankings: [],
         admins: [],
+        payoutProofs: [],
+        wallets: [],
+        withdrawRequests: [],
+        supportMessages: [],
+        brackets: { A: [], B: [], C: [], D: [] },
+        clips: [],
+        waitlist: [],
         banned: [],
         results: []
       };
@@ -750,6 +818,226 @@
       });
 
       evaluateAccess();
+      
+      // === Auto Slot Allotment ===
+      const btnAutoAllot = document.getElementById('btnAutoAllotSlots');
+      if (btnAutoAllot) {
+        btnAutoAllot.addEventListener('click', () => {
+          const usedByTourn = {};
+          let allotted = 0;
+          state.registrations.forEach(r => {
+            if ((r.status || '').toUpperCase() === 'VERIFIED' && r.slotNumber) {
+              const key = r.tournamentId || 'default';
+              usedByTourn[key] = Math.max(usedByTourn[key] || 0, Number(r.slotNumber) || 0);
+            }
+          });
+          state.registrations.forEach(r => {
+            if ((r.status || '').toUpperCase() === 'VERIFIED' && !r.slotNumber) {
+              const key = r.tournamentId || 'default';
+              usedByTourn[key] = (usedByTourn[key] || 0) + 1;
+              r.slotNumber = usedByTourn[key];
+              allotted++;
+            }
+          });
+          if (allotted > 0) {
+            saveCloud();
+            renderAll();
+            showToast(allotted + ' verified team(s) allotted slots!');
+          } else {
+            showToast('No unallotted VERIFIED teams found.');
+          }
+        });
+      }
+
+      // === Prize Payout Proof ===
+      function renderProofList() {
+        const el = document.getElementById('adminProofList');
+        if (!el) return;
+        const proofs = Array.isArray(state.payoutProofs) ? state.payoutProofs : [];
+        el.innerHTML = proofs.map((p, i) => `
+          <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 flex items-center justify-between text-xs">
+            <div><b class="text-white">${escapeHtml(p.team)}</b> <span class="text-emerald-400 font-bold">${escapeHtml(p.amount)}</span> <span class="text-[10px] text-zinc-500">${escapeHtml(p.date || '')}</span></div>
+            <button type="button" data-del-proof="${i}" class="px-2 py-1 rounded bg-red-600/20 text-red-400 text-[10px] font-bold">Delete</button>
+          </div>`).join('');
+        el.querySelectorAll('[data-del-proof]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.payoutProofs.splice(Number(btn.dataset.delProof), 1);
+            saveCloud();
+            renderProofList();
+          });
+        });
+      }
+      const btnAddProof = document.getElementById('btnAddPayoutProof');
+      if (btnAddProof) {
+        btnAddProof.addEventListener('click', () => {
+          const team = (document.getElementById('proofTeam').value || '').trim();
+          const amount = (document.getElementById('proofAmount').value || '').trim();
+          const imageUrl = (document.getElementById('proofImgUrl').value || '').trim();
+          if (!team || !amount) { showToast('Team name & amount required'); return; }
+          if (!Array.isArray(state.payoutProofs)) state.payoutProofs = [];
+          state.payoutProofs.push({ team, amount, imageUrl, date: new Date().toLocaleDateString('en-IN') });
+          document.getElementById('proofTeam').value = '';
+          document.getElementById('proofAmount').value = '';
+          document.getElementById('proofImgUrl').value = '';
+          saveCloud();
+          renderProofList();
+          showToast('Payout proof added!');
+        });
+      }
+      renderProofList();
+
+      // === 1-Tap Result Screenshot OCR (on-demand client-side, zero backend) ===
+      const resOcrFile = document.getElementById('resOcrFile');
+      const resOcrStatus = document.getElementById('resOcrStatus');
+      if (resOcrFile) {
+        resOcrFile.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          resOcrStatus.classList.remove('hidden');
+          resOcrStatus.textContent = 'Reading screenshot...';
+          try {
+            if (!window.Tesseract) {
+              await new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+                s.onload = resolve;
+                s.onerror = reject;
+                document.head.appendChild(s);
+              });
+            }
+            const { data: { text } } = await window.Tesseract.recognize(file, 'eng');
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 2);
+            if (lines[0] && document.getElementById('resW1') && !document.getElementById('resW1').value) {
+              document.getElementById('resW1').value = lines[0].slice(0, 40);
+            }
+            resOcrStatus.textContent = 'Scan complete! Verify extracted Winner #1 & save points.';
+          } catch (_) {
+            resOcrStatus.textContent = 'Offline or scan failed — enter Rank/Kills manually.';
+          }
+        });
+      }
+
+      
+      // === PRO ADMIN: Prize Wallet Credit & Withdraw Approval ===
+      function renderAdminWithdraws() {
+        const el = document.getElementById('adminWithdrawList');
+        if (!el) return;
+        const reqs = Array.isArray(state.withdrawRequests) ? state.withdrawRequests : [];
+        el.innerHTML = reqs.length === 0 ? '<div class="text-[11px] text-zinc-500">No withdraw requests yet.</div>'
+          : reqs.map((r, i) => `
+            <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div><b class="text-white">${escapeHtml(r.name || r.email)}</b> • <span class="text-emerald-400">₹${escapeHtml(String(r.amount))}</span> • <span class="text-zinc-400">${escapeHtml(r.upi)}</span> <span class="ml-1 font-bold text-[10px]">[${escapeHtml(r.status || 'PENDING')}]</span></div>
+              <div class="flex gap-1">
+                <button type="button" data-wd-pay="${i}" class="px-2 py-1 rounded bg-emerald-600/20 text-emerald-400 text-[10px] font-bold">Mark Paid</button>
+                <button type="button" data-wd-rej="${i}" class="px-2 py-1 rounded bg-red-600/20 text-red-400 text-[10px] font-bold">Reject</button>
+              </div>
+            </div>`).join('');
+        el.querySelectorAll('[data-wd-pay]').forEach(b => b.addEventListener('click', () => {
+          const r = state.withdrawRequests[Number(b.dataset.wdPay)];
+          r.status = 'PAID';
+          const w = (state.wallets || []).find(x => (r.email && x.email === r.email) || (r.uid && x.uid === r.uid));
+          if (w) w.balance = Math.max(0, Number(w.balance || 0) - Number(r.amount || 0));
+          saveCloud(); renderAdminWithdraws(); showToast('Marked PAID & deducted wallet');
+        }));
+        el.querySelectorAll('[data-wd-rej]').forEach(b => b.addEventListener('click', () => {
+          state.withdrawRequests[Number(b.dataset.wdRej)].status = 'REJECTED';
+          saveCloud(); renderAdminWithdraws(); showToast('Request rejected');
+        }));
+      }
+      const btnCred = document.getElementById('btnCreditWallet');
+      if (btnCred) {
+        btnCred.addEventListener('click', () => {
+          const email = (document.getElementById('walEmail').value || '').trim().toLowerCase();
+          const amt = Number(document.getElementById('walAmount').value || 0);
+          if (!email || amt <= 0) { showToast('Enter email & valid amount'); return; }
+          if (!Array.isArray(state.wallets)) state.wallets = [];
+          let w = state.wallets.find(x => (x.email || '').toLowerCase() === email);
+          if (!w) { w = { email, balance: 0 }; state.wallets.push(w); }
+          w.balance = Number(w.balance || 0) + amt;
+          document.getElementById('walAmount').value = '';
+          saveCloud();
+          showToast('Credited ₹' + amt + ' to ' + email);
+        });
+      }
+      renderAdminWithdraws();
+
+      // === PRO ADMIN: Live Support Chat Reply ===
+      function renderAdminChat() {
+        const el = document.getElementById('adminChatList');
+        if (!el) return;
+        const msgs = Array.isArray(state.supportMessages) ? state.supportMessages : [];
+        el.innerHTML = msgs.slice(-20).map(m => '<div class="rounded-lg bg-zinc-950 border border-zinc-800 p-2 text-[11px]"><b class="' + (m.from === 'admin' ? 'text-red-400' : 'text-sky-400') + '">' + escapeHtml(m.sender) + ':</b> ' + escapeHtml(m.text) + '</div>').join('') || '<div class="text-[11px] text-zinc-500">No support messages yet.</div>';
+      }
+      const btnAdmChat = document.getElementById('btnAdminChatSend');
+      if (btnAdmChat) {
+        btnAdmChat.addEventListener('click', () => {
+          const inp = document.getElementById('adminChatReply');
+          const txt = (inp.value || '').trim();
+          if (!txt) return;
+          if (!Array.isArray(state.supportMessages)) state.supportMessages = [];
+          state.supportMessages.push({
+            sender: 'NGG Admin',
+            from: 'admin',
+            text: txt.slice(0, 300),
+            time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+          });
+          inp.value = '';
+          saveCloud();
+          renderAdminChat();
+          showToast('Reply sent!');
+        });
+      }
+      renderAdminChat();
+
+      // === PRO ADMIN: Mega Tournament Bracket ===
+      function renderAdminBrackets() {
+        const el = document.getElementById('adminBracketList');
+        if (!el) return;
+        const brk = state.brackets || { A: [], B: [], C: [], D: [] };
+        el.innerHTML = ['A', 'B', 'C', 'D'].map(g => '<div><b class="text-amber-400">Group ' + g + ':</b> ' + escapeHtml((brk[g] || []).join(', ') || 'Empty') + '</div>').join('');
+      }
+      const btnBrk = document.getElementById('btnAddBracketTeam');
+      if (btnBrk) {
+        btnBrk.addEventListener('click', () => {
+          const g = document.getElementById('brkGroup').value;
+          const team = (document.getElementById('brkTeam').value || '').trim();
+          if (!team) { showToast('Enter team name'); return; }
+          if (!state.brackets) state.brackets = { A: [], B: [], C: [], D: [] };
+          if (!Array.isArray(state.brackets[g])) state.brackets[g] = [];
+          state.brackets[g].push(team);
+          document.getElementById('brkTeam').value = '';
+          saveCloud();
+          renderAdminBrackets();
+          showToast('Added ' + team + ' to Group ' + g);
+        });
+      }
+      renderAdminBrackets();
+
+      
+      // === ADMIN: Waiting List & Season ===
+      function renderAdminWaitlist() {
+        const el = document.getElementById('adminWaitlistEl');
+        if (!el) return;
+        const wl = Array.isArray(state.waitlist) ? state.waitlist : [];
+        el.innerHTML = wl.length === 0 ? '<div class="text-[11px] text-zinc-500">Waiting list empty.</div>'
+          : wl.map((w, i) => '<div class="rounded-lg bg-zinc-950 border border-zinc-800 p-2 flex justify-between items-center"><span><b>' + escapeHtml(w.team) + '</b> (' + escapeHtml(w.phone || 'N/A') + ')</span><button type="button" data-del-wl="' + i + '" class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 text-[10px] font-bold">Remove</button></div>').join('');
+        el.querySelectorAll('[data-del-wl]').forEach(b => b.addEventListener('click', () => {
+          state.waitlist.splice(Number(b.dataset.delWl), 1);
+          saveCloud(); renderAdminWaitlist();
+        }));
+      }
+      renderAdminWaitlist();
+      const btnSeasonSave = document.getElementById('btnSaveSeason');
+      if (btnSeasonSave) {
+        btnSeasonSave.addEventListener('click', () => {
+          const v = (document.getElementById('admSeasonInput').value || '').trim();
+          if (!v) return;
+          if (!state.settings) state.settings = {};
+          state.settings.seasonName = v.toUpperCase();
+          saveCloud(); showToast('Season updated to ' + state.settings.seasonName);
+        });
+      }
+
       renderAll();
     })();
   </script>

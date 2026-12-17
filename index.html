@@ -74,7 +74,7 @@
 
           <div class="mt-5 grid grid-cols-2 gap-2.5 w-full max-w-sm">
             <button type="button" data-nav="scrims" class="py-2.5 px-4 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm shadow-md shadow-red-600/25 transition">
-              Register team
+              TEAM REGISTER KARO
             </button>
             <button type="button" data-nav="ranking" class="py-2.5 px-4 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-bold text-xs sm:text-sm border border-zinc-700 transition">
               Team ranking
@@ -111,6 +111,95 @@
         </div>
         <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-400 shrink-0"></i>
       </div>
+
+      
+      <!-- Quick Trust & Player Hub Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button id="btnOpenBanList" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-red-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-red-400">Ban List</div>
+          <div class="text-[10px] text-zinc-400">Cheaters public list</div>
+        </button>
+        <button id="btnOpenPayoutProof" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-emerald-400">Payout Proof</div>
+          <div class="text-[10px] text-zinc-400">Prize payment proof</div>
+        </button>
+        <button id="btnOpenAntiCheat" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-amber-400">Anti-Cheat Rules</div>
+          <div class="text-[10px] text-zinc-400">Fair play &amp; ban rules</div>
+        </button>
+        <button id="btnEnablePush" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-blue-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-blue-400">Scrim Alerts</div>
+          <div id="pushBtnSub" class="text-[10px] text-zinc-400">Enable notifications</div>
+        </button>
+      </div>
+
+      <!-- Pro Features: Prize Wallet, Team Card, Support Chat, Tournament Bracket -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button id="btnOpenWallet" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-emerald-400">Prize Wallet</div>
+          <div id="homeWalletPreview" class="text-[10px] text-zinc-400">Balance &amp; Withdraw</div>
+        </button>
+        <button id="btnOpenTeamCard" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-purple-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-purple-400">Team Card</div>
+          <div class="text-[10px] text-zinc-400">Share IG Story PNG</div>
+        </button>
+        <button id="btnOpenSupportChat" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-sky-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-sky-400">Live Chat</div>
+          <div class="text-[10px] text-zinc-400">Message Admin</div>
+        </button>
+        <button id="btnOpenBracket" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-amber-400">Mega Bracket</div>
+          <div class="text-[10px] text-zinc-400">Group A/B/C/D</div>
+        </button>
+      </div>
+
+      <!-- Season 1 & NGG Coins Hub (All 9 New Features) -->
+      <div class="rounded-2xl bg-gradient-to-r from-red-950/60 via-zinc-900 to-zinc-900 border border-red-500/30 p-3 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400" id="homeSeasonLabel">SEASON 1 LIVE</div>
+          <div class="text-xs font-black text-white">Champion Trophy + Cash + NGG Jersey</div>
+        </div>
+        <div class="px-3 py-1.5 rounded-full bg-zinc-950 border border-amber-500/40 text-xs font-black text-amber-400 whitespace-nowrap">
+          🪙 <span id="homeCoinsCount">0</span> Coins
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button id="btnOpenSpin" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-amber-400">Lucky Spin</div>
+          <div class="text-[10px] text-zinc-400">Daily free reward</div>
+        </button>
+        <button id="btnOpenBattlePass" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-red-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-red-400">Battle Pass</div>
+          <div class="text-[10px] text-zinc-400">₹49 Monthly VIP</div>
+        </button>
+        <button id="btnOpenLogoMaker" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-pink-400">Logo Maker</div>
+          <div class="text-[10px] text-zinc-400">Custom team PNG</div>
+        </button>
+        <button id="btnOpenClips" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-violet-400">Clip of Day</div>
+          <div class="text-[10px] text-zinc-400">15s clip &amp; vote</div>
+        </button>
+        <button id="btnOpenWaitlist" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-cyan-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-cyan-400">Waiting List</div>
+          <div class="text-[10px] text-zinc-400">Auto-slot backup</div>
+        </button>
+        <button id="btnOpenPosterMaker" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-orange-400">Auto Poster</div>
+          <div class="text-[10px] text-zinc-400">IG scrim poster</div>
+        </button>
+        <button id="btnOpenFantasy" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-emerald-400">Fantasy Pick</div>
+          <div class="text-[10px] text-zinc-400">Predict &amp; earn coins</div>
+        </button>
+        <button id="btnOpenSeason" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-yellow-500/50 p-3 text-left transition">
+          <div class="text-xs font-black text-yellow-400">Season Hub</div>
+          <div class="text-[10px] text-zinc-400">Trophy &amp; rewards</div>
+        </button>
+      </div>
+
+
 
       <!-- Today's Scrims -->
       <div class="space-y-4">
@@ -279,6 +368,7 @@
 
     <!-- ==================== TAB 5: MY MATCH ==================== -->
     <section id="tab-mymatch" class="tab-view hidden space-y-4">
+      <div id="myTeamDashboard" class="hidden rounded-2xl bg-zinc-900 border border-zinc-800 p-4 mb-3"></div>
       <div>
         <h2 class="text-2xl font-black tracking-tight">My Match</h2>
         <p class="text-xs text-zinc-400 mt-1">Your registered teams, room ID and password, and results.</p>
@@ -1045,7 +1135,18 @@
           const msg = encodeURIComponent(`Join *${t.title}* (${t.game}) on NGG SCRIMS!\nTime: ${t.date}\nPrize: ${t.prize}\nRegister now: ${window.location.href}`);
           window.open(`https://wa.me/?text=${msg}`, '_blank');
         }));
-        document.getElementById('heroStatScrims').textContent = state.tournaments.length;
+        const heroScrimEl = document.getElementById('heroStatScrims');
+        if (heroScrimEl) {
+          if (state.tournaments.length > 0) {
+            heroScrimEl.textContent = state.tournaments.length;
+            heroScrimEl.className = 'text-base font-black text-white';
+          } else {
+            heroScrimEl.textContent = '8 PM';
+            heroScrimEl.className = 'text-sm font-black text-amber-400';
+          }
+          const lbl = heroScrimEl.nextElementSibling;
+          if (lbl) lbl.textContent = state.tournaments.length > 0 ? 'Active Scrims' : 'Coming Soon';
+        }
         document.getElementById('heroStatTeams').textContent = state.registrations.length;
       }
 
@@ -1298,6 +1399,21 @@
 
       // My Match (Copy ID bug FIXED with safe event listeners!)
       function renderMyMatch() {
+        const dashEl = document.getElementById('myTeamDashboard');
+        if (dashEl && currentUser) {
+          const mine = state.registrations.filter(r => r.uid === currentUser.uid || (currentUser.email && r.email === currentUser.email));
+          const verified = mine.filter(r => (r.status || '').toUpperCase() === 'VERIFIED');
+          dashEl.classList.remove('hidden');
+          dashEl.innerHTML = `
+            <div class="text-[11px] font-black text-red-400 uppercase tracking-wider mb-2">My Team Dashboard</div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2"><div class="text-sm font-black text-white">${mine.length}</div><div class="text-[10px] text-zinc-400">Joined</div></div>
+              <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2"><div class="text-sm font-black text-emerald-400">${verified.length}</div><div class="text-[10px] text-zinc-400">Verified Slots</div></div>
+              <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2"><div class="text-sm font-black text-amber-400">${mine.filter(r => r.slotNumber).length}</div><div class="text-[10px] text-zinc-400">Allotted</div></div>
+            </div>`;
+        } else if (dashEl) {
+          dashEl.classList.add('hidden');
+        }
         const el = document.getElementById('myMatchContent');
         if (!currentUser) {
           el.innerHTML = `
@@ -1518,6 +1634,7 @@
             <div class="text-amber-300 font-bold">#1 Winner: ${escapeHtml(res.winner1)}</div>
             ${res.winner2 ? `<div class="text-zinc-300">#2: ${escapeHtml(res.winner2)} ${res.winner3 ? '&bull; #3: ' + escapeHtml(res.winner3) : ''}</div>` : ''}
             ${res.mvp ? `<div class="text-emerald-400 font-semibold">MVP: ${escapeHtml(res.mvp)}</div>` : ''}
+            ${res.photoUrl ? `<img src="${safeUrl(res.photoUrl)}" alt="Winner screenshot" class="mt-2 w-full rounded-xl border border-zinc-800 object-cover max-h-48">` : ''}
           </div>`).join('');
       }
 
@@ -1531,8 +1648,656 @@
         syncSocialLinks();
         if (typeof lucide !== 'undefined') lucide.createIcons();
       }
+      
+      // === PWA Service Worker Registration & Install Prompt ===
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+      let deferredPrompt = null;
+      const pwaBanner = document.getElementById('pwaInstallBanner');
+      const btnPwaInstall = document.getElementById('btnPwaInstall');
+      const btnPwaDismiss = document.getElementById('btnPwaDismiss');
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (pwaBanner) pwaBanner.classList.remove('hidden');
+      });
+      if (btnPwaInstall) {
+        btnPwaInstall.addEventListener('click', async () => {
+          if (!deferredPrompt) { showToast('Chrome menu (⋮) -> Install App par tap karo.'); return; }
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          if (pwaBanner) pwaBanner.classList.add('hidden');
+        });
+      }
+      if (btnPwaDismiss) {
+        btnPwaDismiss.addEventListener('click', () => { if (pwaBanner) pwaBanner.classList.add('hidden'); });
+      }
+
+      // Sync Floating WhatsApp FAB
+      function syncFabWhatsapp() {
+        const fab = document.getElementById('fabWhatsapp');
+        if (!fab) return;
+        const wa = (state.settings && state.settings.whatsapp) ? String(state.settings.whatsapp).replace(/\D/g, '') : '919426673024';
+        fab.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hello NGG SCRIMS Team, I need help!');
+      }
+      syncFabWhatsapp();
+
+      // Trust Modals: Public Ban List, Prize Payout Proof, Anti-Cheat Rules
+      const trustModal = document.getElementById('trustInfoModal');
+      const trustTitle = document.getElementById('trustInfoTitle');
+      const trustBody = document.getElementById('trustInfoBody');
+      function showTrustModal(title, html) {
+        if (!trustModal) return;
+        trustTitle.textContent = title;
+        trustBody.innerHTML = html;
+        trustModal.classList.remove('hidden');
+      }
+      const btnCloseTrust = document.getElementById('btnCloseTrustModal');
+      if (btnCloseTrust) btnCloseTrust.addEventListener('click', () => trustModal.classList.add('hidden'));
+      if (trustModal) trustModal.addEventListener('click', (e) => { if (e.target === trustModal) trustModal.classList.add('hidden'); });
+
+      const btnBan = document.getElementById('btnOpenBanList');
+      if (btnBan) {
+        btnBan.addEventListener('click', () => {
+          const list = Array.isArray(state.banned) ? state.banned : [];
+          const body = list.length === 0
+            ? '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-4 text-center text-zinc-400">No banned cheaters yet. Fair play lobby!</div>'
+            : list.map(b => '<div class="rounded-xl bg-zinc-900 border border-red-500/30 p-3 flex justify-between items-center"><span class="font-bold text-red-400">' + escapeHtml(typeof b === 'string' ? b : (b.target || b.name || 'Banned')) + '</span><span class="px-2 py-0.5 rounded-full bg-red-600/20 text-red-300 text-[10px] font-bold">BANNED</span></div>').join('');
+          showTrustModal('Public Cheater Ban List', body);
+        });
+      }
+
+      const btnProof = document.getElementById('btnOpenPayoutProof');
+      if (btnProof) {
+        btnProof.addEventListener('click', () => {
+          const proofs = Array.isArray(state.payoutProofs) ? state.payoutProofs : [];
+          const body = proofs.length === 0
+            ? '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-4 text-center text-zinc-400">Prize payout screenshots will appear here after each tournament.</div>'
+            : proofs.slice().reverse().map(p => '<div class="rounded-xl bg-zinc-900 border border-emerald-500/30 p-3 space-y-1.5"><div class="flex justify-between font-bold"><span class="text-white">' + escapeHtml(p.team || 'Winner') + '</span><span class="text-emerald-400">' + escapeHtml(p.amount || '') + '</span></div>' + (p.date ? '<div class="text-[10px] text-zinc-400">' + escapeHtml(p.date) + '</div>' : '') + (p.imageUrl ? '<img src="' + safeUrl(p.imageUrl) + '" alt="Payout proof" class="w-full rounded-lg border border-zinc-800 max-h-48 object-cover">' : '') + '</div>').join('');
+          showTrustModal('Prize Payout Proof', body);
+        });
+      }
+
+      const btnAntiCheat = document.getElementById('btnOpenAntiCheat');
+      if (btnAntiCheat) {
+        btnAntiCheat.addEventListener('click', () => {
+          showTrustModal('Rules & Anti-Cheat Ban Policy', `
+            <div class="space-y-2.5 leading-relaxed">
+              <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3"><b class="text-white">Strict Assigned Slot Rule:</b> Sit only in your allotted slot. Wrong slot players will be kicked before match start.</div>
+              <div class="rounded-xl bg-zinc-900 border border-red-500/30 p-3"><b class="text-red-400">Zero Hacking / Cheating:</b> Any hack, config file, script, panel, emulator bypass, or teaming leads to an <b>instant permanent ban</b> and prize forfeiture.</div>
+              <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3"><b class="text-amber-400">Room ID &amp; Password:</b> Only VERIFIED teams receive Room ID &amp; Password 10–15 mins before match start. Do not share credentials.</div>
+              <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3"><b class="text-emerald-400">Scoring &amp; Disputes:</b> Official Free Fire (12-pt) / BGMI 2026 (10-pt) scoring applies. Submit screen recording within 30 mins for any dispute.</div>
+            </div>
+          `);
+        });
+      }
+
+      // Web Push / Match Notification Permission
+      const btnPush = document.getElementById('btnEnablePush');
+      const pushSub = document.getElementById('pushBtnSub');
+      function updatePushLabel() {
+        if (!pushSub) return;
+        if (!('Notification' in window)) { pushSub.textContent = 'Not supported'; return; }
+        pushSub.textContent = Notification.permission === 'granted' ? 'Alerts ON ✓' : (Notification.permission === 'denied' ? 'Blocked in browser' : 'Enable notifications');
+      }
+      updatePushLabel();
+      if (btnPush) {
+        btnPush.addEventListener('click', async () => {
+          if (!('Notification' in window)) { showToast('Browser notifications not supported'); return; }
+          const perm = await Notification.requestPermission();
+          updatePushLabel();
+          if (perm === 'granted') {
+            showToast('Scrim notifications enabled!');
+            try {
+              const reg = await navigator.serviceWorker.getRegistration();
+              if (reg) reg.showNotification('NGG SCRIMS', { body: 'Match alerts are now ON!', icon: './icon-192.png' });
+            } catch (_) {}
+          } else {
+            showToast('Notification permission denied.');
+          }
+        });
+      }
+
+      
+      // === PRO FEATURE 1: Prize Wallet & Withdraw Request ===
+      const btnWallet = document.getElementById('btnOpenWallet');
+      function getUserWalletBalance() {
+        if (!currentUser || !Array.isArray(state.wallets)) return 0;
+        const found = state.wallets.find(w => w.uid === currentUser.uid || (currentUser.email && w.email === currentUser.email));
+        return found ? Number(found.balance || 0) : 0;
+      }
+      function updateHomeWallet() {
+        const el = document.getElementById('homeWalletPreview');
+        if (el && currentUser) el.textContent = '₹' + getUserWalletBalance();
+      }
+      updateHomeWallet();
+      if (btnWallet) {
+        btnWallet.addEventListener('click', () => {
+          if (!currentUser) {
+            showTrustModal('Prize Wallet', '<div class="text-center text-zinc-400 py-4">Please log in first to view your Prize Wallet &amp; request withdrawals.</div>');
+            return;
+          }
+          const bal = getUserWalletBalance();
+          const reqs = (Array.isArray(state.withdrawRequests) ? state.withdrawRequests : []).filter(r => r.uid === currentUser.uid || (currentUser.email && r.email === currentUser.email));
+          const reqHtml = reqs.length === 0 ? '<div class="text-[11px] text-zinc-500">No withdrawal requests yet.</div>'
+            : reqs.slice().reverse().map(r => '<div class="rounded-lg bg-zinc-900 border border-zinc-800 p-2 flex justify-between items-center text-[11px]"><span>₹' + escapeHtml(String(r.amount)) + ' • ' + escapeHtml(r.upi || '') + '</span><span class="font-bold ' + (r.status === 'PAID' ? 'text-emerald-400' : (r.status === 'REJECTED' ? 'text-red-400' : 'text-amber-400')) + '">' + escapeHtml(r.status || 'PENDING') + '</span></div>').join('');
+          showTrustModal('Prize Wallet', `
+            <div class="rounded-2xl bg-zinc-900 border border-emerald-500/30 p-4 text-center">
+              <div class="text-[11px] text-zinc-400">Available Prize Balance</div>
+              <div class="text-3xl font-black text-emerald-400 mt-1">₹${bal}</div>
+            </div>
+            <div class="space-y-2">
+              <input id="wdAmount" type="number" min="10" placeholder="Withdraw Amount (min ₹10)" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <input id="wdUpi" type="text" placeholder="Your UPI ID (e.g. name@okaxis)" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <button id="btnSubmitWithdraw" type="button" class="w-full py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Request Withdraw</button>
+            </div>
+            <div class="space-y-1.5 pt-2"><div class="text-[11px] font-bold text-zinc-300">My Requests</div>${reqHtml}</div>
+          `);
+          const sub = document.getElementById('btnSubmitWithdraw');
+          if (sub) {
+            sub.addEventListener('click', () => {
+              const amt = Number(document.getElementById('wdAmount').value || 0);
+              const upi = (document.getElementById('wdUpi').value || '').trim();
+              if (amt < 10) { showToast('Minimum withdrawal is ₹10'); return; }
+              if (amt > bal) { showToast('Insufficient wallet balance'); return; }
+              if (!upi || !upi.includes('@')) { showToast('Enter a valid UPI ID'); return; }
+              if (!Array.isArray(state.withdrawRequests)) state.withdrawRequests = [];
+              const rec = {
+                id: 'wd_' + Date.now(),
+                uid: currentUser.uid,
+                email: currentUser.email || '',
+                name: currentUser.displayName || 'Player',
+                amount: amt,
+                upi,
+                status: 'PENDING',
+                date: new Date().toLocaleDateString('en-IN')
+              };
+              state.withdrawRequests.push(rec);
+              saveStateLocal();
+              if (typeof db !== 'undefined' && db) {
+                db.collection('ngg_scrims').doc('public_data').set({ withdrawRequests: state.withdrawRequests }, { merge: true }).catch(() => {});
+              }
+              showToast('Withdraw request sent to Admin!');
+              trustModal.classList.add('hidden');
+            });
+          }
+        });
+      }
+
+      // === PRO FEATURE 2: Team Profile Card (Canvas PNG for Instagram Story) ===
+      const btnTeamCard = document.getElementById('btnOpenTeamCard');
+      if (btnTeamCard) {
+        btnTeamCard.addEventListener('click', () => {
+          const defaultTeam = (currentUser && currentUser.displayName) ? currentUser.displayName : 'NGG SQUAD';
+          const mine = currentUser ? state.registrations.filter(r => r.uid === currentUser.uid || (currentUser.email && r.email === currentUser.email)) : [];
+          showTrustModal('Team Profile Card (IG Story)', `
+            <div class="space-y-3">
+              <input id="tcTeamName" type="text" value="${escapeHtml(defaultTeam)}" placeholder="Team Name" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <input id="tcPlayers" type="text" placeholder="Players (e.g. Ace, Ghost, Nova, Rex)" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <canvas id="teamCardCanvas" width="540" height="720" class="w-full rounded-2xl border border-zinc-800 bg-zinc-950"></canvas>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btnGenCard" type="button" class="py-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">Refresh Card</button>
+                <button id="btnDownloadCard" type="button" class="py-2 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold">Download PNG</button>
+              </div>
+            </div>
+          `);
+          function drawCard() {
+            const c = document.getElementById('teamCardCanvas');
+            if (!c) return;
+            const ctx = c.getContext('2d');
+            const name = (document.getElementById('tcTeamName').value || 'NGG SQUAD').toUpperCase();
+            const players = (document.getElementById('tcPlayers').value || 'Add your squad names above');
+            const grad = ctx.createLinearGradient(0, 0, 540, 720);
+            grad.addColorStop(0, '#09090b');
+            grad.addColorStop(0.5, '#1c0b0e');
+            grad.addColorStop(1, '#09090b');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 540, 720);
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(20, 20, 500, 680);
+            ctx.fillStyle = '#dc2626';
+            ctx.font = 'bold 28px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('NGG SCRIMS OFFICIAL', 270, 95);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 44px sans-serif';
+            ctx.fillText(name.slice(0, 18), 270, 210);
+            ctx.fillStyle = '#a1a1aa';
+            ctx.font = '600 20px sans-serif';
+            ctx.fillText('TEAM PROFILE CARD', 270, 250);
+            ctx.fillStyle = '#18181b';
+            ctx.fillRect(55, 300, 430, 150);
+            ctx.strokeStyle = '#3f3f46';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(55, 300, 430, 150);
+            ctx.fillStyle = '#f87171';
+            ctx.font = 'bold 38px sans-serif';
+            ctx.fillText(String(mine.length), 160, 370);
+            ctx.fillStyle = '#34d399';
+            ctx.fillText('₹' + getUserWalletBalance(), 380, 370);
+            ctx.fillStyle = '#d4d4d8';
+            ctx.font = '600 16px sans-serif';
+            ctx.fillText('SCRIMS PLAYED', 160, 410);
+            ctx.fillText('PRIZE WALLET', 380, 410);
+            ctx.fillStyle = '#e4e4e7';
+            ctx.font = '600 20px sans-serif';
+            ctx.fillText('SQUAD ROSTER', 270, 520);
+            ctx.fillStyle = '#fca5a5';
+            ctx.font = '500 18px sans-serif';
+            ctx.fillText(players.slice(0, 38), 270, 560);
+            ctx.fillStyle = '#71717a';
+            ctx.font = '600 16px sans-serif';
+            ctx.fillText('Play Daily Scrims • NGG SCRIMS', 270, 660);
+          }
+          drawCard();
+          document.getElementById('btnGenCard').addEventListener('click', drawCard);
+          document.getElementById('btnDownloadCard').addEventListener('click', () => {
+            drawCard();
+            const c = document.getElementById('teamCardCanvas');
+            const a = document.createElement('a');
+            a.download = 'ngg-team-card.png';
+            a.href = c.toDataURL('image/png');
+            a.click();
+            showToast('Team Card PNG downloaded!');
+          });
+        });
+      }
+
+      // === PRO FEATURE 3: In-App Live Support Chat ("Admin ne Message Karo") ===
+      const btnChat = document.getElementById('btnOpenSupportChat');
+      if (btnChat) {
+        btnChat.addEventListener('click', () => {
+          const msgs = Array.isArray(state.supportMessages) ? state.supportMessages : [];
+          function renderChatBody() {
+            const listHtml = msgs.length === 0
+              ? '<div class="text-center text-zinc-500 py-4">No messages yet. Ask Admin anything!</div>'
+              : msgs.slice(-20).map(m => '<div class="rounded-xl p-2.5 text-[11px] ' + (m.from === 'admin' ? 'bg-red-600/20 border border-red-500/30 text-red-100' : 'bg-zinc-900 border border-zinc-800 text-zinc-200') + '"><div class="font-bold text-[10px] mb-0.5 ' + (m.from === 'admin' ? 'text-red-400' : 'text-sky-400') + '">' + escapeHtml(m.sender || 'Player') + ' • ' + escapeHtml(m.time || '') + '</div>' + escapeHtml(m.text || '') + '</div>').join('');
+            return '<div id="chatMsgList" class="space-y-2 max-h-60 overflow-y-auto pr-1">' + listHtml + '</div><div class="flex gap-2 pt-2"><input id="chatInputText" type="text" placeholder="Type message for Admin..." class="flex-1 rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white"><button id="btnSendChat" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">Send</button></div>';
+          }
+          showTrustModal('Live Support Chat', renderChatBody());
+          function wireSend() {
+            const btn = document.getElementById('btnSendChat');
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+              const inp = document.getElementById('chatInputText');
+              const txt = (inp.value || '').trim();
+              if (!txt) return;
+              if (!Array.isArray(state.supportMessages)) state.supportMessages = [];
+              state.supportMessages.push({
+                sender: (currentUser && currentUser.displayName) ? currentUser.displayName : 'Guest Player',
+                from: 'player',
+                text: txt.slice(0, 300),
+                time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+              });
+              saveStateLocal();
+              if (typeof db !== 'undefined' && db) {
+                db.collection('ngg_scrims').doc('public_data').set({ supportMessages: state.supportMessages }, { merge: true }).catch(() => {});
+              }
+              showToast('Message sent to Admin!');
+              trustBody.innerHTML = renderChatBody();
+              wireSend();
+            });
+          }
+          wireSend();
+        });
+      }
+
+      // === PRO FEATURE 4: Sunday Mega Tournament Mode (Group A/B/C/D Bracket) ===
+      const btnBracket = document.getElementById('btnOpenBracket');
+      if (btnBracket) {
+        btnBracket.addEventListener('click', () => {
+          const groups = (state.brackets && typeof state.brackets === 'object') ? state.brackets : { A: [], B: [], C: [], D: [] };
+          const html = ['A', 'B', 'C', 'D'].map(g => {
+            const teams = Array.isArray(groups[g]) ? groups[g] : [];
+            const inner = teams.length === 0 ? '<div class="text-[10px] text-zinc-500">Teams TBA</div>'
+              : teams.map((t, i) => '<div class="flex justify-between text-[11px] py-0.5 border-b border-zinc-800/60 last:border-0"><span>#' + (i+1) + ' ' + escapeHtml(t) + '</span><span class="text-amber-400 text-[10px] font-bold">Q</span></div>').join('');
+            return '<div class="rounded-2xl bg-zinc-900 border border-amber-500/30 p-3 space-y-1"><div class="text-xs font-black text-amber-400">Group ' + g + '</div>' + inner + '</div>';
+          }).join('');
+          showTrustModal('Mega Tournament Bracket', '<div class="text-[11px] text-zinc-400 mb-2">Sunday 100-Team Mega Tournament &bull; Top teams qualify to Grand Finals!</div><div class="grid grid-cols-2 gap-2">' + html + '</div>');
+        });
+      }
+
+      
+      // === ALL 9 NEW FEATURES: Coins, Spin, Battle Pass, Logo Maker, Clips, Waitlist, Poster, Fantasy, Season ===
+      function getCoins() { return Number(localStorage.getItem('ngg_coins') || '0'); }
+      function addCoins(n) {
+        const total = Math.max(0, getCoins() + Number(n || 0));
+        localStorage.setItem('ngg_coins', String(total));
+        const el = document.getElementById('homeCoinsCount');
+        if (el) el.textContent = total;
+        return total;
+      }
+      addCoins(0);
+
+      // Update Season label from cloud settings
+      const sLbl = document.getElementById('homeSeasonLabel');
+      if (sLbl && state.settings && state.settings.seasonName) sLbl.textContent = state.settings.seasonName + ' LIVE';
+
+      // 1 & 2. Daily Lucky Spin + NGG Coins
+      const btnSpin = document.getElementById('btnOpenSpin');
+      if (btnSpin) {
+        btnSpin.addEventListener('click', () => {
+          const today = new Date().toISOString().slice(0, 10);
+          const already = localStorage.getItem('ngg_last_spin') === today;
+          const prizes = [
+            { label: '+10 NGG Coins', coins: 10 },
+            { label: '+25 NGG Coins', coins: 25 },
+            { label: '+50 NGG Coins', coins: 50 },
+            { label: '+15 NGG Coins (Bonus!)', coins: 15 },
+            { label: '+5 NGG Coins', coins: 5 },
+            { label: 'Free Slot Coupon (10% off)', coins: 20 }
+          ];
+          showTrustModal('Daily Lucky Spin', `
+            <div class="text-center space-y-3">
+              <div id="spinWheelBox" class="rounded-3xl bg-zinc-900 border-2 border-amber-500/50 py-8 px-4 text-lg font-black text-amber-400">
+                ${already ? 'Come back tomorrow!' : 'Tap Spin Now!'}
+              </div>
+              <div class="text-[11px] text-zinc-400">Your Balance: <b class="text-amber-400">🪙 ${getCoins()} NGG Coins</b></div>
+              <button id="btnDoSpin" type="button" ${already ? 'disabled' : ''} class="w-full py-2.5 rounded-full ${already ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-amber-500 hover:bg-amber-400 text-black'} text-xs font-black">
+                ${already ? 'Spun Today ✓' : 'SPIN FREE NOW'}
+              </button>
+            </div>
+          `);
+          const doSpin = document.getElementById('btnDoSpin');
+          if (doSpin && !already) {
+            doSpin.addEventListener('click', () => {
+              const box = document.getElementById('spinWheelBox');
+              const pick = prizes[Math.floor(Math.random() * prizes.length)];
+              box.textContent = 'Spinning...';
+              doSpin.disabled = true;
+              setTimeout(() => {
+                localStorage.setItem('ngg_last_spin', today);
+                const bal = addCoins(pick.coins);
+                box.textContent = '🎉 Won: ' + pick.label;
+                doSpin.textContent = 'Spun Today ✓';
+                showToast('Won ' + pick.label + '! Total: ' + bal + ' Coins');
+              }, 700);
+            });
+          }
+        });
+      }
+
+      // 3. Battle Pass (₹49 Monthly VIP)
+      const btnBP = document.getElementById('btnOpenBattlePass');
+      if (btnBP) {
+        btnBP.addEventListener('click', () => {
+          const wa = (state.settings && state.settings.whatsapp) ? String(state.settings.whatsapp).replace(/\D/g, '') : '919426673024';
+          const waUrl = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hi NGG Admin, I want to activate the ₹49 Monthly VIP Battle Pass!');
+          showTrustModal('NGG VIP Battle Pass', `
+            <div class="space-y-3">
+              <div class="rounded-2xl bg-gradient-to-br from-red-900/60 to-zinc-900 border border-red-500/40 p-4 text-center">
+                <div class="text-[11px] font-bold text-amber-400 uppercase">Monthly Membership</div>
+                <div class="text-3xl font-black text-white mt-1">₹49 <span class="text-xs text-zinc-400 font-semibold">/ month</span></div>
+              </div>
+              <div class="space-y-1.5 text-xs text-zinc-300">
+                <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5">✓ Priority Slot Reservation in Daily Scrims</div>
+                <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5">✓ Special VIP Badge on Team Profile Card</div>
+                <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5">✓ 2x NGG Coins on every Spin &amp; Prediction</div>
+                <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5">✓ Exclusive VIP Monthly Leaderboard</div>
+              </div>
+              <a href="${waUrl}" target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-black">Activate via WhatsApp (₹49)</a>
+            </div>
+          `);
+        });
+      }
+
+      // 4. Team Jersey / Logo Maker (Canvas PNG)
+      const btnLogo = document.getElementById('btnOpenLogoMaker');
+      if (btnLogo) {
+        btnLogo.addEventListener('click', () => {
+          showTrustModal('Team Logo Maker', `
+            <div class="space-y-2.5">
+              <input id="lmName" type="text" value="NGG" placeholder="Short Team Name (e.g. NGG)" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <div class="grid grid-cols-3 gap-2">
+                <input id="lmColor1" type="color" value="#dc2626" class="w-full h-9 rounded-lg bg-zinc-900 border border-zinc-800 cursor-pointer">
+                <input id="lmColor2" type="color" value="#09090b" class="w-full h-9 rounded-lg bg-zinc-900 border border-zinc-800 cursor-pointer">
+                <select id="lmIcon" class="rounded-lg bg-zinc-900 border border-zinc-800 px-2 text-xs text-white">
+                  <option value="🔥">🔥 Fire</option>
+                  <option value="⚡">⚡ Bolt</option>
+                  <option value="👑">👑 Crown</option>
+                  <option value="💀">💀 Skull</option>
+                  <option value="🦅">🦅 Eagle</option>
+                </select>
+              </div>
+              <canvas id="logoMakerCanvas" width="400" height="400" class="w-56 h-56 mx-auto rounded-2xl border border-zinc-800 bg-zinc-950 block"></canvas>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btnRefreshLogo" type="button" class="py-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">Preview</button>
+                <button id="btnDownloadLogo" type="button" class="py-2 rounded-full bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold">Download PNG</button>
+              </div>
+            </div>
+          `);
+          function drawLogo() {
+            const c = document.getElementById('logoMakerCanvas');
+            if (!c) return;
+            const ctx = c.getContext('2d');
+            const name = (document.getElementById('lmName').value || 'NGG').toUpperCase().slice(0, 8);
+            const c1 = document.getElementById('lmColor1').value;
+            const c2 = document.getElementById('lmColor2').value;
+            const icon = document.getElementById('lmIcon').value;
+            ctx.fillStyle = c2;
+            ctx.fillRect(0, 0, 400, 400);
+            ctx.beginPath();
+            ctx.moveTo(200, 35); ctx.lineTo(350, 95); ctx.lineTo(320, 290); ctx.lineTo(200, 365); ctx.lineTo(80, 290); ctx.lineTo(50, 95);
+            ctx.closePath();
+            ctx.fillStyle = c1; ctx.fill();
+            ctx.lineWidth = 10; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+            ctx.font = '96px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(icon, 200, 195);
+            ctx.fillStyle = '#ffffff'; ctx.font = '900 54px sans-serif';
+            ctx.fillText(name, 200, 295);
+          }
+          drawLogo();
+          document.getElementById('btnRefreshLogo').addEventListener('click', drawLogo);
+          document.getElementById('btnDownloadLogo').addEventListener('click', () => {
+            drawLogo();
+            const a = document.createElement('a');
+            a.download = 'ngg-team-logo.png';
+            a.href = document.getElementById('logoMakerCanvas').toDataURL('image/png');
+            a.click();
+            showToast('Team Logo PNG downloaded!');
+          });
+        });
+      }
+
+      // 5. Clip of the Day (Submit + Vote)
+      const btnClips = document.getElementById('btnOpenClips');
+      if (btnClips) {
+        btnClips.addEventListener('click', () => {
+          function renderClipsUI() {
+            const list = Array.isArray(state.clips) ? state.clips : [];
+            const cards = list.length === 0 ? '<div class="text-center text-zinc-500 py-3">No clips yet. Submit your best 15s clutch!</div>'
+              : list.slice().sort((a, b) => (b.votes || 0) - (a.votes || 0)).map((cl, i) => '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5 flex items-center justify-between gap-2"><div><div class="font-bold text-white text-xs">' + escapeHtml(cl.title) + '</div><div class="text-[10px] text-zinc-400">by ' + escapeHtml(cl.player) + ' • <a href="' + safeUrl(cl.url) + '" target="_blank" rel="noopener" class="text-violet-400 underline">Watch Clip</a></div></div><button type="button" data-vote-clip="' + escapeHtml(cl.id) + '" class="px-2.5 py-1 rounded-full bg-violet-600/20 border border-violet-500/40 text-violet-300 text-[11px] font-bold">▲ ' + (cl.votes || 0) + '</button></div>').join('');
+            return '<div class="space-y-2"><input id="clipTitle" type="text" placeholder="Clip Title (e.g. 1v4 Clutch)" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white"><input id="clipUrl" type="url" placeholder="YouTube / Reel Link (15s clip)" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white"><button id="btnAddClip" type="button" class="w-full py-2 rounded-full bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold">Submit Clip</button></div><div class="space-y-2 pt-3 max-h-56 overflow-y-auto">' + cards + '</div>';
+          }
+          showTrustModal('Clip of the Day', renderClipsUI());
+          function wireClips() {
+            const addBtn = document.getElementById('btnAddClip');
+            if (addBtn) addBtn.addEventListener('click', () => {
+              const title = (document.getElementById('clipTitle').value || '').trim();
+              const url = (document.getElementById('clipUrl').value || '').trim();
+              if (!title || !url) { showToast('Title & link required'); return; }
+              if (!Array.isArray(state.clips)) state.clips = [];
+              state.clips.push({ id: 'cl_' + Date.now(), title, url, player: (currentUser && currentUser.displayName) || 'NGG Player', votes: 1 });
+              saveStateLocal();
+              if (typeof db !== 'undefined' && db) db.collection('ngg_scrims').doc('public_data').set({ clips: state.clips }, { merge: true }).catch(() => {});
+              trustBody.innerHTML = renderClipsUI(); wireClips(); showToast('Clip submitted!');
+            });
+            trustBody.querySelectorAll('[data-vote-clip]').forEach(b => b.addEventListener('click', () => {
+              const item = (state.clips || []).find(x => x.id === b.dataset.voteClip);
+              if (item) {
+                item.votes = Number(item.votes || 0) + 1;
+                saveStateLocal();
+                if (typeof db !== 'undefined' && db) db.collection('ngg_scrims').doc('public_data').set({ clips: state.clips }, { merge: true }).catch(() => {});
+                trustBody.innerHTML = renderClipsUI(); wireClips();
+              }
+            }));
+          }
+          wireClips();
+        });
+      }
+
+      // 6. Waiting List
+      const btnWL = document.getElementById('btnOpenWaitlist');
+      if (btnWL) {
+        btnWL.addEventListener('click', () => {
+          const list = Array.isArray(state.waitlist) ? state.waitlist : [];
+          const listHtml = list.length === 0 ? '<div class="text-[11px] text-zinc-500">Waiting list is empty.</div>'
+            : list.map((w, i) => '<div class="rounded-lg bg-zinc-900 border border-zinc-800 p-2 flex justify-between text-[11px]"><span>#' + (i+1) + ' <b>' + escapeHtml(w.team) + '</b></span><span class="text-cyan-400">WAITING</span></div>').join('');
+          showTrustModal('Scrim Waiting List', `
+            <div class="text-[11px] text-zinc-400">Slot full thay to Waiting List ma jodao — koi slot khali thay etle Admin tamne auto-slot aapse.</div>
+            <div class="space-y-2">
+              <input id="wlTeam" type="text" placeholder="Your Team Name" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <input id="wlPhone" type="tel" placeholder="WhatsApp Number" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <button id="btnJoinWL" type="button" class="w-full py-2 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">Join Waiting List</button>
+            </div>
+            <div class="space-y-1.5 pt-2">${listHtml}</div>
+          `);
+          const jBtn = document.getElementById('btnJoinWL');
+          if (jBtn) jBtn.addEventListener('click', () => {
+            const team = (document.getElementById('wlTeam').value || '').trim();
+            const phone = (document.getElementById('wlPhone').value || '').trim();
+            if (!team) { showToast('Team name required'); return; }
+            if (!Array.isArray(state.waitlist)) state.waitlist = [];
+            state.waitlist.push({ team, phone, time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) });
+            saveStateLocal();
+            if (typeof db !== 'undefined' && db) db.collection('ngg_scrims').doc('public_data').set({ waitlist: state.waitlist }, { merge: true }).catch(() => {});
+            showToast('Added to Waiting List!'); trustModal.classList.add('hidden');
+          });
+        });
+      }
+
+      // 7. Auto Poster Maker (Instagram Story Scrim Poster PNG)
+      const btnPoster = document.getElementById('btnOpenPosterMaker');
+      if (btnPoster) {
+        btnPoster.addEventListener('click', () => {
+          showTrustModal('Auto Scrim Poster Maker', `
+            <div class="space-y-2">
+              <input id="pmTitle" type="text" value="AAJ NI SCRIM" placeholder="Event Title" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <div class="grid grid-cols-2 gap-2">
+                <input id="pmTime" type="text" value="8:00 PM" placeholder="Time" class="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
+                <input id="pmPrize" type="text" value="₹1,000" placeholder="Prize Pool" class="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
+              </div>
+              <canvas id="posterCanvas" width="540" height="720" class="w-full rounded-2xl border border-zinc-800 bg-zinc-950"></canvas>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btnGenPoster" type="button" class="py-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">Refresh</button>
+                <button id="btnDlPoster" type="button" class="py-2 rounded-full bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold">Download PNG</button>
+              </div>
+            </div>
+          `);
+          function drawPoster() {
+            const c = document.getElementById('posterCanvas'); if (!c) return;
+            const ctx = c.getContext('2d');
+            const title = (document.getElementById('pmTitle').value || 'AAJ NI SCRIM').toUpperCase();
+            const time = document.getElementById('pmTime').value || '8:00 PM';
+            const prize = document.getElementById('pmPrize').value || '₹1,000';
+            const g = ctx.createLinearGradient(0, 0, 540, 720);
+            g.addColorStop(0, '#450a0a'); g.addColorStop(0.5, '#09090b'); g.addColorStop(1, '#18181b');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, 540, 720);
+            ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 8; ctx.strokeRect(20, 20, 500, 680);
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 26px sans-serif'; ctx.fillText('NGG SCRIMS OFFICIAL', 270, 100);
+            ctx.fillStyle = '#ffffff'; ctx.font = '900 48px sans-serif'; ctx.fillText(title.slice(0, 18), 270, 230);
+            ctx.fillStyle = '#f59e0b'; ctx.font = '900 58px sans-serif'; ctx.fillText('PRIZE: ' + prize, 270, 355);
+            ctx.fillStyle = '#10b981'; ctx.font = 'bold 40px sans-serif'; ctx.fillText('TIME: ' + time, 270, 440);
+            ctx.fillStyle = '#d4d4d8'; ctx.font = '600 22px sans-serif'; ctx.fillText('REGISTER NOW • LIMITED SLOTS', 270, 560);
+            ctx.fillStyle = '#71717a'; ctx.font = '600 18px sans-serif'; ctx.fillText('WhatsApp: +91 9426673024', 270, 650);
+          }
+          drawPoster();
+          document.getElementById('btnGenPoster').addEventListener('click', drawPoster);
+          document.getElementById('btnDlPoster').addEventListener('click', () => {
+            drawPoster();
+            const a = document.createElement('a'); a.download = 'ngg-scrim-poster.png'; a.href = document.getElementById('posterCanvas').toDataURL('image/png'); a.click();
+            showToast('Poster PNG downloaded!');
+          });
+        });
+      }
+
+      // 8. Fantasy Scrims (Predict Today's Winner)
+      const btnFantasy = document.getElementById('btnOpenFantasy');
+      if (btnFantasy) {
+        btnFantasy.addEventListener('click', () => {
+          const today = new Date().toISOString().slice(0, 10);
+          const picked = localStorage.getItem('ngg_fantasy_pick_' + today) || '';
+          showTrustModal('Fantasy Scrims — Predict Winner', `
+            <div class="space-y-3">
+              <div class="text-xs text-zinc-300">Aaj kon jitse? Predict karo ane tarat <b class="text-amber-400">+15 NGG Coins</b> melvo!</div>
+              <input id="fanTeam" type="text" value="${escapeHtml(picked)}" placeholder="Enter Team Name to Predict" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <button id="btnFanSubmit" type="button" class="w-full py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">${picked ? 'Already Predicted Today ✓' : 'Lock Prediction (+15 Coins)'}</button>
+            </div>
+          `);
+          const fBtn = document.getElementById('btnFanSubmit');
+          if (fBtn && !picked) {
+            fBtn.addEventListener('click', () => {
+              const t = (document.getElementById('fanTeam').value || '').trim();
+              if (!t) { showToast('Enter a team name'); return; }
+              localStorage.setItem('ngg_fantasy_pick_' + today, t);
+              const bal = addCoins(15);
+              showToast('Prediction locked for ' + t + '! +15 Coins (Total: ' + bal + ')');
+              trustModal.classList.add('hidden');
+            });
+          }
+        });
+      }
+
+      // 9. Season System Hub
+      const btnSeason = document.getElementById('btnOpenSeason');
+      if (btnSeason) {
+        btnSeason.addEventListener('click', () => {
+          const sName = (state.settings && state.settings.seasonName) ? state.settings.seasonName : 'SEASON 1';
+          showTrustModal(sName + ' Championship', `
+            <div class="space-y-2.5 text-xs text-zinc-300">
+              <div class="rounded-2xl bg-gradient-to-br from-amber-900/40 to-zinc-900 border border-amber-500/40 p-4 text-center">
+                <div class="text-2xl">🏆</div>
+                <div class="text-base font-black text-amber-400 mt-1">${escapeHtml(sName)}</div>
+                <div class="text-[11px] text-zinc-300">Monthly Official Leaderboard Season</div>
+              </div>
+              <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3"><b class="text-white">#1 Champion Team:</b> Trophy + Cash Prize + NGG Jersey</div>
+              <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3"><b class="text-white">#2 Runner-Up:</b> Cash Prize + Free VIP Battle Pass</div>
+              <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3"><b class="text-white">Season MVP:</b> Special MVP Badge + 500 NGG Coins</div>
+            </div>
+          `);
+        });
+      }
+
       renderAll();
     })();
   </script>
+
+  <!-- PWA Install App Banner (shown on Android Chrome when installable) -->
+  <div id="pwaInstallBanner" class="hidden fixed bottom-20 left-3 right-3 max-w-md mx-auto z-40 rounded-2xl bg-zinc-900 border border-red-600/60 p-3 shadow-2xl flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="icon-192.png" alt="NGG" class="w-9 h-9 rounded-xl shrink-0">
+      <div class="min-w-0">
+        <div class="text-xs font-black text-white truncate">Install NGG SCRIMS App</div>
+        <div class="text-[10px] text-zinc-400 truncate">Fast access &amp; instant match alerts</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="btnPwaInstall" type="button" class="px-3 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold">Install</button>
+      <button id="btnPwaDismiss" type="button" class="p-1 rounded-full text-zinc-400 hover:text-white" aria-label="Close">✕</button>
+    </div>
+  </div>
+
+  <!-- Floating Green WhatsApp Chat Button -->
+  <a id="fabWhatsapp" href="https://wa.me/919426673024?text=Hello%20NGG%20SCRIMS%20Team%2C%20I%20need%20help!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-24 right-4 z-40 w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-lg shadow-emerald-600/40 flex items-center justify-center transition transform hover:scale-105">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6 fill-current"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.61-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97s.74-2.1 1-2.39c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.12.19-.29.38-.24.65-.14.26.1 1.67.79 1.95.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+  </a>
+
+  <!-- Extra Info Sections: Public Ban List, Payout Proof & Cheating Policy Modal -->
+  <div id="trustInfoModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-3xl bg-zinc-950 border border-zinc-800 p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="trustInfoTitle" class="text-base font-black text-white">Fair Play &amp; Proof</h3>
+        <button id="btnCloseTrustModal" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">✕</button>
+      </div>
+      <div id="trustInfoBody" class="space-y-3 text-xs text-zinc-300"></div>
+    </div>
+  </div>
+
 </body>
 </html>
