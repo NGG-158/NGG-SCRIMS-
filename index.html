@@ -754,6 +754,38 @@
   <!-- Toast -->
   <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-zinc-800 border border-zinc-700 text-white text-xs font-bold shadow-xl"></div>
 
+  
+  <!-- PWA Install App Banner (shown on Android Chrome when installable) -->
+  <div id="pwaInstallBanner" class="hidden fixed bottom-20 left-3 right-3 max-w-md mx-auto z-40 rounded-2xl bg-zinc-900 border border-red-600/60 p-3 shadow-2xl flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="icon-192.png" alt="NGG" class="w-9 h-9 rounded-xl shrink-0">
+      <div class="min-w-0">
+        <div class="text-xs font-black text-white truncate">Install NGG SCRIMS App</div>
+        <div class="text-[10px] text-zinc-400 truncate">Fast access &amp; instant match alerts</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="btnPwaInstall" type="button" class="px-3 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold">Install</button>
+      <button id="btnPwaDismiss" type="button" class="p-1 rounded-full text-zinc-400 hover:text-white" aria-label="Close">✕</button>
+    </div>
+  </div>
+
+  <!-- Floating Green WhatsApp Chat Button -->
+  <a id="fabWhatsapp" href="https://wa.me/919426673024?text=Hello%20NGG%20SCRIMS%20Team%2C%20I%20need%20help!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-24 right-4 z-40 w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-lg shadow-emerald-600/40 flex items-center justify-center transition transform hover:scale-105">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6 fill-current"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.61-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97s.74-2.1 1-2.39c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.12.19-.29.38-.24.65-.14.26.1 1.67.79 1.95.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+  </a>
+
+  <!-- Extra Info Sections: Public Ban List, Payout Proof & Cheating Policy Modal -->
+  <div id="trustInfoModal" class="hidden fixed inset-0 z-[90] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-3xl bg-zinc-950 border border-zinc-800 p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="trustInfoTitle" class="text-base font-black text-white">Fair Play &amp; Proof</h3>
+        <button id="btnCloseTrustModal" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">✕</button>
+      </div>
+      <div id="trustInfoBody" class="space-y-3 text-xs text-zinc-300"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const FIREBASE_CONFIG = {
@@ -1818,8 +1850,8 @@
               };
               state.withdrawRequests.push(rec);
               saveStateLocal();
-              if (typeof db !== 'undefined' && db) {
-                db.collection('ngg_scrims').doc('public_data').set({ withdrawRequests: state.withdrawRequests }, { merge: true }).catch(() => {});
+              if (typeof fbDb !== 'undefined' && fbDb) {
+                fbDb.collection('ngg_scrims').doc('public_data').set({ withdrawRequests: state.withdrawRequests }, { merge: true }).catch(() => {});
               }
               showToast('Withdraw request sent to Admin!');
               trustModal.classList.add('hidden');
@@ -1935,8 +1967,8 @@
                 time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
               });
               saveStateLocal();
-              if (typeof db !== 'undefined' && db) {
-                db.collection('ngg_scrims').doc('public_data').set({ supportMessages: state.supportMessages }, { merge: true }).catch(() => {});
+              if (typeof fbDb !== 'undefined' && fbDb) {
+                fbDb.collection('ngg_scrims').doc('public_data').set({ supportMessages: state.supportMessages }, { merge: true }).catch(() => {});
               }
               showToast('Message sent to Admin!');
               trustBody.innerHTML = renderChatBody();
@@ -2124,7 +2156,7 @@
               if (!Array.isArray(state.clips)) state.clips = [];
               state.clips.push({ id: 'cl_' + Date.now(), title, url, player: (currentUser && currentUser.displayName) || 'NGG Player', votes: 1 });
               saveStateLocal();
-              if (typeof db !== 'undefined' && db) db.collection('ngg_scrims').doc('public_data').set({ clips: state.clips }, { merge: true }).catch(() => {});
+              if (typeof fbDb !== 'undefined' && fbDb) fbDb.collection('ngg_scrims').doc('public_data').set({ clips: state.clips }, { merge: true }).catch(() => {});
               trustBody.innerHTML = renderClipsUI(); wireClips(); showToast('Clip submitted!');
             });
             trustBody.querySelectorAll('[data-vote-clip]').forEach(b => b.addEventListener('click', () => {
@@ -2132,7 +2164,7 @@
               if (item) {
                 item.votes = Number(item.votes || 0) + 1;
                 saveStateLocal();
-                if (typeof db !== 'undefined' && db) db.collection('ngg_scrims').doc('public_data').set({ clips: state.clips }, { merge: true }).catch(() => {});
+                if (typeof fbDb !== 'undefined' && fbDb) fbDb.collection('ngg_scrims').doc('public_data').set({ clips: state.clips }, { merge: true }).catch(() => {});
                 trustBody.innerHTML = renderClipsUI(); wireClips();
               }
             }));
@@ -2165,7 +2197,7 @@
             if (!Array.isArray(state.waitlist)) state.waitlist = [];
             state.waitlist.push({ team, phone, time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) });
             saveStateLocal();
-            if (typeof db !== 'undefined' && db) db.collection('ngg_scrims').doc('public_data').set({ waitlist: state.waitlist }, { merge: true }).catch(() => {});
+            if (typeof fbDb !== 'undefined' && fbDb) fbDb.collection('ngg_scrims').doc('public_data').set({ waitlist: state.waitlist }, { merge: true }).catch(() => {});
             showToast('Added to Waiting List!'); trustModal.classList.add('hidden');
           });
         });
@@ -2268,36 +2300,5 @@
     })();
   </script>
 
-  <!-- PWA Install App Banner (shown on Android Chrome when installable) -->
-  <div id="pwaInstallBanner" class="hidden fixed bottom-20 left-3 right-3 max-w-md mx-auto z-40 rounded-2xl bg-zinc-900 border border-red-600/60 p-3 shadow-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <img src="icon-192.png" alt="NGG" class="w-9 h-9 rounded-xl shrink-0">
-      <div class="min-w-0">
-        <div class="text-xs font-black text-white truncate">Install NGG SCRIMS App</div>
-        <div class="text-[10px] text-zinc-400 truncate">Fast access &amp; instant match alerts</div>
-      </div>
-    </div>
-    <div class="flex items-center gap-1.5 shrink-0">
-      <button id="btnPwaInstall" type="button" class="px-3 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold">Install</button>
-      <button id="btnPwaDismiss" type="button" class="p-1 rounded-full text-zinc-400 hover:text-white" aria-label="Close">✕</button>
-    </div>
-  </div>
-
-  <!-- Floating Green WhatsApp Chat Button -->
-  <a id="fabWhatsapp" href="https://wa.me/919426673024?text=Hello%20NGG%20SCRIMS%20Team%2C%20I%20need%20help!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-24 right-4 z-40 w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-lg shadow-emerald-600/40 flex items-center justify-center transition transform hover:scale-105">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6 fill-current"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.61-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97s.74-2.1 1-2.39c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.12.19-.29.38-.24.65-.14.26.1 1.67.79 1.95.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
-  </a>
-
-  <!-- Extra Info Sections: Public Ban List, Payout Proof & Cheating Policy Modal -->
-  <div id="trustInfoModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-3xl bg-zinc-950 border border-zinc-800 p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 id="trustInfoTitle" class="text-base font-black text-white">Fair Play &amp; Proof</h3>
-        <button id="btnCloseTrustModal" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">✕</button>
-      </div>
-      <div id="trustInfoBody" class="space-y-3 text-xs text-zinc-300"></div>
-    </div>
-  </div>
-
-</body>
+  </body>
 </html>
