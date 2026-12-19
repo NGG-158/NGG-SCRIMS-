@@ -284,6 +284,49 @@
             <div id="adminRedeemReqs" class="space-y-1 text-[11px] text-zinc-300"></div>
           </div>
         </div>
+        <div class="mt-4 rounded-2xl bg-zinc-900 border border-indigo-500/40 p-4 space-y-3">
+          <h3 class="text-sm font-black text-indigo-400">📊 Admin Analytics Dashboard (v7 Live)</h3>
+          <div id="adminV7Analytics" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs"></div>
+          <div id="adminV7Bars" class="space-y-1.5 pt-1 text-[10px]"></div>
+        </div>
+
+        <div class="mt-4 rounded-2xl bg-zinc-900 border border-violet-500/30 p-4 space-y-2.5">
+          <h3 class="text-sm font-black text-violet-400">🎬 Match Replays &amp; Highlights Manager</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="repTitle" type="text" placeholder="Highlight Title" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <input id="repUrl" type="url" placeholder="YouTube / Video URL" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <button id="btnAddReplay" type="button" class="px-4 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold">Add Replay</button>
+          </div>
+          <div id="adminReplayList" class="space-y-1 text-xs"></div>
+        </div>
+
+        <div class="mt-4 rounded-2xl bg-zinc-900 border border-emerald-500/30 p-4 space-y-2.5">
+          <h3 class="text-sm font-black text-emerald-400">✅ Auto WhatsApp Slot Confirm &amp; Trials v2</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="waConfirmPhone" type="tel" placeholder="Player Phone (91...)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <input id="waConfirmSlot" type="number" placeholder="Slot # (e.g. 7)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <button id="btnSendSlotWA" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Send WA Confirm</button>
+          </div>
+          <div id="adminTrialsList" class="space-y-1.5 pt-2 text-xs"></div>
+        </div>
+        <div id="adminV8SecurityCard" class="mt-4 rounded-2xl bg-zinc-900 border border-red-500/40 p-4 space-y-3">
+          <h3 class="text-sm font-black text-red-400">🔐 v8 Security Control Center</h3>
+          <div id="adminServerStatus" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-[11px] font-bold text-amber-400">Checking Render API...</div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnToggleMaint" type="button" class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold">Emergency Maintenance Lock: OFF</button>
+            <button id="btnExportBackup" type="button" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">Download Full Backup JSON</button>
+            <button id="btnRoomAlert" type="button" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">Push Room ID Changed Alert</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <input id="banDeviceInp" type="text" placeholder="Device FP (e.g. DEV-A1B2C3)" class="sm:col-span-2 rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <button id="btnBanDevice" type="button" class="px-3 py-2 rounded-xl bg-rose-700 text-white text-xs font-bold">Ban Device ID</button>
+          </div>
+          <div id="adminBannedDevices" class="text-[10px] text-zinc-400"></div>
+          <div class="pt-2 border-t border-zinc-800">
+            <div class="text-[11px] font-bold text-zinc-300 mb-1">Admin Activity Log (Recent 15)</div>
+            <div id="adminActivityLogEl" class="space-y-1 max-h-40 overflow-y-auto text-[10px] text-zinc-400"></div>
+          </div>
+        </div>
       </div>
 
       <!-- TAB 4C: BAN / BLACKLIST -->
@@ -382,6 +425,15 @@
           { id: 'jersey', name: 'UC / Diamond / NGG Jersey', cost: 1000, tag: 'MEGA', desc: 'Special Season giveaway entry' }
         ],
         redeemRequests: [],
+        lftPosts: [],
+        replays: [],
+        challenges: [],
+        predictions: [],
+        trials: [],
+        missedCheckins: {},
+        bannedDevices: [],
+        activityLog: [],
+        usedScreenshotHashes: [],
         banned: [],
         results: []
       };
@@ -1163,6 +1215,168 @@
       });
       renderAdminCoins();
       renderAdminRedeem();
+
+      
+      // === ADMIN v7: Analytics, Replays, Auto WhatsApp Slot Confirm, Trials v2 ===
+      function renderAdminV7() {
+        const aEl = document.getElementById('adminV7Analytics');
+        const bEl = document.getElementById('adminV7Bars');
+        const players = Object.keys(state.userCoins || {}).length;
+        const scrims = (state.tournaments || []).length;
+        const regs = (state.registrations || []).length;
+        const ver = (state.registrations || []).filter(r => (r.status || '').toUpperCase() === 'VERIFIED').length;
+        const lft = (state.lftPosts || []).length;
+        const trials = (state.trials || []).length;
+        if (aEl) {
+          aEl.innerHTML = [
+            ['Players (Gmail)', players, 'text-amber-400'],
+            ['Active Scrims', scrims, 'text-red-400'],
+            ['Registrations', regs, 'text-sky-400'],
+            ['Verified Slots', ver, 'text-emerald-400']
+          ].map(([k,v,c]) => '<div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5"><div class="text-lg font-black ' + c + '">' + v + '</div><div class="text-[10px] text-zinc-400">' + k + '</div></div>').join('');
+        }
+        if (bEl) {
+          const maxV = Math.max(players, scrims, regs, ver, lft, trials, 1);
+          bEl.innerHTML = [
+            ['Players', players, 'bg-amber-500'],
+            ['Registrations', regs, 'bg-sky-500'],
+            ['Verified', ver, 'bg-emerald-500'],
+            ['LFT/LFP', lft, 'bg-cyan-500'],
+            ['Trials v2', trials, 'bg-indigo-500']
+          ].map(([k,v,c]) => '<div class="flex items-center gap-2"><span class="w-20 text-zinc-400">' + k + '</span><div class="flex-1 h-2 bg-zinc-950 rounded-full overflow-hidden"><div class="h-full ' + c + '" style="width:' + Math.round((v/maxV)*100) + '%"></div></div><span class="w-6 text-right font-bold text-white">' + v + '</span></div>').join('');
+        }
+        const repEl = document.getElementById('adminReplayList');
+        if (repEl) {
+          const list = Array.isArray(state.replays) ? state.replays : [];
+          repEl.innerHTML = list.map((r, i) => '<div class="rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 py-1.5 flex justify-between items-center"><span class="text-white">' + escapeHtml(r.title) + '</span><button type="button" data-del-rep="' + i + '" class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 text-[10px] font-bold">Del</button></div>').join('') || '<div class="text-zinc-500 text-[11px]">No replays yet.</div>';
+          repEl.querySelectorAll('[data-del-rep]').forEach(b => b.addEventListener('click', () => { state.replays.splice(Number(b.dataset.delRep), 1); saveCloud(); renderAdminV7(); }));
+        }
+        const trEl = document.getElementById('adminTrialsList');
+        if (trEl) {
+          const list = Array.isArray(state.trials) ? state.trials : [];
+          trEl.innerHTML = list.map((t, i) => '<div class="rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 py-1.5 flex flex-wrap justify-between items-center gap-1"><span class="text-white"><b>' + escapeHtml(t.ign) + '</b> (' + escapeHtml(t.role || '') + ') [' + escapeHtml(t.rating || 'PENDING') + ']</span><div class="flex gap-1"><button type="button" data-tr-sel="' + i + '" class="px-2 py-0.5 rounded bg-emerald-600/20 text-emerald-400 text-[10px] font-bold">Select (S)</button><button type="button" data-tr-del="' + i + '" class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 text-[10px] font-bold">Del</button></div></div>').join('') || '<div class="text-zinc-500 text-[11px]">No trial applications yet.</div>';
+          trEl.querySelectorAll('[data-tr-sel]').forEach(b => b.addEventListener('click', () => { state.trials[Number(b.dataset.trSel)].rating = 'SELECTED (S)'; saveCloud(); renderAdminV7(); showToast('Player Selected for NGG!'); }));
+          trEl.querySelectorAll('[data-tr-del]').forEach(b => b.addEventListener('click', () => { state.trials.splice(Number(b.dataset.trDel), 1); saveCloud(); renderAdminV7(); }));
+        }
+      }
+      const bAddRep = document.getElementById('btnAddReplay');
+      if (bAddRep) bAddRep.addEventListener('click', () => {
+        const title = (document.getElementById('repTitle').value || '').trim();
+        const url = (document.getElementById('repUrl').value || '').trim();
+        if (!title || !url) { showToast('Title & URL required'); return; }
+        if (!Array.isArray(state.replays)) state.replays = [];
+        state.replays.push({ title, url });
+        document.getElementById('repTitle').value = '';
+        document.getElementById('repUrl').value = '';
+        saveCloud(); renderAdminV7(); showToast('Replay added!');
+      });
+      const bWA = document.getElementById('btnSendSlotWA');
+      if (bWA) bWA.addEventListener('click', () => {
+        const phone = (document.getElementById('waConfirmPhone').value || '').replace(/\D/g, '');
+        const slot = (document.getElementById('waConfirmSlot').value || '').trim();
+        if (!phone || !slot) { showToast('Phone & Slot # required'); return; }
+        const msg = encodeURIComponent('Congratulations! Tamaro Slot #' + slot + ' Confirm thay gayo che — NGG SCRIMS. Room ID & Password match pela My Match ma malse.');
+        window.open('https://wa.me/' + phone + '?text=' + msg, '_blank');
+      });
+      renderAdminV7();
+
+      
+      // === ADMIN v8: Emergency Lock, Activity Log, Device Ban, Auto-Backup, 30-min Idle Logout ===
+      function logAdminAction(action) {
+        if (!Array.isArray(state.activityLog)) state.activityLog = [];
+        const who = (typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : 'admin';
+        state.activityLog.push({ who, action, time: new Date().toLocaleString('en-IN') });
+        if (state.activityLog.length > 50) state.activityLog = state.activityLog.slice(-50);
+      }
+      function renderAdminV8() {
+        const mBtn = document.getElementById('btnToggleMaint');
+        if (mBtn) {
+          const on = Boolean(state.settings && state.settings.maintenanceMode);
+          mBtn.textContent = on ? 'Emergency Maintenance Lock: ON ⛔' : 'Emergency Maintenance Lock: OFF';
+          mBtn.className = 'px-3 py-2 rounded-xl text-white text-xs font-bold ' + (on ? 'bg-emerald-600' : 'bg-red-600');
+        }
+        const devEl = document.getElementById('adminBannedDevices');
+        if (devEl) {
+          const list = Array.isArray(state.bannedDevices) ? state.bannedDevices : [];
+          devEl.textContent = list.length ? 'Banned Devices: ' + list.join(', ') : 'No banned device IDs yet.';
+        }
+        const logEl = document.getElementById('adminActivityLogEl');
+        if (logEl) {
+          const logs = Array.isArray(state.activityLog) ? state.activityLog : [];
+          logEl.innerHTML = logs.slice().reverse().slice(0, 15).map(l => '<div class="rounded bg-zinc-950 border border-zinc-800 px-2 py-1"><b class="text-white">' + escapeHtml(l.who) + '</b> — ' + escapeHtml(l.action) + ' <span class="text-zinc-500">(' + escapeHtml(l.time) + ')</span></div>').join('') || '<div>No activity recorded yet.</div>';
+        }
+      }
+      const btnMaint = document.getElementById('btnToggleMaint');
+      if (btnMaint) btnMaint.addEventListener('click', () => {
+        if (!state.settings) state.settings = {};
+        state.settings.maintenanceMode = !state.settings.maintenanceMode;
+        logAdminAction(state.settings.maintenanceMode ? 'Turned ON Maintenance Mode' : 'Turned OFF Maintenance Mode');
+        saveCloud(); renderAdminV8(); showToast(state.settings.maintenanceMode ? 'App locked in Maintenance Mode!' : 'App unlocked!');
+      });
+      const btnBkp = document.getElementById('btnExportBackup');
+      if (btnBkp) btnBkp.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'ngg-scrims-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+        a.click();
+        logAdminAction('Downloaded Full JSON Backup');
+        saveCloud(); renderAdminV8(); showToast('Backup JSON downloaded!');
+      });
+      const btnRoomAlert = document.getElementById('btnRoomAlert');
+      if (btnRoomAlert) btnRoomAlert.addEventListener('click', () => {
+        if (!state.settings) state.settings = {};
+        state.settings.announcement = '🚨 Navi Room ID & Password update thai gayu che! Verified teams check My Match now.';
+        logAdminAction('Sent Room ID Changed Alert');
+        saveCloud(); renderAdminV8(); showToast('Room ID Changed Alert broadcasted!');
+      });
+      const btnBanDev = document.getElementById('btnBanDevice');
+      if (btnBanDev) btnBanDev.addEventListener('click', () => {
+        const fp = (document.getElementById('banDeviceInp').value || '').trim().toUpperCase();
+        if (!fp) { showToast('Enter Device FP'); return; }
+        if (!Array.isArray(state.bannedDevices)) state.bannedDevices = [];
+        if (!state.bannedDevices.includes(fp)) state.bannedDevices.push(fp);
+        document.getElementById('banDeviceInp').value = '';
+        logAdminAction('Banned Device ' + fp);
+        saveCloud(); renderAdminV8(); showToast('Device banned: ' + fp);
+      });
+
+      // Automatic daily local snapshot
+      const _todayBkp = 'ngg_daily_backup_' + new Date().toISOString().slice(0, 10);
+      if (!localStorage.getItem(_todayBkp)) {
+        try { localStorage.setItem(_todayBkp, JSON.stringify(state)); } catch (_) {}
+      }
+
+      // 30-Minute Admin Inactivity Auto-Logout
+      let _idleTimer = null;
+      function resetAdminIdle() {
+        if (_idleTimer) clearTimeout(_idleTimer);
+        _idleTimer = setTimeout(() => {
+          showToast('Session timed out (30 min idle). Logging out...');
+          if (typeof doLogout === 'function') doLogout();
+        }, 30 * 60 * 1000);
+      }
+      ['click', 'keydown', 'touchstart', 'mousemove'].forEach(ev => document.addEventListener(ev, resetAdminIdle, { passive: true }));
+      resetAdminIdle();
+      renderAdminV8();
+
+      
+      // === v9 LIVE RENDER SERVER HEALTH CHECK ===
+      const NGG_API_URL = 'https://ngg-scrims-server.onrender.com';
+      const srvEl = document.getElementById('adminServerStatus');
+      if (srvEl) {
+        fetch(NGG_API_URL + '/api/health')
+          .then(r => r.json())
+          .then(d => {
+            if (d && d.status === 'ok') {
+              srvEl.textContent = '🟢 Backend API Live (' + (d.firebaseReady ? 'Firebase Connected' : 'Add FIREBASE_SERVICE_ACCOUNT in Render') + ')';
+              srvEl.className = 'rounded-xl bg-emerald-500/10 border border-emerald-500/40 px-3 py-2 text-[11px] font-bold text-emerald-400';
+            }
+          })
+          .catch(() => {
+            srvEl.textContent = '🟡 Backend API waking up (Render Free Tier ~50s)...';
+          });
+      }
 
       renderAll();
     })();

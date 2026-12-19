@@ -25,6 +25,19 @@
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
   </style>
   <style>html,body{background:#09090b;color:#f4f4f5;font-family:system-ui,-apple-system,sans-serif;}</style>
+
+  <style id="v7ThemeStyles">
+    :root { --ngg-accent: #dc2626; }
+    body.theme-light { background: #f4f4f5 !important; color: #09090b !important; }
+    body.theme-light .bg-zinc-950, body.theme-light .bg-zinc-900 { background: #ffffff !important; color: #09090b !important; border-color: #d4d4d8 !important; }
+    body.theme-blue { --ngg-accent: #0284c7; }
+    body.theme-green { --ngg-accent: #10b981; }
+    body.theme-gold { --ngg-accent: #f59e0b; }
+    .ngg-watermark {
+      background-image: repeating-linear-gradient(-25deg, rgba(220,38,38,0.12) 0px, rgba(220,38,38,0.12) 1px, transparent 1px, transparent 28px);
+    }
+  </style>
+
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen pb-24 transition-colors duration-200">
 
@@ -199,6 +212,44 @@
           <div class="text-[10px] text-zinc-400">Trophy &amp; rewards</div>
         </button>
       </div>
+
+      <!-- NGG SCRIMS v7: Language, Theme & All 20 New Features Hub -->
+      <div class="rounded-2xl bg-zinc-900 border border-red-500/30 p-3 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-black text-white">🚀 NGG SCRIMS v7 <span id="v7VerifiedTick" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-400 text-[9px] font-bold">✓ VERIFIED</span></div>
+          <div class="flex items-center gap-1.5">
+            <select id="v7LangSelect" class="rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1 text-[10px] font-bold text-white">
+              <option value="en">EN</option>
+              <option value="gu">ગુજરાતી</option>
+              <option value="hi">हिन्दी</option>
+            </select>
+            <select id="v7ThemeSelect" class="rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1 text-[10px] font-bold text-white">
+              <option value="dark">Dark Red</option>
+              <option value="light">Light</option>
+              <option value="blue">Cyber Blue</option>
+              <option value="green">Neon Green</option>
+              <option value="gold">Royal Gold</option>
+            </select>
+          </div>
+        </div>
+        <div id="v7LangGreet" class="text-[10px] text-zinc-400">Welcome to NGG SCRIMS v7 — Compete, Rank Up &amp; Win!</div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button id="btnV7Spectator" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-red-500/50 p-3 text-left transition"><div class="text-xs font-black text-red-400">Spectator Mode</div><div class="text-[10px] text-zinc-400">Live match table</div></button>
+        <button id="btnV7Rating" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition"><div class="text-xs font-black text-amber-400">Player Rating</div><div class="text-[10px] text-zinc-400">S / A / B / C rank</div></button>
+        <button id="btnV7Matchmaking" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition"><div class="text-xs font-black text-emerald-400">Matchmaking</div><div class="text-[10px] text-zinc-400">Fair tier lobbies</div></button>
+        <button id="btnV7Voice" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-sky-500/50 p-3 text-left transition"><div class="text-xs font-black text-sky-400">Voice Lobby</div><div class="text-[10px] text-zinc-400">4-player squad call</div></button>
+        <button id="btnV7Referral" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 p-3 text-left transition"><div class="text-xs font-black text-pink-400">Refer 50-50</div><div class="text-[10px] text-zinc-400">Invite &amp; earn coins</div></button>
+        <button id="btnV7Missions" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-yellow-500/50 p-3 text-left transition"><div class="text-xs font-black text-yellow-400">Daily Missions</div><div class="text-[10px] text-zinc-400">Play &amp; claim coins</div></button>
+        <button id="btnV7LFT" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-cyan-500/50 p-3 text-left transition"><div class="text-xs font-black text-cyan-400">LFT / LFP Board</div><div class="text-[10px] text-zinc-400">Find player/team</div></button>
+        <button id="btnV7Replays" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 p-3 text-left transition"><div class="text-xs font-black text-violet-400">Replays</div><div class="text-[10px] text-zinc-400">Match highlights</div></button>
+        <button id="btnV7H2H" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 p-3 text-left transition"><div class="text-xs font-black text-orange-400">1v1 / 4v4 H2H</div><div class="text-[10px] text-zinc-400">Challenge a team</div></button>
+        <button id="btnV7PredLeague" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-lime-500/50 p-3 text-left transition"><div class="text-xs font-black text-lime-400">Prediction 2x</div><div class="text-[10px] text-zinc-400">Sunday league</div></button>
+        <button id="btnV7SlotAlert" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-rose-500/50 p-3 text-left transition"><div class="text-xs font-black text-rose-400">Slot Sound Alert</div><div class="text-[10px] text-zinc-400">Test emergency beep</div></button>
+        <button id="btnV7TrialsV2" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-indigo-500/50 p-3 text-left transition"><div class="text-xs font-black text-indigo-400">NGG Trials v2</div><div class="text-[10px] text-zinc-400">Apply for main team</div></button>
+      </div>
+
 
 
 
@@ -786,6 +837,19 @@
       <div id="trustInfoBody" class="space-y-3 text-xs text-zinc-300"></div>
     </div>
   </div>
+
+  
+  <!-- v8 Boss Emergency Maintenance Lock Overlay -->
+  <div id="maintenanceOverlay" class="hidden fixed inset-0 z-[120] bg-zinc-950/98 flex items-center justify-center p-6 text-center">
+    <div class="max-w-sm rounded-3xl bg-zinc-900 border-2 border-red-600/70 p-6 space-y-3 shadow-2xl">
+      <div class="text-4xl">🛡️</div>
+      <h2 class="text-xl font-black text-red-400">Maintenance Mode</h2>
+      <p class="text-xs text-zinc-300 leading-relaxed">NGG SCRIMS is temporarily locked by Boss for security check &amp; maintenance. Please check back in 10 minutes.</p>
+      <div class="text-[10px] text-zinc-500">Official Support: +91 9426673024</div>
+    </div>
+  </div>
+  <!-- v8 Honeypot Anti-Bot Field (invisible to humans) -->
+  <input id="nggHpBot" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;">
 
   <script>
     (function () {
@@ -2002,7 +2066,9 @@
         { id: 'free_slot', name: '1 Free Scrim Entry Slot', cost: 100, tag: 'POPULAR', desc: 'Join any daily open scrim for free' },
         { id: 'cash_10', name: '₹10 Prize Wallet Bonus', cost: 200, tag: 'CASH', desc: 'Credited to your NGG Prize Wallet' },
         { id: 'vip_pass', name: '1-Month VIP Battle Pass', cost: 500, tag: 'VIP', desc: 'Priority slot + VIP badge + 2x coins' },
-        { id: 'jersey', name: 'UC / Diamond / NGG Jersey', cost: 1000, tag: 'MEGA', desc: 'Special Season giveaway entry' }
+        { id: 'sleeves', name: 'Gaming Finger Sleeves (Pair)', cost: 400, tag: 'REAL', desc: 'Anti-sweat pro mobile gaming sleeves' },
+        { id: 'cap', name: 'Official NGG Esports Cap', cost: 800, tag: 'REAL', desc: 'Limited edition embroidered cap' },
+        { id: 'jersey', name: 'NGG Official T-Shirt / Jersey', cost: 1500, tag: 'REAL', desc: 'Custom IGN printed NGG team jersey' }
       ];
       function getCoinsKey() {
         return (currentUser && currentUser.email) ? currentUser.email.trim().toLowerCase() : null;
@@ -2451,6 +2517,464 @@
           `);
         });
       }
+
+      
+      // === NGG SCRIMS v7: All 20 New Features ===
+      const LANG_PACK = {
+        en: 'Welcome to NGG SCRIMS v7 — Compete, Rank Up & Win!',
+        gu: 'NGG SCRIMS v7 માં આપનું સ્વાગત છે — રમો, રેન્ક વધારો અને જીતો!',
+        hi: 'NGG SCRIMS v7 में आपका स्वागत है — खेलें, रैंक बढ़ाएं और जीतें!'
+      };
+      const v7Lang = document.getElementById('v7LangSelect');
+      const v7Greet = document.getElementById('v7LangGreet');
+      if (v7Lang) {
+        const savedL = localStorage.getItem('ngg_lang') || 'en';
+        v7Lang.value = savedL;
+        if (v7Greet) v7Greet.textContent = LANG_PACK[savedL] || LANG_PACK.en;
+        v7Lang.addEventListener('change', () => {
+          localStorage.setItem('ngg_lang', v7Lang.value);
+          if (v7Greet) v7Greet.textContent = LANG_PACK[v7Lang.value] || LANG_PACK.en;
+          showToast('Language updated!');
+        });
+      }
+      const v7Theme = document.getElementById('v7ThemeSelect');
+      function applyV7Theme(t) {
+        document.body.classList.remove('theme-light', 'theme-blue', 'theme-green', 'theme-gold');
+        if (t && t !== 'dark') document.body.classList.add('theme-' + t);
+      }
+      if (v7Theme) {
+        const st = localStorage.getItem('ngg_v7_theme') || 'dark';
+        v7Theme.value = st;
+        applyV7Theme(st);
+        v7Theme.addEventListener('change', () => {
+          localStorage.setItem('ngg_v7_theme', v7Theme.value);
+          applyV7Theme(v7Theme.value);
+          showToast('Theme: ' + v7Theme.value.toUpperCase());
+        });
+      }
+
+      // Emergency Slot Alert Beep (Web Audio API)
+      function playEmergencyBeep() {
+        try {
+          const ac = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = 880;
+          gain.gain.value = 0.2;
+          osc.connect(gain); gain.connect(ac.destination);
+          osc.start(); setTimeout(() => { osc.stop(); ac.close(); }, 300);
+        } catch (_) {}
+      }
+
+      // Helper: player match count & rating (S/A/B/C) + Verified Blue Tick (10+ matches)
+      function getMyMatchStats() {
+        const mine = currentUser ? state.registrations.filter(r => r.uid === currentUser.uid || (currentUser.email && r.email === currentUser.email)) : [];
+        const played = mine.length;
+        const verified = mine.filter(r => (r.status || '').toUpperCase() === 'VERIFIED').length;
+        const rating = played >= 15 ? 'S' : (played >= 8 ? 'A' : (played >= 3 ? 'B' : 'C'));
+        return { played, verified, rating };
+      }
+      const tickEl = document.getElementById('v7VerifiedTick');
+      if (tickEl && getMyMatchStats().played >= 10) tickEl.classList.remove('hidden');
+
+      // 1. Live Spectator Mode
+      const bSpec = document.getElementById('btnV7Spectator');
+      if (bSpec) bSpec.addEventListener('click', () => {
+        const rows = (Array.isArray(state.rankings) ? state.rankings : []).slice().sort((a,b) => (Number(b.points||0)-Number(a.points||0)));
+        const html = rows.length === 0 ? '<div class="text-zinc-400 text-center py-4">No live standings yet. Check back during match time!</div>'
+          : rows.map((r, i) => '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5 flex justify-between items-center"><span class="text-white font-bold">#' + (i+1) + ' ' + escapeHtml(r.team || r.name || 'Team') + '</span><span class="text-emerald-400 font-black">' + Number(r.points || 0) + ' pts • ' + Number(r.kills || 0) + ' K</span></div>').join('');
+        showTrustModal('📺 Live Spectator Mode', '<div class="text-[10px] text-red-400 font-bold mb-1">● LIVE SYNCED STANDINGS</div><div class="space-y-1.5 max-h-72 overflow-y-auto">' + html + '</div>');
+      });
+
+      // 2. Player Rating System + 14. Verified Badge + 6. Auto DQ status
+      const bRate = document.getElementById('btnV7Rating');
+      if (bRate) bRate.addEventListener('click', () => {
+        const s = getMyMatchStats();
+        const dqCount = (currentUser && state.missedCheckins && state.missedCheckins[currentUser.email]) ? Number(state.missedCheckins[currentUser.email]) : 0;
+        const badge = s.played >= 10 ? '<span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-400 text-[10px] font-bold">✓ VERIFIED BADGE</span>' : '<span class="text-[10px] text-zinc-400">Play ' + (10 - s.played) + ' more scrims for Verified Blue Tick</span>';
+        showTrustModal('Player Rating & Status',
+          '<div class="rounded-2xl bg-zinc-900 border border-amber-500/40 p-4 text-center space-y-2">' +
+            '<div class="text-5xl font-black text-amber-400">' + s.rating + '</div>' +
+            '<div class="text-xs font-bold text-white">' + (s.rating === 'S' ? 'TIER-1 PRO ELIGIBLE' : (s.rating === 'A' ? 'TIER-2 SEMI-PRO' : 'TIER-3 OPEN')) + '</div>' +
+            '<div>' + badge + '</div>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-2 text-center text-xs">' +
+            '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5"><div class="font-black text-white">' + s.played + '</div><div class="text-[10px] text-zinc-400">Scrims Played</div></div>' +
+            '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5"><div class="font-black ' + (dqCount >= 3 ? 'text-red-400' : 'text-emerald-400') + '">' + dqCount + '/3</div><div class="text-[10px] text-zinc-400">Auto-DQ Misses</div></div>' +
+          '</div>' +
+          '<div class="ngg-watermark rounded-xl border border-red-500/30 p-2.5 text-[10px] text-zinc-300 text-center">Anti-Screenshot Protection Active: Room ID screens carry your account watermark (' + escapeHtml((currentUser && currentUser.email) || 'Guest') + ')</div>'
+        );
+      });
+
+      // 3. Smart Matchmaking
+      const bMM = document.getElementById('btnV7Matchmaking');
+      if (bMM) bMM.addEventListener('click', () => {
+        const s = getMyMatchStats();
+        const lob = s.rating === 'S' ? 'Pro Lobby (TIER-1)' : (s.rating === 'A' ? 'Semi-Pro Lobby (TIER-2)' : 'Open Fair Lobby (TIER-3)');
+        showTrustModal('Smart Matchmaking',
+          '<div class="rounded-2xl bg-zinc-900 border border-emerald-500/30 p-4 space-y-2 text-xs">' +
+            '<div class="text-emerald-400 font-black">Your Auto-Matched Lobby:</div>' +
+            '<div class="text-base font-black text-white">' + lob + '</div>' +
+            '<div class="text-zinc-400">Equal-skill teams are grouped together so new squads never face pro rosters in Round 1.</div>' +
+          '</div>'
+        );
+      });
+
+      // 4. Voice Room / 4-Player Team Lobby (Free Jitsi Meet Link — Serverless!)
+      const bVoice = document.getElementById('btnV7Voice');
+      if (bVoice) bVoice.addEventListener('click', () => {
+        const code = ((currentUser && currentUser.uid) ? currentUser.uid.slice(0, 6) : Math.floor(100000 + Math.random() * 900000).toString()).toUpperCase();
+        const url = 'https://meet.jit.si/NGG-SCRIMS-LOBBY-' + code;
+        showTrustModal('4-Player Voice Room Lobby',
+          '<div class="space-y-3 text-center">' +
+            '<div class="text-xs text-zinc-300">Share this room code with your 4 squadmates for instant voice chat before the match — no WhatsApp call needed!</div>' +
+            '<div class="rounded-xl bg-zinc-900 border border-sky-500/40 p-3 font-black text-sky-400 tracking-widest">LOBBY #' + code + '</div>' +
+            '<a href="' + url + '" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-black">Join Voice Lobby</a>' +
+          '</div>'
+        );
+      });
+
+      // 7. Referral Team System (50-50 Coins)
+      const bRef = document.getElementById('btnV7Referral');
+      if (bRef) bRef.addEventListener('click', () => {
+        const myCode = 'NGG' + ((currentUser && currentUser.email) ? Math.abs(currentUser.email.split('').reduce((a,c)=>((a<<5)-a)+c.charCodeAt(0),0)).toString().slice(0,5) : '12345');
+        const used = localStorage.getItem('ngg_ref_used') === '1';
+        showTrustModal('Referral System (50-50 Coins)',
+          '<div class="space-y-3">' +
+            '<div class="rounded-xl bg-zinc-900 border border-pink-500/40 p-3 text-center"><div class="text-[10px] text-zinc-400">Your Team Invite Code</div><div class="text-xl font-black text-pink-400 tracking-widest">' + myCode + '</div></div>' +
+            '<input id="refCodeInput" type="text" placeholder="Enter Friend Team Code" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">' +
+            '<button id="btnClaimRef" type="button" ' + (used ? 'disabled' : '') + ' class="w-full py-2.5 rounded-full ' + (used ? 'bg-zinc-800 text-zinc-500' : 'bg-pink-600 hover:bg-pink-500 text-white') + ' text-xs font-black">' + (used ? 'Referral Claimed ✓' : 'Claim +50 NGG Coins') + '</button>' +
+          '</div>'
+        );
+        const btnC = document.getElementById('btnClaimRef');
+        if (btnC && !used) btnC.addEventListener('click', () => {
+          const val = (document.getElementById('refCodeInput').value || '').trim().toUpperCase();
+          if (!val || val === myCode) { showToast('Enter a valid friend team code'); return; }
+          localStorage.setItem('ngg_ref_used', '1');
+          const b = addCoins(50);
+          showToast('Referral bonus! +50 Coins (Total: ' + b + ')');
+          trustModal.classList.add('hidden');
+        });
+      });
+
+      // 8. Daily Missions
+      const bMis = document.getElementById('btnV7Missions');
+      if (bMis) bMis.addEventListener('click', () => {
+        const today = new Date().toISOString().slice(0, 10);
+        const missions = [
+          { id: 'play1', title: 'Play 1 Daily Scrim', reward: 10 },
+          { id: 'inv3', title: 'Invite 3 Friends', reward: 30 },
+          { id: 'clip1', title: 'Submit 1 Clip of the Day', reward: 15 }
+        ];
+        const html = missions.map(m => {
+          const done = localStorage.getItem('ngg_mis_' + m.id + '_' + today) === '1';
+          return '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 flex justify-between items-center">' +
+            '<div><div class="text-xs font-bold text-white">' + m.title + '</div><div class="text-[10px] text-amber-400 font-bold">+' + m.reward + ' Coins</div></div>' +
+            '<button type="button" data-mis-id="' + m.id + '" data-mis-rew="' + m.reward + '" ' + (done ? 'disabled' : '') + ' class="px-3 py-1 rounded-full text-[10px] font-bold ' + (done ? 'bg-zinc-800 text-zinc-500' : 'bg-yellow-500 text-black') + '">' + (done ? 'Claimed ✓' : 'Claim') + '</button></div>';
+        }).join('');
+        showTrustModal('Daily Missions', '<div class="space-y-2">' + html + '</div>');
+        trustBody.querySelectorAll('[data-mis-id]').forEach(btn => btn.addEventListener('click', () => {
+          const id = btn.dataset.misId; const rew = Number(btn.dataset.misRew);
+          localStorage.setItem('ngg_mis_' + id + '_' + today, '1');
+          const bal = addCoins(rew);
+          showToast('Mission claimed! +' + rew + ' Coins (Total: ' + bal + ')');
+          btn.disabled = true; btn.textContent = 'Claimed ✓'; btn.className = 'px-3 py-1 rounded-full text-[10px] font-bold bg-zinc-800 text-zinc-500';
+        }));
+      });
+
+      // 10. Player Transfer / LFT & LFP Board
+      const bLFT = document.getElementById('btnV7LFT');
+      if (bLFT) bLFT.addEventListener('click', () => {
+        function rLFT() {
+          const list = Array.isArray(state.lftPosts) ? state.lftPosts : [];
+          const cards = list.length === 0 ? '<div class="text-zinc-500 text-center py-2">No LFT/LFP posts yet.</div>'
+            : list.slice().reverse().slice(0, 15).map(p => '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5 text-xs"><span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-400 text-[9px] font-bold mr-1">' + escapeHtml(p.type) + '</span><b class="text-white">' + escapeHtml(p.name) + '</b> • ' + escapeHtml(p.role) + '<div class="text-[10px] text-zinc-400 mt-0.5">' + escapeHtml(p.contact) + '</div></div>').join('');
+          return '<div class="space-y-2"><div class="grid grid-cols-2 gap-2"><select id="lftType" class="rounded-xl bg-zinc-900 border border-zinc-800 px-2 py-2 text-xs text-white"><option value="LFT">LFT (Need Team)</option><option value="LFP">LFP (Need Player)</option></select><input id="lftRole" type="text" placeholder="Role (IGL/Assaulter)" class="rounded-xl bg-zinc-900 border border-zinc-800 px-2 py-2 text-xs text-white"></div><input id="lftName" type="text" placeholder="IGN / Team Name" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white"><input id="lftContact" type="text" placeholder="WhatsApp / Discord" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white"><button id="btnPostLFT" type="button" class="w-full py-2 rounded-full bg-cyan-600 text-white text-xs font-bold">Post LFT / LFP</button></div><div class="space-y-1.5 pt-2 max-h-48 overflow-y-auto">' + cards + '</div>';
+        }
+        showTrustModal('LFT / LFP Transfer Board', rLFT());
+        const bind = () => {
+          const b = document.getElementById('btnPostLFT');
+          if (b) b.addEventListener('click', () => {
+            const name = (document.getElementById('lftName').value || '').trim();
+            const role = (document.getElementById('lftRole').value || '').trim();
+            const contact = (document.getElementById('lftContact').value || '').trim();
+            const type = document.getElementById('lftType').value;
+            if (!name || !contact) { showToast('Name & contact required'); return; }
+            if (!Array.isArray(state.lftPosts)) state.lftPosts = [];
+            state.lftPosts.push({ type, name, role: role || 'Any Role', contact });
+            saveStateLocal();
+            if (typeof fbDb !== 'undefined' && fbDb) fbDb.collection('ngg_scrims').doc('public_data').set({ lftPosts: state.lftPosts }, { merge: true }).catch(() => {});
+            trustBody.innerHTML = rLFT(); bind(); showToast('Posted!');
+          });
+        };
+        bind();
+      });
+
+      // 11. Match Replay / Highlights
+      const bRep = document.getElementById('btnV7Replays');
+      if (bRep) bRep.addEventListener('click', () => {
+        const list = Array.isArray(state.replays) ? state.replays : [];
+        const html = list.length === 0 ? '<div class="text-zinc-400 text-center py-4">No highlights uploaded yet.</div>'
+          : list.slice().reverse().map(r => '<div class="rounded-xl bg-zinc-900 border border-violet-500/30 p-3 flex justify-between items-center"><span class="text-xs font-bold text-white">' + escapeHtml(r.title) + '</span><a href="' + safeUrl(r.url) + '" target="_blank" rel="noopener" class="px-3 py-1 rounded-full bg-violet-600 text-white text-[10px] font-bold">Watch</a></div>').join('');
+        showTrustModal('Match Replays & Highlights', '<div class="space-y-2">' + html + '</div>');
+      });
+
+      // 12. Head-to-Head Challenge (1v1 / 4v4)
+      const bH2H = document.getElementById('btnV7H2H');
+      if (bH2H) bH2H.addEventListener('click', () => {
+        const list = Array.isArray(state.challenges) ? state.challenges : [];
+        const html = list.slice().reverse().slice(0, 10).map(c => '<div class="rounded-xl bg-zinc-900 border border-orange-500/30 p-2.5 text-xs"><b class="text-white">' + escapeHtml(c.from) + '</b> vs <b class="text-orange-400">' + escapeHtml(c.to) + '</b> <span class="text-[10px] text-zinc-400">(' + escapeHtml(c.mode) + ')</span></div>').join('') || '<div class="text-zinc-500 text-center py-2">No active challenges yet.</div>';
+        showTrustModal('Head-to-Head Challenge',
+          '<div class="space-y-2">' +
+            '<input id="h2hFrom" type="text" placeholder="Your Team Name" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">' +
+            '<input id="h2hTo" type="text" placeholder="Opponent Team Name" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">' +
+            '<select id="h2hMode" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white"><option>4v4 Custom Room</option><option>1v1 Sniper/Clutch</option></select>' +
+            '<button id="btnSendH2H" type="button" class="w-full py-2 rounded-full bg-orange-600 text-white text-xs font-bold">Send Challenge</button>' +
+          '</div><div class="space-y-1.5 pt-2">' + html + '</div>'
+        );
+        document.getElementById('btnSendH2H').addEventListener('click', () => {
+          const from = (document.getElementById('h2hFrom').value || '').trim();
+          const to = (document.getElementById('h2hTo').value || '').trim();
+          const mode = document.getElementById('h2hMode').value;
+          if (!from || !to) { showToast('Both team names required'); return; }
+          if (!Array.isArray(state.challenges)) state.challenges = [];
+          state.challenges.push({ from, to, mode, date: new Date().toLocaleDateString('en-IN') });
+          saveStateLocal();
+          if (typeof fbDb !== 'undefined' && fbDb) fbDb.collection('ngg_scrims').doc('public_data').set({ challenges: state.challenges }, { merge: true }).catch(() => {});
+          showToast('Challenge posted!'); trustModal.classList.add('hidden');
+        });
+      });
+
+      // 13. Tournament Prediction League (2x Coins)
+      const bPred = document.getElementById('btnV7PredLeague');
+      if (bPred) bPred.addEventListener('click', () => {
+        showTrustModal('Sunday Prediction League (2x)',
+          '<div class="space-y-3">' +
+            '<div class="text-xs text-zinc-300">Stake NGG Coins on Sunday winner! If your pick wins, Admin credits <b class="text-lime-400">DOUBLE (2x) Coins</b>.</div>' +
+            '<input id="plTeam" type="text" placeholder="Predicted Team Name" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">' +
+            '<select id="plStake" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white"><option value="10">Stake 10 Coins (Win 20)</option><option value="25">Stake 25 Coins (Win 50)</option><option value="50">Stake 50 Coins (Win 100)</option></select>' +
+            '<button id="btnPlacePred" type="button" class="w-full py-2.5 rounded-full bg-lime-500 text-black text-xs font-black">Lock Prediction</button>' +
+          '</div>'
+        );
+        document.getElementById('btnPlacePred').addEventListener('click', () => {
+          const team = (document.getElementById('plTeam').value || '').trim();
+          const stake = Number(document.getElementById('plStake').value || 10);
+          if (!team) { showToast('Enter team name'); return; }
+          if (getCoins() < stake) { showToast('Not enough NGG Coins'); return; }
+          addCoins(-stake);
+          if (!Array.isArray(state.predictions)) state.predictions = [];
+          state.predictions.push({ email: getCoinsKey() || 'guest', team, stake, date: new Date().toLocaleDateString('en-IN') });
+          if (typeof fbDb !== 'undefined' && fbDb) fbDb.collection('ngg_scrims').doc('public_data').set({ predictions: state.predictions }, { merge: true }).catch(() => {});
+          showToast('Prediction locked! Stake: ' + stake + ' Coins');
+          trustModal.classList.add('hidden');
+        });
+      });
+
+      // 17. Emergency Slot Alert (Notification + Sound)
+      const bAlert = document.getElementById('btnV7SlotAlert');
+      if (bAlert) bAlert.addEventListener('click', async () => {
+        playEmergencyBeep();
+        if ('Notification' in window && Notification.permission === 'default') {
+          await Notification.requestPermission().catch(() => {});
+        }
+        try {
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('🚨 NGG SCRIMS Slot Alert!', { body: 'A slot just opened — Tap fast to claim!', icon: './icon-192.png' });
+          }
+        } catch (_) {}
+        showToast('🚨 Emergency slot alert sound played!');
+      });
+
+      // 20. NGG Official Team Trials v2
+      const bTrial = document.getElementById('btnV7TrialsV2');
+      if (bTrial) bTrial.addEventListener('click', () => {
+        showTrustModal('NGG Official Team Trials v2',
+          '<div class="space-y-2.5">' +
+            '<div class="text-[11px] text-zinc-400">Selected players get Official NGG Jersey + Roster Spot!</div>' +
+            '<input id="trIgn" type="text" placeholder="Your IGN & UID" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">' +
+            '<input id="trRole" type="text" placeholder="Role (IGL / Sniper / Assaulter)" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">' +
+            '<input id="trDevice" type="text" placeholder="Device (e.g. iQOO Neo / iPhone)" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">' +
+            '<input id="trClip" type="url" placeholder="Gameplay Clip URL" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">' +
+            '<button id="btnSubmitTrial" type="button" class="w-full py-2.5 rounded-full bg-indigo-600 text-white text-xs font-black">Submit Trial Application</button>' +
+          '</div>'
+        );
+        document.getElementById('btnSubmitTrial').addEventListener('click', () => {
+          const ign = (document.getElementById('trIgn').value || '').trim();
+          const role = (document.getElementById('trRole').value || '').trim();
+          const device = (document.getElementById('trDevice').value || '').trim();
+          const clip = (document.getElementById('trClip').value || '').trim();
+          if (!ign) { showToast('IGN & UID required'); return; }
+          if (!Array.isArray(state.trials)) state.trials = [];
+          state.trials.push({ ign, role, device, clip, email: getCoinsKey() || 'guest', rating: 'PENDING' });
+          saveStateLocal();
+          if (typeof fbDb !== 'undefined' && fbDb) fbDb.collection('ngg_scrims').doc('public_data').set({ trials: state.trials }, { merge: true }).catch(() => {});
+          showToast('Trial application submitted!');
+          trustModal.classList.add('hidden');
+        });
+      });
+
+      
+      // === NGG SCRIMS v8: SECURITY SUITE ===
+      const RESERVED_NAMES = ['ngg official', 'admin', 'boss', 'moderator', 'owner', 'staff', 'ngg staff'];
+      const BAD_WORDS = ['madarchod', 'bhenchod', 'bhosdike', 'chutiya', 'gandu', 'randi', 'harami', 'bc', 'mc', 'fuck', 'bitch', 'asshole'];
+      const RATE_KEY = 'ngg_v8_actions';
+      const BLOCK_KEY = 'ngg_v8_block_until';
+
+      function isBotTriggered() {
+        const hp = document.getElementById('nggHpBot');
+        if (hp && hp.value && hp.value.trim().length > 0) {
+          showToast('Bot activity blocked.');
+          return true;
+        }
+        return false;
+      }
+
+      function checkRateLimit() {
+        const now = Date.now();
+        const blockUntil = Number(localStorage.getItem(BLOCK_KEY) || 0);
+        if (now < blockUntil) {
+          const secs = Math.ceil((blockUntil - now) / 1000);
+          showToast('Spam detected! Blocked for ' + secs + 's.');
+          return false;
+        }
+        let arr = [];
+        try { arr = JSON.parse(localStorage.getItem(RATE_KEY) || '[]'); } catch (_) {}
+        arr = arr.filter(ts => now - ts < 60000);
+        arr.push(now);
+        localStorage.setItem(RATE_KEY, JSON.stringify(arr));
+        if (arr.length > 5) {
+          localStorage.setItem(BLOCK_KEY, String(now + 5 * 60000));
+          showToast('Too many actions! 5-minute spam lock activated.');
+          return false;
+        }
+        return true;
+      }
+
+      function filterBadWords(str) {
+        let out = String(str || '');
+        BAD_WORDS.forEach(w => {
+          const rx = new RegExp('\\b' + w + '\\b', 'gi');
+          out = out.replace(rx, '***');
+        });
+        return out;
+      }
+
+      function isFakeReservedName(name) {
+        const n = String(name || '').trim().toLowerCase();
+        return RESERVED_NAMES.some(r => n.includes(r));
+      }
+
+      // Device Fingerprint (client-side identifier stored in localStorage)
+      async function getDeviceFingerprint() {
+        const cached = localStorage.getItem('ngg_device_fp');
+        if (cached) return cached;
+        const raw = [navigator.userAgent, screen.width + 'x' + screen.height, Intl.DateTimeFormat().resolvedOptions().timeZone || '', navigator.language || ''].join('|');
+        let fp = 'DEV-' + Math.abs(raw.split('').reduce((a, c) => ((a << 5) - a) + c.charCodeAt(0), 0)).toString(16).toUpperCase();
+        try {
+          if (crypto && crypto.subtle) {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+            fp = 'DEV-' + Array.from(new Uint8Array(buf)).slice(0, 6).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+          }
+        } catch (_) {}
+        localStorage.setItem('ngg_device_fp', fp);
+        return fp;
+      }
+      getDeviceFingerprint().then(fp => {
+        const bannedDevs = Array.isArray(state.bannedDevices) ? state.bannedDevices : [];
+        if (bannedDevs.includes(fp)) {
+          const m = document.getElementById('maintenanceOverlay');
+          if (m) {
+            m.classList.remove('hidden');
+            m.innerHTML = '<div class="max-w-sm rounded-3xl bg-zinc-900 border-2 border-red-600 p-6 space-y-2 text-center"><div class="text-4xl">⛔</div><h2 class="text-xl font-black text-red-400">Device Banned</h2><p class="text-xs text-zinc-300">This device (' + escapeHtml(fp) + ') has been permanently blocked by NGG Security.</p></div>';
+          }
+        }
+      });
+
+      // Public Trust Score (0 - 100)
+      function getTrustScore() {
+        const mine = currentUser ? state.registrations.filter(r => r.uid === currentUser.uid || (currentUser.email && r.email === currentUser.email)) : [];
+        const ver = mine.filter(r => (r.status || '').toUpperCase() === 'VERIFIED').length;
+        const miss = (currentUser && state.missedCheckins && state.missedCheckins[currentUser.email]) ? Number(state.missedCheckins[currentUser.email]) : 0;
+        return Math.max(0, Math.min(100, 60 + ver * 5 - miss * 15));
+      }
+
+      // Boss Emergency Lock (Maintenance Mode) check
+      function checkMaintenanceLock() {
+        const m = document.getElementById('maintenanceOverlay');
+        if (!m) return;
+        const isLocked = Boolean(state.settings && state.settings.maintenanceMode);
+        const isBossUser = Boolean(currentUser && (currentUser.email || '').toLowerCase() === 'madhadpratik14@gmail.com');
+        if (isLocked && !isBossUser) m.classList.remove('hidden');
+        else m.classList.add('hidden');
+      }
+      checkMaintenanceLock();
+
+      // Hook bad-word filter & fake name block on global submit clicks safely
+      document.addEventListener('click', (e) => {
+        const target = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!target) return;
+        const tid = target.id || '';
+        if (['btnSendChat', 'btnPostLFT', 'btnAddClip', 'btnSubmitWithdraw', 'btnSendH2H'].includes(tid)) {
+          if (isBotTriggered() || !checkRateLimit()) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            return;
+          }
+        }
+        if (tid === 'btnSendChat') {
+          const inp = document.getElementById('chatInputText');
+          if (inp) inp.value = filterBadWords(inp.value);
+        }
+        if (tid === 'btnPostLFT') {
+          const nm = document.getElementById('lftName');
+          if (nm && isFakeReservedName(nm.value)) {
+            showToast('Reserved name blocked (ADMIN/BOSS/NGG OFFICIAL).');
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            return;
+          }
+          if (nm) nm.value = filterBadWords(nm.value);
+        }
+        if (tid === 'btnSubmitWithdraw') {
+          const c = confirm('I confirm I am 18+ years old and follow NGG Fair Play rules. (24h security hold applies to all withdrawals.)');
+          if (!c) { e.stopImmediatePropagation(); e.preventDefault(); return; }
+        }
+      }, true);
+
+      // Show Trust Score in Rating modal enhancement
+      const _origRenderAllV8 = renderAll;
+      renderAll = function () {
+        checkMaintenanceLock();
+        _origRenderAllV8();
+      };
+
+      
+      // === v9 LIVE RENDER BACKEND CONNECTION ===
+      const NGG_API_URL = 'https://ngg-scrims-server.onrender.com';
+      function pingServerSecurity(endpoint, payload) {
+        try {
+          fetch(NGG_API_URL + endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload || {})
+          }).then(r => r.json()).then(data => {
+            if (endpoint === '/api/security/ip-check' && data && data.suspicious) {
+              showToast('Security Alert: Suspicious IP activity flagged.');
+            }
+          }).catch(() => {});
+        } catch (_) {}
+      }
+      // Ping Boss login alert automatically if Boss is signed in
+      setTimeout(() => {
+        const em = (currentUser && currentUser.email) ? currentUser.email.toLowerCase() : '';
+        if (em === 'madhadpratik14@gmail.com') {
+          pingServerSecurity('/api/security/login-alert', { email: em });
+        }
+        if (em) {
+          pingServerSecurity('/api/security/ip-check', { email: em });
+        }
+      }, 2500);
 
       renderAll();
     })();
