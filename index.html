@@ -24,6 +24,7 @@
     body { font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
   </style>
+  <style>html,body{background:#09090b;color:#f4f4f5;font-family:system-ui,-apple-system,sans-serif;}</style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen pb-24 transition-colors duration-200">
 
@@ -159,9 +160,9 @@
           <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400" id="homeSeasonLabel">SEASON 1 LIVE</div>
           <div class="text-xs font-black text-white">Champion Trophy + Cash + NGG Jersey</div>
         </div>
-        <div class="px-3 py-1.5 rounded-full bg-zinc-950 border border-amber-500/40 text-xs font-black text-amber-400 whitespace-nowrap">
-          🪙 <span id="homeCoinsCount">0</span> Coins
-        </div>
+        <button id="btnOpenCoinStore" type="button" class="px-3 py-1.5 rounded-full bg-zinc-950 hover:bg-amber-500/20 border border-amber-500/40 text-xs font-black text-amber-400 whitespace-nowrap transition cursor-pointer">
+          🪙 <span id="homeCoinsCount">0</span> Coins ›
+        </button>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -1671,6 +1672,7 @@
       }
 
       function renderAll() {
+        const _hc = document.getElementById('homeCoinsCount'); if (_hc) _hc.textContent = getCoins();
         renderWinners();
         updateAuthUI();
         renderScrims();
@@ -1996,13 +1998,46 @@
 
       
       // === ALL 9 NEW FEATURES: Coins, Spin, Battle Pass, Logo Maker, Clips, Waitlist, Poster, Fantasy, Season ===
-      function getCoins() { return Number(localStorage.getItem('ngg_coins') || '0'); }
+      const DEFAULT_REDEEM_ITEMS = [
+        { id: 'free_slot', name: '1 Free Scrim Entry Slot', cost: 100, tag: 'POPULAR', desc: 'Join any daily open scrim for free' },
+        { id: 'cash_10', name: '₹10 Prize Wallet Bonus', cost: 200, tag: 'CASH', desc: 'Credited to your NGG Prize Wallet' },
+        { id: 'vip_pass', name: '1-Month VIP Battle Pass', cost: 500, tag: 'VIP', desc: 'Priority slot + VIP badge + 2x coins' },
+        { id: 'jersey', name: 'UC / Diamond / NGG Jersey', cost: 1000, tag: 'MEGA', desc: 'Special Season giveaway entry' }
+      ];
+      function getCoinsKey() {
+        return (currentUser && currentUser.email) ? currentUser.email.trim().toLowerCase() : null;
+      }
+      function getCoins() {
+        const em = getCoinsKey();
+        if (em && state.userCoins && typeof state.userCoins[em] !== 'undefined') {
+          return Number(state.userCoins[em] || 0);
+        }
+        return Number(localStorage.getItem('ngg_coins') || '0');
+      }
+      function syncCoinsCloud() {
+        if (typeof fbDb !== 'undefined' && fbDb && getCoinsKey()) {
+          fbDb.collection('ngg_scrims').doc('public_data').set({
+            userCoins: state.userCoins || {},
+            redeemRequests: Array.isArray(state.redeemRequests) ? state.redeemRequests : []
+          }, { merge: true }).catch(() => {});
+        }
+      }
       function addCoins(n) {
         const total = Math.max(0, getCoins() + Number(n || 0));
+        const em = getCoinsKey();
+        if (em) {
+          if (!state.userCoins || typeof state.userCoins !== 'object') state.userCoins = {};
+          state.userCoins[em] = total;
+          saveStateLocal();
+          syncCoinsCloud();
+        }
         localStorage.setItem('ngg_coins', String(total));
         const el = document.getElementById('homeCoinsCount');
         if (el) el.textContent = total;
         return total;
+      }
+      function getRedeemItems() {
+        return (Array.isArray(state.redeemItems) && state.redeemItems.length > 0) ? state.redeemItems : DEFAULT_REDEEM_ITEMS;
       }
       addCoins(0);
 
@@ -2010,45 +2045,166 @@
       const sLbl = document.getElementById('homeSeasonLabel');
       if (sLbl && state.settings && state.settings.seasonName) sLbl.textContent = state.settings.seasonName + ' LIVE';
 
-      // 1 & 2. Daily Lucky Spin + NGG Coins
+      // 1. NGG Coins Redeem Store (clicking the Coins pill)
+      const btnCoinStore = document.getElementById('btnOpenCoinStore');
+      if (btnCoinStore) {
+        btnCoinStore.addEventListener('click', () => {
+          const items = getRedeemItems();
+          const bal = getCoins();
+          const hist = JSON.parse(localStorage.getItem('ngg_redeem_history') || '[]');
+          const rows = items.map(it => {
+            const ok = bal >= it.cost;
+            return '<div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-3 flex items-center justify-between gap-2">' +
+              '<div><div class="flex items-center gap-1.5"><span class="text-xs font-black text-white">' + escapeHtml(it.name) + '</span><span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 text-[9px] font-bold">' + it.tag + '</span></div>' +
+              '<div class="text-[10px] text-zinc-400 mt-0.5">' + escapeHtml(it.desc) + '</div>' +
+              '<div class="text-[11px] font-bold text-amber-400 mt-1">🪙 ' + it.cost + ' Coins</div></div>' +
+              '<button type="button" data-redeem-id="' + it.id + '" data-redeem-cost="' + it.cost + '" data-redeem-name="' + escapeHtml(it.name) + '" ' + (ok ? '' : 'disabled') +
+              ' class="px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 ' + (ok ? 'bg-amber-500 hover:bg-amber-400 text-black' : 'bg-zinc-800 text-zinc-500 cursor-not-allowed') + '">' +
+              (ok ? 'Redeem' : 'Need ' + (it.cost - bal)) + '</button></div>';
+          }).join('');
+          const histHtml = hist.length === 0 ? '' : '<div class="pt-2 space-y-1"><div class="text-[11px] font-bold text-zinc-300">Redeemed Codes</div>' +
+            hist.slice().reverse().slice(0, 5).map(h => '<div class="rounded-lg bg-zinc-900/70 border border-emerald-500/30 px-2.5 py-1.5 flex justify-between text-[10px]"><span class="text-white">' + escapeHtml(h.name) + '</span><span class="text-emerald-400 font-bold">' + escapeHtml(h.code) + '</span></div>').join('') + '</div>';
+          showTrustModal('NGG Coins Redeem Store',
+            '<div class="rounded-2xl bg-gradient-to-r from-amber-900/40 to-zinc-900 border border-amber-500/40 p-3 flex justify-between items-center">' +
+              '<span class="text-xs text-zinc-300 font-semibold">Your Coin Balance</span>' +
+              '<span class="text-lg font-black text-amber-400">🪙 ' + bal + ' Coins</span>' +
+            '</div><div class="space-y-2">' + rows + '</div>' + histHtml +
+            '<div class="text-[10px] text-zinc-500 text-center">Earn more coins daily from Lucky Spin &amp; Fantasy Pick!</div>'
+          );
+          trustBody.querySelectorAll('[data-redeem-id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const cost = Number(btn.dataset.redeemCost);
+              const name = btn.dataset.redeemName;
+              if (getCoins() < cost) { showToast('Not enough NGG Coins'); return; }
+              const code = 'NGG-' + Math.floor(100000 + Math.random() * 900000);
+              addCoins(-cost);
+              const h = JSON.parse(localStorage.getItem('ngg_redeem_history') || '[]');
+              h.push({ name, cost, code, date: new Date().toLocaleDateString('en-IN') });
+              localStorage.setItem('ngg_redeem_history', JSON.stringify(h));
+              if (!Array.isArray(state.redeemRequests)) state.redeemRequests = [];
+              state.redeemRequests.push({ email: getCoinsKey() || 'guest', name, cost, code, date: new Date().toLocaleDateString('en-IN') });
+              syncCoinsCloud();
+              const wa = (state.settings && state.settings.whatsapp) ? String(state.settings.whatsapp).replace(/\D/g, '') : '919426673024';
+              const msg = encodeURIComponent('Hi NGG Admin! I redeemed "' + name + '" for ' + cost + ' NGG Coins. My Redeem Code: ' + code);
+              showToast('Redeemed! Code: ' + code);
+              window.open('https://wa.me/' + wa + '?text=' + msg, '_blank');
+              trustModal.classList.add('hidden');
+            });
+          });
+        });
+      }
+
+      // 2. Daily Lucky Spin — REAL Animated Canvas Spinning Wheel
       const btnSpin = document.getElementById('btnOpenSpin');
       if (btnSpin) {
         btnSpin.addEventListener('click', () => {
           const today = new Date().toISOString().slice(0, 10);
           const already = localStorage.getItem('ngg_last_spin') === today;
-          const prizes = [
-            { label: '+10 NGG Coins', coins: 10 },
-            { label: '+25 NGG Coins', coins: 25 },
-            { label: '+50 NGG Coins', coins: 50 },
-            { label: '+15 NGG Coins (Bonus!)', coins: 15 },
-            { label: '+5 NGG Coins', coins: 5 },
-            { label: 'Free Slot Coupon (10% off)', coins: 20 }
+          const slices = [
+            { label: '+10 Coins', coins: 10, color: '#dc2626' },
+            { label: '+25 Coins', coins: 25, color: '#f59e0b' },
+            { label: '+5 Coins', coins: 5, color: '#27272a' },
+            { label: '+50 Coins', coins: 50, color: '#10b981' },
+            { label: '+15 Bonus', coins: 15, color: '#7c3aed' },
+            { label: '+20 Coupon', coins: 20, color: '#0284c7' }
           ];
           showTrustModal('Daily Lucky Spin', `
             <div class="text-center space-y-3">
-              <div id="spinWheelBox" class="rounded-3xl bg-zinc-900 border-2 border-amber-500/50 py-8 px-4 text-lg font-black text-amber-400">
-                ${already ? 'Come back tomorrow!' : 'Tap Spin Now!'}
+              <div class="relative w-60 h-60 mx-auto">
+                <div class="absolute -top-2 left-1/2 -translate-x-1/2 z-10 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[18px] border-t-amber-400 drop-shadow"></div>
+                <canvas id="spinWheelCanvas" width="260" height="260" class="w-60 h-60 rounded-full border-4 border-amber-500/70 shadow-xl shadow-amber-500/10"></canvas>
               </div>
-              <div class="text-[11px] text-zinc-400">Your Balance: <b class="text-amber-400">🪙 ${getCoins()} NGG Coins</b></div>
-              <button id="btnDoSpin" type="button" ${already ? 'disabled' : ''} class="w-full py-2.5 rounded-full ${already ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-amber-500 hover:bg-amber-400 text-black'} text-xs font-black">
+              <div id="spinResultText" class="text-xs font-black ${already ? 'text-amber-400' : 'text-zinc-300'}">${already ? 'Come back tomorrow for your next free spin!' : 'Tap SPIN FREE NOW to test your luck!'}</div>
+              <div class="text-[11px] text-zinc-400">Your Balance: <b id="spinBalText" class="text-amber-400">🪙 ${getCoins()} NGG Coins</b></div>
+              <button id="btnDoSpin" type="button" ${already ? 'disabled' : ''} class="w-full py-2.5 rounded-full ${already ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-gradient-to-r from-amber-500 to-red-600 hover:opacity-90 text-white'} text-xs font-black tracking-wide transition">
                 ${already ? 'Spun Today ✓' : 'SPIN FREE NOW'}
               </button>
             </div>
           `);
+
+          const canvas = document.getElementById('spinWheelCanvas');
+          const ctx = canvas.getContext('2d');
+          const arc = (2 * Math.PI) / slices.length;
+          let angle = 0;
+
+          function drawWheel(rot) {
+            ctx.clearRect(0, 0, 260, 260);
+            ctx.save();
+            ctx.translate(130, 130);
+            ctx.rotate(rot);
+            slices.forEach((s, i) => {
+              const start = i * arc;
+              const end = start + arc;
+              ctx.beginPath();
+              ctx.moveTo(0, 0);
+              ctx.arc(0, 0, 122, start, end);
+              ctx.closePath();
+              ctx.fillStyle = s.color;
+              ctx.fill();
+              ctx.lineWidth = 2;
+              ctx.strokeStyle = '#09090b';
+              ctx.stroke();
+
+              ctx.save();
+              ctx.rotate(start + arc / 2);
+              ctx.textAlign = 'right';
+              ctx.fillStyle = '#ffffff';
+              ctx.font = 'bold 13px sans-serif';
+              ctx.fillText(s.label, 108, 5);
+              ctx.restore();
+            });
+            // Center hub
+            ctx.beginPath();
+            ctx.arc(0, 0, 24, 0, 2 * Math.PI);
+            ctx.fillStyle = '#09090b';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#f59e0b';
+            ctx.stroke();
+            ctx.fillStyle = '#f59e0b';
+            ctx.font = '900 11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('NGG', 0, 4);
+            ctx.restore();
+          }
+          drawWheel(angle);
+
           const doSpin = document.getElementById('btnDoSpin');
+          const resTxt = document.getElementById('spinResultText');
+          const balTxt = document.getElementById('spinBalText');
           if (doSpin && !already) {
             doSpin.addEventListener('click', () => {
-              const box = document.getElementById('spinWheelBox');
-              const pick = prizes[Math.floor(Math.random() * prizes.length)];
-              box.textContent = 'Spinning...';
               doSpin.disabled = true;
-              setTimeout(() => {
-                localStorage.setItem('ngg_last_spin', today);
-                const bal = addCoins(pick.coins);
-                box.textContent = '🎉 Won: ' + pick.label;
-                doSpin.textContent = 'Spun Today ✓';
-                showToast('Won ' + pick.label + '! Total: ' + bal + ' Coins');
-              }, 700);
+              doSpin.textContent = 'SPINNING...';
+              const winIdx = Math.floor(Math.random() * slices.length);
+              // Align winning slice center with top pointer (-PI/2)
+              const targetOffset = (-Math.PI / 2) - (winIdx * arc + arc / 2);
+              const extraTurns = 6 * 2 * Math.PI;
+              const finalAngle = extraTurns + targetOffset;
+              const duration = 3800;
+              const startTime = performance.now();
+
+              function animate(now) {
+                const elapsed = now - startTime;
+                const t = Math.min(elapsed / duration, 1);
+                const ease = 1 - Math.pow(1 - t, 3); // cubic ease-out
+                angle = ease * finalAngle;
+                drawWheel(angle);
+                if (t < 1) {
+                  requestAnimationFrame(animate);
+                } else {
+                  const pick = slices[winIdx];
+                  localStorage.setItem('ngg_last_spin', today);
+                  const newBal = addCoins(pick.coins);
+                  resTxt.textContent = '🎉 You won ' + pick.label + '!';
+                  resTxt.className = 'text-sm font-black text-emerald-400';
+                  balTxt.textContent = '🪙 ' + newBal + ' NGG Coins';
+                  doSpin.textContent = 'Spun Today ✓';
+                  doSpin.className = 'w-full py-2.5 rounded-full bg-zinc-800 text-zinc-500 cursor-not-allowed text-xs font-black';
+                  showToast('Won ' + pick.label + '! Balance: ' + newBal + ' Coins');
+                }
+              }
+              requestAnimationFrame(animate);
             });
           }
         });

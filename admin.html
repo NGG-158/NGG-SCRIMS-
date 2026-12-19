@@ -256,6 +256,34 @@
             <button id="btnSaveSeason" type="button" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">Save Season</button>
           </div>
         </div>
+        <div class="mt-4 rounded-2xl bg-zinc-900 border border-amber-500/40 p-4 space-y-3">
+          <h3 class="text-sm font-black text-amber-400">🪙 NGG Coins Manager (Gmail-wise Add / Remove)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <input id="coinEmail" type="email" placeholder="Player Gmail" class="sm:col-span-2 rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <input id="coinDelta" type="number" placeholder="Coins (e.g. 50)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <div class="flex gap-1.5">
+              <button id="btnCoinAdd" type="button" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">+ Add</button>
+              <button id="btnCoinSub" type="button" class="flex-1 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold">- Sub</button>
+            </div>
+          </div>
+          <div id="adminCoinsList" class="space-y-1.5 max-h-56 overflow-y-auto text-xs"></div>
+        </div>
+
+        <div class="mt-4 rounded-2xl bg-zinc-900 border border-amber-500/30 p-4 space-y-3">
+          <h3 class="text-sm font-black text-amber-300">🛒 Redeem Store Manager (Add / Edit / Delete Items)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <input id="rdmName" type="text" placeholder="Item Name" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <input id="rdmCost" type="number" min="1" placeholder="Cost (Coins)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <input id="rdmTag" type="text" placeholder="Tag (e.g. NEW / VIP)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <input id="rdmDesc" type="text" placeholder="Short description" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+          </div>
+          <button id="btnAddRedeemItem" type="button" class="px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-black text-xs font-black">+ Add / Save Store Item</button>
+          <div id="adminRedeemItemsList" class="space-y-1.5 text-xs"></div>
+          <div class="pt-2 border-t border-zinc-800">
+            <div class="text-[11px] font-bold text-zinc-400 mb-1.5">Recent Player Redeem Requests</div>
+            <div id="adminRedeemReqs" class="space-y-1 text-[11px] text-zinc-300"></div>
+          </div>
+        </div>
       </div>
 
       <!-- TAB 4C: BAN / BLACKLIST -->
@@ -346,6 +374,14 @@
         brackets: { A: [], B: [], C: [], D: [] },
         clips: [],
         waitlist: [],
+        userCoins: {},
+        redeemItems: [
+          { id: 'free_slot', name: '1 Free Scrim Entry Slot', cost: 100, tag: 'POPULAR', desc: 'Join any daily open scrim for free' },
+          { id: 'cash_10', name: '₹10 Prize Wallet Bonus', cost: 200, tag: 'CASH', desc: 'Credited to your NGG Prize Wallet' },
+          { id: 'vip_pass', name: '1-Month VIP Battle Pass', cost: 500, tag: 'VIP', desc: 'Priority slot + VIP badge + 2x coins' },
+          { id: 'jersey', name: 'UC / Diamond / NGG Jersey', cost: 1000, tag: 'MEGA', desc: 'Special Season giveaway entry' }
+        ],
+        redeemRequests: [],
         banned: [],
         results: []
       };
@@ -1037,6 +1073,96 @@
           saveCloud(); showToast('Season updated to ' + state.settings.seasonName);
         });
       }
+
+      
+      // === ADMIN: Gmail-wise NGG Coins Manager ===
+      function renderAdminCoins() {
+        const el = document.getElementById('adminCoinsList');
+        if (!el) return;
+        const map = (state.userCoins && typeof state.userCoins === 'object') ? state.userCoins : {};
+        const entries = Object.entries(map).sort((a, b) => Number(b[1]) - Number(a[1]));
+        el.innerHTML = entries.length === 0
+          ? '<div class="text-[11px] text-zinc-500">No Gmail coin accounts synced yet.</div>'
+          : entries.map(([email, bal]) =>
+            '<div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="font-semibold text-white truncate max-w-[180px]">' + escapeHtml(email) + '</span>' +
+              '<div class="flex items-center gap-1.5">' +
+                '<span class="text-amber-400 font-black mr-1">🪙 ' + Number(bal || 0) + '</span>' +
+                '<button type="button" data-qcoin-add="' + escapeHtml(email) + '" class="px-2 py-0.5 rounded bg-emerald-600/20 text-emerald-400 text-[10px] font-bold">+10</button>' +
+                '<button type="button" data-qcoin-sub="' + escapeHtml(email) + '" class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 text-[10px] font-bold">-10</button>' +
+              '</div></div>'
+          ).join('');
+        el.querySelectorAll('[data-qcoin-add]').forEach(b => b.addEventListener('click', () => adjustUserCoins(b.dataset.qcoinAdd, 10)));
+        el.querySelectorAll('[data-qcoin-sub]').forEach(b => b.addEventListener('click', () => adjustUserCoins(b.dataset.qcoinSub, -10)));
+      }
+      function adjustUserCoins(email, delta) {
+        const em = String(email || '').trim().toLowerCase();
+        if (!em || !em.includes('@')) { showToast('Enter valid Gmail address'); return; }
+        if (!state.userCoins || typeof state.userCoins !== 'object') state.userCoins = {};
+        state.userCoins[em] = Math.max(0, Number(state.userCoins[em] || 0) + Number(delta || 0));
+        saveCloud();
+        renderAdminCoins();
+        showToast(em + ' -> 🪙 ' + state.userCoins[em] + ' Coins');
+      }
+      const btnCAdd = document.getElementById('btnCoinAdd');
+      const btnCSub = document.getElementById('btnCoinSub');
+      if (btnCAdd) btnCAdd.addEventListener('click', () => adjustUserCoins(document.getElementById('coinEmail').value, Math.abs(Number(document.getElementById('coinDelta').value || 0))));
+      if (btnCSub) btnCSub.addEventListener('click', () => adjustUserCoins(document.getElementById('coinEmail').value, -Math.abs(Number(document.getElementById('coinDelta').value || 0))));
+
+      // === ADMIN: Redeem Store Items Manager ===
+      function renderAdminRedeem() {
+        const el = document.getElementById('adminRedeemItemsList');
+        const reqEl = document.getElementById('adminRedeemReqs');
+        if (el) {
+          const items = Array.isArray(state.redeemItems) ? state.redeemItems : [];
+          el.innerHTML = items.length === 0 ? '<div class="text-[11px] text-zinc-500">No store items. Add one above!</div>'
+            : items.map((it, i) =>
+              '<div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 flex flex-wrap items-center justify-between gap-2">' +
+                '<div><b class="text-white">' + escapeHtml(it.name) + '</b> <span class="text-amber-400 font-bold">(' + Number(it.cost) + ' Coins)</span> <span class="text-[10px] text-zinc-500">[' + escapeHtml(it.tag || 'NEW') + ']</span></div>' +
+                '<div class="flex gap-1">' +
+                  '<button type="button" data-rdm-edit="' + i + '" class="px-2 py-0.5 rounded bg-sky-600/20 text-sky-400 text-[10px] font-bold">Edit</button>' +
+                  '<button type="button" data-rdm-del="' + i + '" class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 text-[10px] font-bold">Delete</button>' +
+                '</div></div>'
+            ).join('');
+          el.querySelectorAll('[data-rdm-del]').forEach(b => b.addEventListener('click', () => {
+            state.redeemItems.splice(Number(b.dataset.rdmDel), 1);
+            saveCloud(); renderAdminRedeem(); showToast('Item deleted');
+          }));
+          el.querySelectorAll('[data-rdm-edit]').forEach(b => b.addEventListener('click', () => {
+            const idx = Number(b.dataset.rdmEdit);
+            const it = state.redeemItems[idx];
+            if (!it) return;
+            document.getElementById('rdmName').value = it.name || '';
+            document.getElementById('rdmCost').value = it.cost || '';
+            document.getElementById('rdmTag').value = it.tag || '';
+            document.getElementById('rdmDesc').value = it.desc || '';
+            state.redeemItems.splice(idx, 1);
+            showToast('Loaded into form — change & tap Add/Save');
+          }));
+        }
+        if (reqEl) {
+          const reqs = Array.isArray(state.redeemRequests) ? state.redeemRequests : [];
+          reqEl.innerHTML = reqs.length === 0 ? '<div class="text-zinc-500">No redeem requests yet.</div>'
+            : reqs.slice().reverse().slice(0, 15).map(r => '<div class="rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 py-1.5 flex justify-between"><span><b class="text-white">' + escapeHtml(r.email) + '</b> • ' + escapeHtml(r.name) + '</span><span class="text-emerald-400 font-bold">' + escapeHtml(r.code) + '</span></div>').join('');
+        }
+      }
+      const btnAddRdm = document.getElementById('btnAddRedeemItem');
+      if (btnAddRdm) btnAddRdm.addEventListener('click', () => {
+        const name = (document.getElementById('rdmName').value || '').trim();
+        const cost = Number(document.getElementById('rdmCost').value || 0);
+        const tag = (document.getElementById('rdmTag').value || 'NEW').trim().toUpperCase();
+        const desc = (document.getElementById('rdmDesc').value || '').trim();
+        if (!name || cost <= 0) { showToast('Item name & cost required'); return; }
+        if (!Array.isArray(state.redeemItems)) state.redeemItems = [];
+        state.redeemItems.push({ id: 'rdm_' + Date.now(), name, cost, tag, desc });
+        document.getElementById('rdmName').value = '';
+        document.getElementById('rdmCost').value = '';
+        document.getElementById('rdmTag').value = '';
+        document.getElementById('rdmDesc').value = '';
+        saveCloud(); renderAdminRedeem(); showToast('Store item saved!');
+      });
+      renderAdminCoins();
+      renderAdminRedeem();
 
       renderAll();
     })();
