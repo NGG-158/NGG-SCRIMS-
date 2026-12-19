@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ngg-scrims-v4';
+const CACHE_NAME = 'ngg-scrims-v6';
 const ASSETS = [
   './',
   './index.html',
