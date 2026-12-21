@@ -29,7 +29,7 @@
   <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
     <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-red-600 flex items-center justify-center text-zinc-950 font-black text-xs">NG</div>
+        <img src="icon-192.png" alt="NGG" class="w-9 h-9 rounded-full object-cover border border-purple-500/60 shadow shrink-0">
         <div>
           <span class="font-black text-sm tracking-tight uppercase">NGG.STAFF</span>
           <span id="roleBadge" class="ml-2 px-2 py-0.5 rounded-full text-[10px] font-black bg-zinc-800 text-zinc-400">LOCKED</span>
@@ -140,7 +140,7 @@
           <button id="btnExportCsv" type="button" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Export CSV</button>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3 rounded-xl bg-zinc-900 border border-zinc-800 p-3">
-          <div class="text-xs text-zinc-300 font-semibold">Verified teams ne auto slot numbers (#1, #2, #3...) aapo</div>
+          <div class="text-xs text-zinc-300 font-semibold">Auto-assign slot numbers (#1, #2, #3...) to verified teams</div>
           <button id="btnAutoAllotSlots" type="button" class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Auto Slot Allotment</button>
         </div>
         <div id="adminRegList" class="space-y-2"></div>
@@ -327,6 +327,28 @@
             <div id="adminActivityLogEl" class="space-y-1 max-h-40 overflow-y-auto text-[10px] text-zinc-400"></div>
           </div>
         </div>
+        <div id="adminSupportMgrCard" class="mt-4 rounded-2xl bg-zinc-900 border border-emerald-500/40 p-4 space-y-3">
+          <div>
+            <h3 class="text-sm font-black text-emerald-400">📞 Support Contacts &amp; Team Numbers (10+)</h3>
+            <p class="text-[10px] text-zinc-400">Boss Gmail (<b>madhadpratik14@gmail.com</b>) is permanently locked and cannot be changed here.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="supEmailInp" type="email" placeholder="Public Support Email" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <input id="supPhoneInp" type="tel" placeholder="Public Support Phone (+91...)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <input id="supGroupInp" type="text" placeholder="Support Group Link or Number (WhatsApp Group)" class="sm:col-span-2 rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+          </div>
+          <button id="btnSaveSupportInfo" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Save Support Info</button>
+
+          <div class="pt-3 border-t border-zinc-800 space-y-2">
+            <div class="text-[11px] font-bold text-zinc-300">Support Team Phone Numbers (Add 10+ Numbers)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="teamPhName" type="text" placeholder="Member Name (e.g. Rahul)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <input id="teamPhNum" type="tel" placeholder="Phone (+91...)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <button id="btnAddTeamPhone" type="button" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">+ Add Number</button>
+            </div>
+            <div id="adminTeamPhonesList" class="space-y-1.5 max-h-56 overflow-y-auto text-xs"></div>
+          </div>
+        </div>
       </div>
 
       <!-- TAB 4C: BAN / BLACKLIST -->
@@ -404,7 +426,11 @@
 
       const STORAGE_KEY = 'ngg_scrims_v2_state';
       let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
-        settings: { whatsapp: '919426673024', upi: '', qrDataUrl: '', discord: 'https://discord.com', instagram: 'https://instagram.com', youtube: 'https://youtube.com', whatsappChannel: 'https://whatsapp.com', announcement: 'Daily Scrims Live • Instant Slot Registration & Room ID in My Match' },
+        settings: { whatsapp: '919426673024',
+          supportEmail: 'madhadpratik14@gmail.com',
+          supportPhone: '+91 9426673024',
+          supportGroup: '',
+          supportTeamPhones: [], upi: '', qrDataUrl: '', discord: 'https://discord.com', instagram: 'https://instagram.com', youtube: 'https://youtube.com', whatsappChannel: 'https://whatsapp.com', announcement: 'Daily Scrims Live • Instant Slot Registration & Room ID in My Match' },
         tournaments: [],
         registrations: [],
         feed: [],
@@ -1275,7 +1301,7 @@
         const phone = (document.getElementById('waConfirmPhone').value || '').replace(/\D/g, '');
         const slot = (document.getElementById('waConfirmSlot').value || '').trim();
         if (!phone || !slot) { showToast('Phone & Slot # required'); return; }
-        const msg = encodeURIComponent('Congratulations! Tamaro Slot #' + slot + ' Confirm thay gayo che — NGG SCRIMS. Room ID & Password match pela My Match ma malse.');
+        const msg = encodeURIComponent('Congratulations! Your Slot #' + slot + ' is confirmed — NGG SCRIMS. Room ID & Password will unlock in My Match before the match.');
         window.open('https://wa.me/' + phone + '?text=' + msg, '_blank');
       });
       renderAdminV7();
@@ -1326,7 +1352,7 @@
       const btnRoomAlert = document.getElementById('btnRoomAlert');
       if (btnRoomAlert) btnRoomAlert.addEventListener('click', () => {
         if (!state.settings) state.settings = {};
-        state.settings.announcement = '🚨 Navi Room ID & Password update thai gayu che! Verified teams check My Match now.';
+        state.settings.announcement = '🚨 New Room ID & Password updated! Verified teams check My Match now.';
         logAdminAction('Sent Room ID Changed Alert');
         saveCloud(); renderAdminV8(); showToast('Room ID Changed Alert broadcasted!');
       });
@@ -1377,6 +1403,68 @@
             srvEl.textContent = '🟡 Backend API waking up (Render Free Tier ~50s)...';
           });
       }
+
+      
+      // === ADMIN v15: Editable Support Email / Phone / Group + 10+ Team Numbers (Boss Gmail Locked!) ===
+      function renderSupportMgr() {
+        const s = state.settings || {};
+        const eInp = document.getElementById('supEmailInp');
+        const pInp = document.getElementById('supPhoneInp');
+        const gInp = document.getElementById('supGroupInp');
+        if (eInp && !eInp.value) eInp.value = s.supportEmail || 'madhadpratik14@gmail.com';
+        if (pInp && !pInp.value) pInp.value = s.supportPhone || '+91 9426673024';
+        if (gInp && !gInp.value) gInp.value = s.supportGroup || '';
+
+        const listEl = document.getElementById('adminTeamPhonesList');
+        if (!listEl) return;
+        const arr = Array.isArray(s.supportTeamPhones) ? s.supportTeamPhones : [];
+        listEl.innerHTML = arr.length === 0
+          ? '<div class="text-[11px] text-zinc-500">No support team numbers added yet.</div>'
+          : arr.map((item, i) =>
+            '<div class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 flex items-center justify-between gap-2">' +
+              '<div><span class="font-bold text-white">' + escapeHtml(item.name || ('Member ' + (i+1))) + '</span> &bull; <span class="text-emerald-400">' + escapeHtml(item.phone || '') + '</span></div>' +
+              '<button type="button" data-del-tph="' + i + '" class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 text-[10px] font-bold">Remove</button>' +
+            '</div>'
+          ).join('');
+        listEl.querySelectorAll('[data-del-tph]').forEach(b => b.addEventListener('click', () => {
+          state.settings.supportTeamPhones.splice(Number(b.dataset.delTph), 1);
+          if (typeof logAdminAction === 'function') logAdminAction('Removed support team phone');
+          saveCloud(); renderSupportMgr(); showToast('Number removed');
+        }));
+      }
+
+      const btnSaveSup = document.getElementById('btnSaveSupportInfo');
+      if (btnSaveSup) btnSaveSup.addEventListener('click', () => {
+        if (!state.settings) state.settings = {};
+        const em = (document.getElementById('supEmailInp').value || '').trim();
+        const ph = (document.getElementById('supPhoneInp').value || '').trim();
+        const grp = (document.getElementById('supGroupInp').value || '').trim();
+        if (em) state.settings.supportEmail = em;
+        if (ph) {
+          state.settings.supportPhone = ph;
+          const digits = ph.replace(/\D/g, '');
+          if (digits.length >= 10) state.settings.whatsapp = digits;
+        }
+        state.settings.supportGroup = grp;
+        // Boss email stays permanently protected!
+        if (typeof logAdminAction === 'function') logAdminAction('Updated Support Email/Phone/Group');
+        saveCloud(); showToast('Support contact info saved! (Boss Gmail unchanged)');
+      });
+
+      const btnAddTph = document.getElementById('btnAddTeamPhone');
+      if (btnAddTph) btnAddTph.addEventListener('click', () => {
+        const name = (document.getElementById('teamPhName').value || '').trim();
+        const phone = (document.getElementById('teamPhNum').value || '').trim();
+        if (!phone) { showToast('Enter a phone number'); return; }
+        if (!state.settings) state.settings = {};
+        if (!Array.isArray(state.settings.supportTeamPhones)) state.settings.supportTeamPhones = [];
+        state.settings.supportTeamPhones.push({ name: name || ('Support #' + (state.settings.supportTeamPhones.length + 1)), phone });
+        document.getElementById('teamPhName').value = '';
+        document.getElementById('teamPhNum').value = '';
+        if (typeof logAdminAction === 'function') logAdminAction('Added support team number ' + phone);
+        saveCloud(); renderSupportMgr(); showToast('Team number added! Total: ' + state.settings.supportTeamPhones.length);
+      });
+      renderSupportMgr();
 
       renderAll();
     })();
