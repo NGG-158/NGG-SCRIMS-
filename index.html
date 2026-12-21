@@ -70,9 +70,7 @@
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
         <div class="flex items-center gap-2 cursor-pointer" data-nav="home">
-          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-red-600 to-rose-700 flex items-center justify-center text-white font-black text-xs shadow-md shadow-red-600/30 border border-red-400/30">
-            NG
-          </div>
+          <img src="icon-192.png" alt="NGG" class="w-9 h-9 rounded-full object-cover border border-purple-500/60 shadow shrink-0">
           <span class="font-black text-base tracking-tight uppercase">NGG SCRIMS</span>
         </div>
       </div>
@@ -109,7 +107,7 @@
 
           <div class="mt-5 grid grid-cols-2 gap-2.5 w-full max-w-sm">
             <button type="button" data-nav="scrims" class="py-2.5 px-4 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm shadow-md shadow-red-600/25 transition">
-              TEAM REGISTER KARO
+              REGISTER TEAM
             </button>
             <button type="button" data-nav="ranking" class="py-2.5 px-4 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-bold text-xs sm:text-sm border border-zinc-700 transition">
               Team ranking
@@ -524,7 +522,7 @@
     <aside class="w-80 max-w-[85vw] h-full bg-zinc-950 border-r border-zinc-800 flex flex-col overflow-y-auto p-5 space-y-5">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div id="drawerAvatar" class="w-10 h-10 rounded-full bg-red-600 text-white font-black text-sm flex items-center justify-center">NG</div>
+          <img id="drawerAvatar" src="icon-192.png" alt="NGG" class="w-9 h-9 rounded-full object-cover border border-purple-500/60 shadow shrink-0">
           <div>
             <div id="drawerName" class="font-bold text-sm">Welcome</div>
             <div id="drawerEmail" class="text-[11px] text-zinc-400">Log in to play</div>
@@ -1713,7 +1711,7 @@
         privacy: { title: 'Privacy Policy', body: '<p>NGG SCRIMS collects only your Google display name, email, team name, WhatsApp number, and in-game UID for tournament slot management, match history, and room ID delivery.</p><p>We never sell or share player data with third parties.</p>' },
         terms: { title: 'Terms and Conditions', body: '<p>By registering in NGG SCRIMS, all players agree to follow match schedules, provide accurate UIDs, and respect tournament moderators. Admin decisions on disputes and points are final.</p>' },
         refund: { title: 'Refund and Cancellation', body: '<p>Free scrims require no payment. For paid scrims, entry fees are 100% refundable only if NGG SCRIMS cancels or reschedules the match.</p>' },
-        fairplay: { title: 'Fair Play Policy', body: '<p>Hacks, scripts, configs, teaming, emulator bypass in mobile lobbies, or abusive behavior result in an immediate permanent ban from NGG SCRIMS.</p>' }
+        fairplay: { title: 'Fair Play Policy', body: '<p>Hacks, scripts, configs, teaming, emulator bypass in mobile lobbies, or abusive behavior result in an immediate permandnt ban from NGG SCRIMS.</p>' }
       };
       document.querySelectorAll('[data-policy]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1865,7 +1863,7 @@
       });
       if (btnPwaInstall) {
         btnPwaInstall.addEventListener('click', async () => {
-          if (!deferredPrompt) { showToast('Chrome menu (⋮) -> Install App par tap karo.'); return; }
+          if (!deferredPrompt) { showToast('Tap Chrome menu (⋮) -> Install App.'); return; }
           deferredPrompt.prompt();
           await deferredPrompt.userChoice;
           deferredPrompt = null;
@@ -1927,7 +1925,7 @@
           showTrustModal('Rules & Anti-Cheat Ban Policy', `
             <div class="space-y-2.5 leading-relaxed">
               <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3"><b class="text-white">Strict Assigned Slot Rule:</b> Sit only in your allotted slot. Wrong slot players will be kicked before match start.</div>
-              <div class="rounded-xl bg-zinc-900 border border-red-500/30 p-3"><b class="text-red-400">Zero Hacking / Cheating:</b> Any hack, config file, script, panel, emulator bypass, or teaming leads to an <b>instant permanent ban</b> and prize forfeiture.</div>
+              <div class="rounded-xl bg-zinc-900 border border-red-500/30 p-3"><b class="text-red-400">Zero Hacking / Cheating:</b> Any hack, config file, script, pandl, emulator bypass, or teaming leads to an <b>instant permandnt ban</b> and prize forfeiture.</div>
               <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3"><b class="text-amber-400">Room ID &amp; Password:</b> Only VERIFIED teams receive Room ID &amp; Password 10–15 mins before match start. Do not share credentials.</div>
               <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3"><b class="text-emerald-400">Scoring &amp; Disputes:</b> Official Free Fire (12-pt) / BGMI 2026 (10-pt) scoring applies. Submit screen recording within 30 mins for any dispute.</div>
             </div>
@@ -2001,7 +1999,7 @@
             sub.addEventListener('click', () => {
               const amt = Number(document.getElementById('wdAmount').value || 0);
               const upi = (document.getElementById('wdUpi').value || '').trim();
-              if (amt < 10) { showToast('Minimum withdrawal is ₹10'); return; }
+              if (amt < 10) { showToast('Minimum withdrawal isal is ₹10'); return; }
               if (amt > bal) { showToast('Insufficient wallet balance'); return; }
               if (!upi || !upi.includes('@')) { showToast('Enter a valid UPI ID'); return; }
               if (!Array.isArray(state.withdrawRequests)) state.withdrawRequests = [];
@@ -2512,7 +2510,7 @@
           const listHtml = list.length === 0 ? '<div class="text-[11px] text-zinc-500">Waiting list is empty.</div>'
             : list.map((w, i) => '<div class="rounded-lg bg-zinc-900 border border-zinc-800 p-2 flex justify-between text-[11px]"><span>#' + (i+1) + ' <b>' + escapeHtml(w.team) + '</b></span><span class="text-cyan-400">WAITING</span></div>').join('');
           showTrustModal('Scrim Waiting List', `
-            <div class="text-[11px] text-zinc-400">Slot full thay to Waiting List ma jodao — koi slot khali thay etle Admin tamne auto-slot aapse.</div>
+            <div class="text-[11px] text-zinc-400">If slots are full, join the Waiting List — Admin will assign you a slot if one opens.</div>
             <div class="space-y-2">
               <input id="wlTeam" type="text" placeholder="Your Team Name" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
               <input id="wlPhone" type="tel" placeholder="WhatsApp Number" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
@@ -2540,7 +2538,7 @@
         btnPoster.addEventListener('click', () => {
           showTrustModal('Auto Scrim Poster Maker', `
             <div class="space-y-2">
-              <input id="pmTitle" type="text" value="AAJ NI SCRIM" placeholder="Event Title" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <input id="pmTitle" type="text" value="TODAY'S SCRIM" placeholder="Event Title" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
               <div class="grid grid-cols-2 gap-2">
                 <input id="pmTime" type="text" value="8:00 PM" placeholder="Time" class="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
                 <input id="pmPrize" type="text" value="₹1,000" placeholder="Prize Pool" class="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
@@ -2555,7 +2553,7 @@
           function drawPoster() {
             const c = document.getElementById('posterCanvas'); if (!c) return;
             const ctx = c.getContext('2d');
-            const title = (document.getElementById('pmTitle').value || 'AAJ NI SCRIM').toUpperCase();
+            const title = (document.getElementById('pmTitle').value || 'TODAY\x27S SCRIM').toUpperCase();
             const time = document.getElementById('pmTime').value || '8:00 PM';
             const prize = document.getElementById('pmPrize').value || '₹1,000';
             const g = ctx.createLinearGradient(0, 0, 540, 720);
@@ -2588,7 +2586,7 @@
           const picked = localStorage.getItem('ngg_fantasy_pick_' + today) || '';
           showTrustModal('Fantasy Scrims — Predict Winner', `
             <div class="space-y-3">
-              <div class="text-xs text-zinc-300">Aaj kon jitse? Predict karo ane tarat <b class="text-amber-400">+15 NGG Coins</b> melvo!</div>
+              <div class="text-xs text-zinc-300">Who will win today? Predict and instantly earn <b class="text-amber-400">+15 NGG Coins</b>!</div>
               <input id="fanTeam" type="text" value="${escapeHtml(picked)}" placeholder="Enter Team Name to Predict" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
               <button id="btnFanSubmit" type="button" class="w-full py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">${picked ? 'Already Predicted Today ✓' : 'Lock Prediction (+15 Coins)'}</button>
             </div>
@@ -2995,7 +2993,7 @@
           const m = document.getElementById('maintenanceOverlay');
           if (m) {
             m.classList.remove('hidden');
-            m.innerHTML = '<div class="max-w-sm rounded-3xl bg-zinc-900 border-2 border-red-600 p-6 space-y-2 text-center"><div class="text-4xl">⛔</div><h2 class="text-xl font-black text-red-400">Device Banned</h2><p class="text-xs text-zinc-300">This device (' + escapeHtml(fp) + ') has been permanently blocked by NGG Security.</p></div>';
+            m.innerHTML = '<div class="max-w-sm rounded-3xl bg-zinc-900 border-2 border-red-600 p-6 space-y-2 text-center"><div class="text-4xl">⛔</div><h2 class="text-xl font-black text-red-400">Device Banned</h2><p class="text-xs text-zinc-300">This device (' + escapeHtml(fp) + ') has been permandntly blocked by NGG Security.</p></div>';
           }
         }
       });
@@ -3155,42 +3153,42 @@
 
         if (/scrim|match|today|aaj|lobby|register|slot|join/.test(q)) {
           if (scrims.length === 0) {
-            return { text: '<b>Aaj ni Scrim:</b> Haal ma koi active scrim live nathi. <b>8 PM / Coming Soon</b> mate check karta raho — Waiting List ma pan jodai shakay chhe!', action: { label: '⏳ Open Waiting List', targetId: 'btnOpenWaitlist' } };
+            return { text: '<b>Today\x27s Scrim:</b> No active scrim is live right now. <b>8 PM / Coming Soon</b> check back soon — or join the Waiting List!', action: { label: '⏳ Open Waiting List', targetId: 'btnOpenWaitlist' } };
           }
           const list = scrims.slice(0, 3).map(s => '• <b>' + escapeHtml(s.title || 'Scrim') + '</b> (' + escapeHtml(s.tier || 'TIER-3') + ')').join('<br>');
           return { text: '<b>' + scrims.length + ' Active Scrim(s) Live:</b><br>' + list, action: { label: '🎯 Open Scrims', targetId: '__none__', tab: 'scrims' } };
         }
         if (/coin|store|redeem|shop|jersey|cap|sleeve/.test(q)) {
-          return { text: 'Tamari pase <b>🪙 ' + escapeHtml(coins) + ' NGG Coins</b> chhe! Coins thi Free Scrim Slot, ₹10 Bonus, VIP Pass, Finger Sleeves, Cap, ke NGG Jersey redeem kari shako chho.', action: { label: '🛒 Open Coin Store', targetId: 'btnOpenCoinStore' } };
+          return { text: 'You have <b>🪙 ' + escapeHtml(coins) + ' NGG Coins</b>! Redeem them for Free Scrim Slots, ₹10 Bonus, VIP Pass, Finger Sleeves, Cap, or an NGG Jersey.', action: { label: '🛒 Open Coin Store', targetId: 'btnOpenCoinStore' } };
         }
         if (/spin|wheel|lucky|free/.test(q)) {
-          return { text: 'Roj 1 var <b>Daily Lucky Spin</b> free mali shake chhe (+5 thi +50 Coins / Coupon)!', action: { label: '🎡 Open Spinning Wheel', targetId: 'btnOpenSpin' } };
+          return { text: 'Get 1 free <b>Daily Lucky Spin</b> every day (+5 to +50 Coins / Coupon)!', action: { label: '🎡 Open Spinning Wheel', targetId: 'btnOpenSpin' } };
         }
         if (/room|pass|id|unlock/.test(q)) {
-          return { text: '<b>Room ID &amp; Password</b> match na 10–15 min pela <b>My Match</b> tab ma fkt <b>VERIFIED</b> teams ne j dekhase (Anti-Screenshot watermark sathe).', action: { label: '🔐 Open My Match', targetId: '__none__', tab: 'mymatch' } };
+          return { text: '<b>Room ID &amp; Password</b> unlocks 10–15 min before match start in <b>My Match</b> tab only for <b>VERIFIED</b> teams (with Anti-Screenshot watermark).', action: { label: '🔐 Open My Match', targetId: '__none__', tab: 'mymatch' } };
         }
         if (/wallet|withdraw|payout|paisa|money|proof|upi/.test(q)) {
-          return { text: 'Tamaru Prize Wallet balance: <b>₹' + wallet + '</b>. Minimum withdraw <b>₹10</b> chhe (24h security review pachi UPI par malse).', action: { label: '💰 Open Prize Wallet', targetId: 'btnOpenWallet' } };
+          return { text: 'Your Prize Wallet balance: <b>₹' + wallet + '</b>. Minimum withdrawal is <b>₹10</b> (sent via UPI after 24h security review).', action: { label: '💰 Open Prize Wallet', targetId: 'btnOpenWallet' } };
         }
         if (/point|score|bgmi|ff|free fire|booyah|wwcd|rule|cheat|ban/.test(q)) {
-          return { text: '<b>Official Scoring:</b><br>• <b>Free Fire (12-pt):</b> #1=12, #2=9, #3=8... +1/kill<br>• <b>BGMI 2026 (10-pt):</b> #1=10, #2=6, #3=5... +1/finish<br>• Tie-break: Points → Booyah/WWCD → Kills.<br>Zero hack tolerance = Permanent Ban!', action: { label: '🛡️ Read Anti-Cheat Rules', targetId: 'btnOpenAntiCheat' } };
+          return { text: '<b>Official Scoring:</b><br>• <b>Free Fire (12-pt):</b> #1=12, #2=9, #3=8... +1/kill<br>• <b>BGMI 2026 (10-pt):</b> #1=10, #2=6, #3=5... +1/finish<br>• Tie-break: Points → Booyah/WWCD → Kills.<br>Zero hack tolerance = Permandnt Ban!', action: { label: '🛡️ Read Anti-Cheat Rules', targetId: 'btnOpenAntiCheat' } };
         }
         if (/rat|badge|trust|profile|rank|tick/.test(q)) {
-          return { text: 'Tamaru current rating: <b>' + stats.rating + '</b> (' + stats.played + ' scrims played). 10+ scrims par <b>✓ Verified Blue Tick</b> malse!', action: { label: '⭐ View Rating & Trust Score', targetId: 'btnV7Rating' } };
+          return { text: 'Your current rating: <b>' + stats.rating + '</b> (' + stats.played + ' scrims played). At 10+ scrims you earn the <b>✓ Verified Blue Tick</b> badge!', action: { label: '⭐ View Rating & Trust Score', targetId: 'btnV7Rating' } };
         }
         if (/card|logo|poster|png|design/.test(q)) {
-          return { text: 'NGG Hub ma 3 built-in PNG makers chhe: <b>Team Card</b>, <b>Logo Maker</b>, ane <b>Auto Scrim Poster Maker</b>!', action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' } };
+          return { text: 'NGG Hub includes 3 built-in PNG makers: <b>Team Card</b>, <b>Logo Maker</b>, and <b>Auto Scrim Poster Maker</b>!', action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' } };
         }
         if (/voice|call|lobby|squad/.test(q)) {
-          return { text: 'Tamari 4-player squad sathe match pela seedhi <b>Voice Lobby</b> call jodi shako chho (WhatsApp call ni jarur nathi).', action: { label: '🎙️ Open Voice Lobby', targetId: 'btnV7Voice' } };
+          return { text: 'Connect directly with your 4-player squad before the match using <b>Voice Lobby</b> (no WhatsApp call needed).', action: { label: '🎙️ Open Voice Lobby', targetId: 'btnV7Voice' } };
         }
         if (/help|support|admin|whatsapp|contact|report|scam|grievance/.test(q)) {
-          return { text: 'Direct help mate <b>Live Support Chat</b> vapro athva official WhatsApp <b>+91 9426673024</b> par message karo.', action: { label: '💬 Open Live Chat', targetId: 'btnOpenSupportChat' } };
+          return { text: 'For direct help, use <b>Live Support Chat</b> or message official WhatsApp <b>+91 9426673024</b> .', action: { label: '💬 Open Live Chat', targetId: 'btnOpenSupportChat' } };
         }
         if (/hi|hello|hey|kem|namaste/.test(q)) {
-          return { text: 'Namaste! Hu <b>NGG AI</b> chhu 🤖. Scrims, Room ID, Coins, Wallet, Rules, ke Koi pan feature vishe puchho!', action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' } };
+          return { text: 'Hello! I\x27m <b>NGG AI</b> 🤖. Ask me about Scrims, Room ID, Coins, Wallet, Rules, or any app feature!', action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' } };
         }
-        return { text: 'Hu <b>NGG AI</b> chhu! Tamaro sawal samjyo — <b>Scrims</b>, <b>Coins</b>, <b>Room ID</b>, <b>Wallet</b>, <b>Points System</b>, <b>Lucky Spin</b>, ke <b>Admin Support</b> vishe puchho.', action: { label: '⚡ Explore All Features', targetId: 'btnOpenAllHub' } };
+        return { text: 'I\x27m <b>NGG AI</b>! Ask me about <b>Scrims</b>, <b>Coins</b>, <b>Room ID</b>, <b>Wallet</b>, <b>Points System</b>, <b>Lucky Spin</b>, or <b>Admin Support</b>.', action: { label: '⚡ Explore All Features', targetId: 'btnOpenAllHub' } };
       }
 
       function handleAiSend(raw) {
@@ -3208,7 +3206,7 @@
         aiFab.addEventListener('click', () => {
           aiModal.classList.remove('hidden');
           if (aiBox && aiBox.children.length === 0) {
-            addAiBubble('ai', 'Namaste! Hu <b>NGG AI</b> chhu 🤖 — tamari NGG SCRIMS app no smart assistant. Niche na button dabavo athva seedhu puchho!', { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' });
+            addAiBubble('ai', 'Hello! I\x27m <b>NGG AI</b> 🤖 — your smart NGG SCRIMS assistant. Tap a quick button below or ask anything!', { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' });
           }
         });
       }
