@@ -59,8 +59,53 @@
     }
   </style>
 
+
+  <style id="nggAnimStyles">
+    /* Smooth global transitions */
+    * { -webkit-tap-highlight-color: transparent; }
+    button, a, select, input, textarea { transition: transform 0.18s cubic-bezier(.22,1,.36,1), opacity 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+    button:active, a:active { transform: scale(0.96); }
+    section.active-tab, [data-tab-panel]:not(.hidden), .ngg-anim-in { animation: nggTabIn 0.32s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes nggTabIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    /* Splash screen */
+    #nggSplashScreen {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at center, #18181b 0%, #09090b 65%, #000 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.55s cubic-bezier(.22,1,.36,1), transform 0.55s cubic-bezier(.22,1,.36,1), visibility 0.55s;
+    }
+    #nggSplashScreen.ngg-hide { opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none; }
+    .ngg-splash-logo {
+      width: 112px; height: 112px; border-radius: 28px;
+      box-shadow: 0 0 0 0 rgba(220,38,38,0.55), 0 18px 50px rgba(0,0,0,0.8);
+      animation: nggLogoPop 0.9s cubic-bezier(.22,1,.36,1) both, nggPulseGlow 1.8s ease-in-out infinite 0.5s;
+    }
+    @keyframes nggLogoPop {
+      0% { opacity: 0; transform: scale(0.6) rotate(-8deg); }
+      60% { opacity: 1; transform: scale(1.08) rotate(2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes nggPulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(56,189,248,0.35), 0 0 36px rgba(236,72,153,0.25); }
+      50% { box-shadow: 0 0 32px rgba(56,189,248,0.65), 0 0 58px rgba(236,72,153,0.55); }
+    }
+    .ngg-splash-bar { width: 140px; height: 3px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; margin-top: 18px; }
+    .ngg-splash-bar > span { display: block; height: 100%; width: 45%; background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899); border-radius: 99px; animation: nggLoadBar 1.2s ease-in-out infinite; }
+    @keyframes nggLoadBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(320%); } }
+  </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen pb-24 transition-colors duration-200">
+  <!-- NGG SCRIMS Splash Screen Animation -->
+  <div id="nggSplashScreen" aria-hidden="true">
+    <img src="./icon-192.png" alt="NGG SCRIMS Logo" class="ngg-splash-logo" />
+    <div style="margin-top:16px;font-weight:900;font-size:20px;letter-spacing:0.18em;color:#fff;">NGG SCRIMS</div>
+    <div style="margin-top:4px;font-size:11px;letter-spacing:0.22em;color:#a1a1aa;text-transform:uppercase;">North Ghost Gaming</div>
+    <div class="ngg-splash-bar"><span></span></div>
+  </div>
+
 
   <!-- Sticky Top Header -->
   <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80">
@@ -1102,11 +1147,12 @@
         fbDb.collection('ngg_scrims_regs').onSnapshot((snap) => {
           const cloudRegs = [];
           snap.forEach(doc => cloudRegs.push({ id: doc.id, ...doc.data() }));
-          if (cloudRegs.length > 0) {
-            state.registrations = cloudRegs;
-            saveStateLocal();
-            renderAll();
-          }
+          const byId = {};
+          (state.registrations || []).forEach(r => { if (r && r.id) byId[r.id] = r; });
+          cloudRegs.forEach(r => { if (r && r.id) byId[r.id] = r; });
+          state.registrations = Object.values(byId);
+          saveStateLocal();
+          renderAll();
         });
         fbDb.collection('ngg_scrims_likes').onSnapshot((snap) => {
           const likesMap = {};
@@ -3287,29 +3333,84 @@
 
       const fGriev = document.getElementById('btnFooterGrievance');
       if (fGriev) fGriev.addEventListener('click', () => {
-        const _s = state.settings || {};
-        const _se = _s.supportEmail || 'madhadpratik14@gmail.com';
-        const _sp = _s.supportPhone || '+91 9426673024';
-        const _sg = _s.supportGroup || '';
-        const _teamArr = Array.isArray(_s.supportTeamPhones) ? _s.supportTeamPhones : [];
-        const _teamHtml = _teamArr.length === 0 ? '' : '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 space-y-1"><div class="text-[11px] font-bold text-emerald-400">Support Team Numbers (' + _teamArr.length + ')</div>' + _teamArr.map(t => '<div class="flex justify-between text-[11px]"><span class="text-white">' + escapeHtml(t.name || 'Support') + '</span><a href="tel:' + escapeHtml(String(t.phone || '').replace(/[^+\d]/g,'')) + '" class="text-sky-400 font-semibold">' + escapeHtml(t.phone || '') + '</a></div>').join('') + '</div>';
-        const _grpHtml = !_sg ? '' : '<div class="rounded-xl bg-zinc-900 border border-emerald-500/30 p-2.5 text-[11px]"><b class="text-emerald-400">Support Group:</b> ' + (/^https?:/i.test(_sg) ? '<a href="' + safeUrl(_sg) + '" target="_blank" rel="noopener" class="text-sky-400 underline">Join Support Group</a>' : '<span class="text-white">' + escapeHtml(_sg) + '</span>') + '</div>';
-        showTrustModal('Grievance Officer & Support Team',
+        showTrustModal('Grievance Officer',
           '<div class="space-y-2.5 text-xs text-zinc-300 leading-relaxed">' +
             '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 space-y-1">' +
               '<div><b class="text-white">Name:</b> NGG SCRIMS TEAM</div>' +
-              '<div><b class="text-white">Designation:</b> Grievance &amp; Support Team</div>' +
-              '<div><b class="text-white">Email:</b> ' + escapeHtml(_se) + '</div>' +
-              '<div><b class="text-white">Phone / WhatsApp:</b> ' + escapeHtml(_sp) + '</div>' +
-            '</div>' + _grpHtml + _teamHtml +
+              '<div><b class="text-white">Designation:</b> Grievance & Support Team</div>' +
+              '<div><b class="text-white">Email:</b> madhadpratik14@gmail.com</div>' +
+              '<div><b class="text-white">Phone / WhatsApp:</b> +91 9426673024</div>' +
+            '</div>' +
             '<div class="text-[10px] text-zinc-400">Complaints are acknowledged within 48 hours and resolved within 30 days in line with Indian E-Commerce &amp; IT Rules.</div>' +
           '</div>'
         );
-      }); /*END_GRIEV*/
+      });
 
       renderAll();
     })();
   </script>
 
-  </body>
+  
+  <script>
+    (function(){
+      // Hide splash screen smoothly
+      function hideSplash() {
+        const sp = document.getElementById('nggSplashScreen');
+        if (sp && !sp.classList.contains('ngg-hide')) {
+          sp.classList.add('ngg-hide');
+          setTimeout(() => { try { sp.remove(); } catch(e){} }, 600);
+        }
+      }
+      window.addEventListener('load', () => setTimeout(hideSplash, 900));
+      setTimeout(hideSplash, 2600);
+
+      // Keep Dynamic Support Email, WhatsApp, Support Group & 10+ Team Support Phones updated
+      function applyDynamicSupport() {
+        try {
+          if (typeof state === 'undefined' || !state.settings) return;
+          const wa = (state.settings.whatsapp || '919426673024').replace(/\D/g, '') || '919426673024';
+          const fab = document.getElementById('fabWhatsapp');
+          if (fab) fab.href = 'https://wa.me/' + wa + '?text=Hello%20NGG%20SCRIMS%20Team%2C%20I%20need%20help!';
+          const sgRaw = (state.settings.supportGroup || '').trim();
+          let sgBox = document.getElementById('nggTeamSupportBox');
+          const phones = Array.isArray(state.settings.teamPhones) ? state.settings.teamPhones : [];
+          const supEmail = (state.settings.supportEmail || '').trim();
+          if (sgRaw || phones.length > 0 || supEmail) {
+            if (!sgBox) {
+              const target = document.querySelector('footer') || document.body;
+              sgBox = document.createElement('div');
+              sgBox.id = 'nggTeamSupportBox';
+              sgBox.className = 'mt-4 p-4 rounded-2xl bg-zinc-900/90 border border-zinc-800 text-left max-w-xl mx-auto ngg-anim-in';
+              target.insertBefore(sgBox, target.firstChild);
+            }
+            let html = '<div class="text-xs font-bold text-emerald-400 mb-2">Official Team Support</div>';
+            if (supEmail) {
+              html += '<div class="text-[11px] text-zinc-300 mb-1">Support Email: <a class="underline text-white" href="mailto:' + encodeURIComponent(supEmail) + '">' + supEmail.replace(/[<>]/g,'') + '</a></div>';
+            }
+            if (sgRaw) {
+              const isUrl = /^https?:\/\//i.test(sgRaw);
+              const href = isUrl ? sgRaw : ('https://wa.me/' + sgRaw.replace(/\D/g,''));
+              html += '<div class="mb-2"><a href="' + href + '" target="_blank" rel="noopener" class="inline-block px-3 py-1.5 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold">Join Support Group</a></div>';
+            }
+            if (phones.length > 0) {
+              html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2">';
+              phones.forEach(line => {
+                const parts = String(line).split(':');
+                const label = parts.length > 1 ? parts[0].trim() : 'Support';
+                const num = (parts.length > 1 ? parts.slice(1).join(':') : parts[0]).replace(/\D/g,'');
+                if (num.length >= 10) {
+                  html += '<a href="https://wa.me/' + num + '" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] text-zinc-200 flex items-center justify-between hover:border-emerald-500/50"><span>' + label.replace(/[<>]/g,'') + '</span><span class="text-emerald-400 font-mono">+' + num + '</span></a>';
+                }
+              });
+              html += '</div>';
+            }
+            sgBox.innerHTML = html;
+          }
+        } catch(e){}
+      }
+      setInterval(applyDynamicSupport, 2000);
+      setTimeout(applyDynamicSupport, 600);
+    })();
+  </script>
+</body>
 </html>
