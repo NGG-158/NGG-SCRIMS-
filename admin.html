@@ -6,8 +6,7 @@
   <title>NGG.STAFF — Boss &amp; Admin Control Panel</title>
   <meta name="theme-color" content="#09090b" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    if (typeof tailwind !== 'undefined') {
+  <script>if (typeof tailwind !== 'undefined') {
       tailwind.config = {
         darkMode: 'class',
         theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } }
@@ -18,12 +17,10 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
     body { font-family: 'Inter', system-ui, sans-serif; }
   </style>
-  <style id="v16AnimStyles">
-    html {
+  <style id="v16AnimStyles">html {
       scroll-behavior: smooth;
     }
     @keyframes nggSplashBgOut {
@@ -122,6 +119,51 @@
       }
     }
   </style>
+  <style id="v19PremiumPolish">
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background-image: radial-gradient(circle at 50% -10%, rgba(220, 38, 38, 0.08), transparent 45%);
+    }
+    h1, h2, h3, .font-black {
+      letter-spacing: -0.02em;
+    }
+    /* Crisp tabular alignment for timers, coins, points, wallet & slot counts */
+    .font-mono, [id*="Count"], [id*="Coins"], [id*="Wallet"], [id*="Timer"], [id*="Badge"] {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Premium subtle glass surface for headers, bottom nav & cards */
+    header {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    nav {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .rounded-2xl, .rounded-3xl {
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+    }
+    /* Elevated primary red CTA polish */
+    button.bg-red-600 {
+      box-shadow: 0 6px 20px -6px rgba(220, 38, 38, 0.55);
+    }
+    button.bg-red-600:hover {
+      box-shadow: 0 8px 24px -6px rgba(239, 68, 68, 0.72);
+    }
+    /* Refined purple AI button polish */
+    #fabNggAi {
+      background: linear-gradient(135deg, #6d28d9, #9333ea);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    #fabWhatsapp {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    /* Hide scrollbar cleanly on pill strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen pb-12">
   <!-- v16 Logo Splash Screen -->
@@ -181,6 +223,7 @@
         <input id="loginPass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white" />
         <div id="loginError" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></div>
         <button type="submit" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm">Log in to Staff Panel</button>
+        <button id="btnAdminForgotPass" type="button" class="w-full py-2 text-xs font-bold text-sky-400 hover:text-sky-300">Forgot Staff Password? Send Reset Email</button>
       </form>
     </section>
 
@@ -217,7 +260,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input id="tTitle" type="text" required placeholder="Title (e.g. 2 PM CLASH SQUAD)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
             <select id="tGame" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
-              <option value="Free Fire">Free Fire</option><option value="BGMI">BGMI</option><option value="Valorant">Valorant</option>
+              <option value="Free Fire">Free Fire</option><option value="BGMI">BGMI</option>
             </select>
             <input id="tDate" type="text" required placeholder="Time (e.g. Today, 2:00 PM IST)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
             <select id="tDay" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
@@ -299,6 +342,17 @@
 
       <!-- TAB 4B: WINNERS & MVP -->
       <div id="pane-results" class="pane hidden space-y-3">
+        <div class="sticky top-1 z-20 p-2 rounded-2xl bg-zinc-950/95 border border-zinc-800 backdrop-blur-sm flex gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" data-jump-text="Prize Payout" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] font-bold text-zinc-200 shrink-0">Payouts</button>
+          <button type="button" data-jump-text="Prize Wallet" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] font-bold text-zinc-200 shrink-0">Wallet</button>
+          <button type="button" data-jump-text="Live Support" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] font-bold text-zinc-200 shrink-0">Live Chat</button>
+          <button type="button" data-jump-text="NGG Coins Manager" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] font-bold text-zinc-200 shrink-0">Coins</button>
+          <button type="button" data-jump-text="Redeem Store" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] font-bold text-zinc-200 shrink-0">Store</button>
+          <button type="button" data-jump-text="Analytics Dashboard" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] font-bold text-zinc-200 shrink-0">Analytics</button>
+          <button type="button" data-jump-text="Security Control Center" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] font-bold text-zinc-200 shrink-0">Security</button>
+          <button type="button" data-jump-text="Support Contacts" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] font-bold text-zinc-200 shrink-0">Contacts</button>
+        </div>
+
         <form id="formResults" class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-2.5">
           <div class="text-xs font-bold text-amber-400 uppercase">Publish Match Result (Auto-Adds Ranking Points)</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -370,7 +424,7 @@
           </div>
         </div>
         <div class="mt-4 rounded-2xl bg-zinc-900 border border-amber-500/40 p-4 space-y-3">
-          <h3 class="text-sm font-black text-amber-400">🪙 NGG Coins Manager (Gmail-wise Add / Remove)</h3>
+          <h3 class="text-sm font-black text-amber-400">NGG Coins Manager (Gmail-wise Add / Remove)</h3>
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
             <input id="coinEmail" type="email" placeholder="Player Gmail" class="sm:col-span-2 rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
             <input id="coinDelta" type="number" placeholder="Coins (e.g. 50)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
@@ -383,7 +437,7 @@
         </div>
 
         <div class="mt-4 rounded-2xl bg-zinc-900 border border-amber-500/30 p-4 space-y-3">
-          <h3 class="text-sm font-black text-amber-300">🛒 Redeem Store Manager (Add / Edit / Delete Items)</h3>
+          <h3 class="text-sm font-black text-amber-300">Redeem Store Manager (Add / Edit / Delete Items)</h3>
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
             <input id="rdmName" type="text" placeholder="Item Name" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
             <input id="rdmCost" type="number" min="1" placeholder="Cost (Coins)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
@@ -398,13 +452,13 @@
           </div>
         </div>
         <div class="mt-4 rounded-2xl bg-zinc-900 border border-indigo-500/40 p-4 space-y-3">
-          <h3 class="text-sm font-black text-indigo-400">📊 Admin Analytics Dashboard (v7 Live)</h3>
+          <h3 class="text-sm font-black text-indigo-400">Admin Analytics Dashboard (Live)</h3>
           <div id="adminV7Analytics" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs"></div>
           <div id="adminV7Bars" class="space-y-1.5 pt-1 text-[10px]"></div>
         </div>
 
         <div class="mt-4 rounded-2xl bg-zinc-900 border border-violet-500/30 p-4 space-y-2.5">
-          <h3 class="text-sm font-black text-violet-400">🎬 Match Replays &amp; Highlights Manager</h3>
+          <h3 class="text-sm font-black text-violet-400">Match Replays &amp; Highlights Manager</h3>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <input id="repTitle" type="text" placeholder="Highlight Title" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
             <input id="repUrl" type="url" placeholder="YouTube / Video URL" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
@@ -414,7 +468,7 @@
         </div>
 
         <div class="mt-4 rounded-2xl bg-zinc-900 border border-emerald-500/30 p-4 space-y-2.5">
-          <h3 class="text-sm font-black text-emerald-400">✅ Auto WhatsApp Slot Confirm &amp; Trials v2</h3>
+          <h3 class="text-sm font-black text-emerald-400">Auto WhatsApp Slot Confirm &amp; Trials v2</h3>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <input id="waConfirmPhone" type="tel" placeholder="Player Phone (91...)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
             <input id="waConfirmSlot" type="number" placeholder="Slot # (e.g. 7)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
@@ -423,11 +477,14 @@
           <div id="adminTrialsList" class="space-y-1.5 pt-2 text-xs"></div>
         </div>
         <div id="adminV8SecurityCard" class="mt-4 rounded-2xl bg-zinc-900 border border-red-500/40 p-4 space-y-3">
-          <h3 class="text-sm font-black text-red-400">🔐 v8 Security Control Center</h3>
+          <h3 class="text-sm font-black text-red-400">Security Control Center</h3>
           <div id="adminServerStatus" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-[11px] font-bold text-amber-400">Checking Render API...</div>
           <div class="flex flex-wrap gap-2">
             <button id="btnToggleMaint" type="button" class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold">Emergency Maintenance Lock: OFF</button>
             <button id="btnExportBackup" type="button" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">Download Full Backup JSON</button>
+            <input id="importBackupFile" type="file" accept=".json,application/json" class="hidden" />
+            <button id="btnImportBackup" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Restore Backup JSON</button>
+            <button id="btnRetryRenderApi" type="button" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-xs font-bold">Retry API</button>
             <button id="btnRoomAlert" type="button" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">Push Room ID Changed Alert</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
@@ -442,7 +499,7 @@
         </div>
         <div id="adminSupportMgrCard" class="mt-4 rounded-2xl bg-zinc-900 border border-emerald-500/40 p-4 space-y-3">
           <div>
-            <h3 class="text-sm font-black text-emerald-400">📞 Support Contacts &amp; Team Numbers (10+)</h3>
+            <h3 class="text-sm font-black text-emerald-400">Support Contacts &amp; Team Numbers (10+)</h3>
             <p class="text-[10px] text-zinc-400">Boss Gmail (<b>madhadpratik14@gmail.com</b>) is permanently locked and cannot be changed here.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -539,8 +596,7 @@
 
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-zinc-800 border border-zinc-700 text-white text-xs font-bold shadow-xl"></div>
 
-  <script>
-    (function () {
+  <script>(function () {
       const BOSS_EMAIL = 'madhadpratik14@gmail.com';
       const FIREBASE_CONFIG = {
         apiKey: "AIzaSyDqtGPYkqyVGt1nxL6L4GhxWV2Qx1Uh13o",
@@ -782,7 +838,7 @@
           const st = r.status || 'VERIFIED';
           return `
           <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div><strong>${escapeHtml(r.teamName)}</strong> (Slot #${r.slotNumber}) <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${st === 'VERIFIED' ? 'bg-emerald-500/20 text-emerald-400' : (st === 'REJECTED' ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-300')}">${escapeHtml(st)}</span> ${r.checkedIn ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300">READY ✅</span>' : ''}<div class="text-zinc-400">Cap: ${escapeHtml(r.captainName)} • WA: ${escapeHtml(r.whatsapp)} ${r.utr ? '• UTR: ' + escapeHtml(r.utr) : ''}</div></div>
+            <div><strong>${escapeHtml(r.teamName)}</strong> (Slot #${r.slotNumber}) <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${st === 'VERIFIED' ? 'bg-emerald-500/20 text-emerald-400' : (st === 'REJECTED' ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-300')}">${escapeHtml(st)}</span> ${r.checkedIn ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300">READY</span>' : ''}<div class="text-zinc-400">Cap: ${escapeHtml(r.captainName)} • WA: ${escapeHtml(r.whatsapp)} ${r.utr ? '• UTR: ' + escapeHtml(r.utr) : ''}</div></div>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" data-ver-reg="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 text-emerald-300 font-bold text-[10px]">Verify</button>
               <button type="button" data-rej-reg="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold text-[10px]">Reject</button>
@@ -1298,11 +1354,10 @@
         const entries = Object.entries(map).sort((a, b) => Number(b[1]) - Number(a[1]));
         el.innerHTML = entries.length === 0
           ? '<div class="text-[11px] text-zinc-500">No Gmail coin accounts synced yet.</div>'
-          : entries.map(([email, bal]) =>
-            '<div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 flex flex-wrap items-center justify-between gap-2">' +
+          : entries.map(([email, bal]) =>'<div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 flex flex-wrap items-center justify-between gap-2">' +
               '<span class="font-semibold text-white truncate max-w-[180px]">' + escapeHtml(email) + '</span>' +
               '<div class="flex items-center gap-1.5">' +
-                '<span class="text-amber-400 font-black mr-1">🪙 ' + Number(bal || 0) + '</span>' +
+                '<span class="text-amber-400 font-black mr-1">' + Number(bal || 0) + '</span>' +
                 '<button type="button" data-qcoin-add="' + escapeHtml(email) + '" class="px-2 py-0.5 rounded bg-emerald-600/20 text-emerald-400 text-[10px] font-bold">+10</button>' +
                 '<button type="button" data-qcoin-sub="' + escapeHtml(email) + '" class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 text-[10px] font-bold">-10</button>' +
               '</div></div>'
@@ -1317,7 +1372,7 @@
         state.userCoins[em] = Math.max(0, Number(state.userCoins[em] || 0) + Number(delta || 0));
         saveCloud();
         renderAdminCoins();
-        showToast(em + ' -> 🪙 ' + state.userCoins[em] + ' Coins');
+        showToast(em + ' -> ' + state.userCoins[em] + ' Coins');
       }
       const btnCAdd = document.getElementById('btnCoinAdd');
       const btnCSub = document.getElementById('btnCoinSub');
@@ -1331,8 +1386,7 @@
         if (el) {
           const items = Array.isArray(state.redeemItems) ? state.redeemItems : [];
           el.innerHTML = items.length === 0 ? '<div class="text-[11px] text-zinc-500">No store items. Add one above!</div>'
-            : items.map((it, i) =>
-              '<div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 flex flex-wrap items-center justify-between gap-2">' +
+            : items.map((it, i) =>'<div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 flex flex-wrap items-center justify-between gap-2">' +
                 '<div><b class="text-white">' + escapeHtml(it.name) + '</b> <span class="text-amber-400 font-bold">(' + Number(it.cost) + ' Coins)</span> <span class="text-[10px] text-zinc-500">[' + escapeHtml(it.tag || 'NEW') + ']</span></div>' +
                 '<div class="flex gap-1">' +
                   '<button type="button" data-rdm-edit="' + i + '" class="px-2 py-0.5 rounded bg-sky-600/20 text-sky-400 text-[10px] font-bold">Edit</button>' +
@@ -1455,7 +1509,7 @@
         const mBtn = document.getElementById('btnToggleMaint');
         if (mBtn) {
           const on = Boolean(state.settings && state.settings.maintenanceMode);
-          mBtn.textContent = on ? 'Emergency Maintenance Lock: ON ⛔' : 'Emergency Maintenance Lock: OFF';
+          mBtn.textContent = on ? 'Emergency Maintenance Lock: ON' : 'Emergency Maintenance Lock: OFF';
           mBtn.className = 'px-3 py-2 rounded-xl text-white text-xs font-bold ' + (on ? 'bg-emerald-600' : 'bg-red-600');
         }
         const devEl = document.getElementById('adminBannedDevices');
@@ -1489,7 +1543,7 @@
       const btnRoomAlert = document.getElementById('btnRoomAlert');
       if (btnRoomAlert) btnRoomAlert.addEventListener('click', () => {
         if (!state.settings) state.settings = {};
-        state.settings.announcement = '🚨 New Room ID & Password updated! Verified teams check My Match now.';
+        state.settings.announcement = 'New Room ID & Password updated! Verified teams check My Match now.';
         logAdminAction('Sent Room ID Changed Alert');
         saveCloud(); renderAdminV8(); showToast('Room ID Changed Alert broadcasted!');
       });
@@ -1532,12 +1586,12 @@
           .then(r => r.json())
           .then(d => {
             if (d && d.status === 'ok') {
-              srvEl.textContent = '🟢 Backend API Live (' + (d.firebaseReady ? 'Firebase Connected' : 'Add FIREBASE_SERVICE_ACCOUNT in Render') + ')';
+              srvEl.textContent = 'Backend API Live (' + (d.firebaseReady ? 'Firebase Connected' : 'Add FIREBASE_SERVICE_ACCOUNT in Render') + ')';
               srvEl.className = 'rounded-xl bg-emerald-500/10 border border-emerald-500/40 px-3 py-2 text-[11px] font-bold text-emerald-400';
             }
           })
           .catch(() => {
-            srvEl.textContent = '🟡 Backend API waking up (Render Free Tier ~50s)...';
+            srvEl.textContent = 'Backend API waking up (Render Free Tier ~50s)...';
           });
       }
 
@@ -1557,8 +1611,7 @@
         const arr = Array.isArray(s.supportTeamPhones) ? s.supportTeamPhones : [];
         listEl.innerHTML = arr.length === 0
           ? '<div class="text-[11px] text-zinc-500">No support team numbers added yet.</div>'
-          : arr.map((item, i) =>
-            '<div class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 flex items-center justify-between gap-2">' +
+          : arr.map((item, i) =>'<div class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 flex items-center justify-between gap-2">' +
               '<div><span class="font-bold text-white">' + escapeHtml(item.name || ('Member ' + (i+1))) + '</span> &bull; <span class="text-emerald-400">' + escapeHtml(item.phone || '') + '</span></div>' +
               '<button type="button" data-del-tph="' + i + '" class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 text-[10px] font-bold">Remove</button>' +
             '</div>'
@@ -1637,8 +1690,9 @@
         }
         box.innerHTML = rows.map(a => {
           const isAbuse = a.type === 'ABUSE';
-          const pillCls = isAbuse ? 'bg-rose-600/20 text-rose-300 border-rose-500/40' : 'bg-amber-600/20 text-amber-300 border-amber-500/40';
-          const pillTxt = isAbuse ? 'ABUSE / GALI' : 'RESTRICTED QUERY';
+          const isDel = a.type === 'DATA_DELETION';
+          const pillCls = isAbuse ? 'bg-rose-600/20 text-rose-300 border-rose-500/40' : (isDel ? 'bg-sky-600/20 text-sky-300 border-sky-500/40' : 'bg-amber-600/20 text-amber-300 border-amber-500/40');
+          const pillTxt = isAbuse ? 'ABUSE / GALI' : (isDel ? 'DATA DELETION REQ' : 'RESTRICTED QUERY');
           const newRing = a.status === 'NEW' ? 'border-rose-500/60 bg-rose-950/20' : 'border-zinc-800 bg-zinc-950/70 opacity-75';
           const banTarget = a.userEmail && !a.userEmail.startsWith('Guest') ? a.userEmail : (a.deviceId || '');
           return (
@@ -1713,7 +1767,7 @@
             d.id = doc.id;
             items.push(d);
             if (!aiAlertInitialLoad && d.status === 'NEW' && !aiAlertSeenIds.has(doc.id)) {
-              showToast('⚠ AI Alert (' + (d.type === 'ABUSE' ? 'ABUSE' : 'RESTRICTED') + '): ' + (d.userName || 'Guest'));
+              showToast('AI Alert (' + (d.type === 'ABUSE' ? 'ABUSE' : 'RESTRICTED') + '): ' + (d.userName || 'Guest'));
             }
             aiAlertSeenIds.add(doc.id);
           });
@@ -1722,6 +1776,92 @@
           renderAiAlerts();
         }, () => {});
       }
+
+
+      // === v18 ADMIN: Forgot Password, JSON Restore, Render Retry & Quick Jump ===
+      const btnAdmFp = document.getElementById('btnAdminForgotPass');
+      if (btnAdmFp) {
+        btnAdmFp.addEventListener('click', async () => {
+          const email = (document.getElementById('loginEmail') && document.getElementById('loginEmail').value.trim()) || (prompt('Enter your Staff Gmail:') || '').trim();
+          if (!email) return;
+          try {
+            await fbAuth.sendPasswordResetEmail(email);
+            showToast('Password reset link sent to ' + email);
+          } catch (err) {
+            showToast('Reset error: ' + (err && err.message ? err.message : 'Check email'));
+          }
+        });
+      }
+
+      const btnImp = document.getElementById('btnImportBackup');
+      const impFile = document.getElementById('importBackupFile');
+      if (btnImp && impFile) {
+        btnImp.addEventListener('click', () => impFile.click());
+        impFile.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || '{}'));
+              if (!parsed || typeof parsed !== 'object' || (!parsed.tournaments && !parsed.settings)) {
+                showToast('Invalid backup JSON file.');
+                return;
+              }
+              if (!confirm('Restore full backup from ' + file.name + '? This will overwrite current state.')) return;
+              Object.assign(state, parsed);
+              if (typeof saveAll === 'function') await saveAll();
+              else if (typeof persistPublicData === 'function') await persistPublicData();
+              showToast('Backup restored successfully!');
+              setTimeout(() => window.location.reload(), 900);
+            } catch (err) {
+              showToast('Failed to parse backup JSON.');
+            }
+          };
+          reader.readAsText(file);
+          impFile.value = '';
+        });
+      }
+
+      function pingRenderApi() {
+        const el = document.getElementById('adminServerStatus');
+        if (!el) return;
+        el.textContent = 'Checking Render API...';
+        el.className = 'rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-[11px] font-bold text-amber-400';
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+        fetch('https://ngg-scrims-server.onrender.com/api/health', ctrl ? { signal: ctrl.signal } : {})
+          .then(r => r.json())
+          .then(d => {
+            if (timer) clearTimeout(timer);
+            if (d && d.status === 'ok') {
+              el.textContent = 'Backend API Live (' + (d.firebaseReady ? 'Firebase Connected' : 'Add FIREBASE_SERVICE_ACCOUNT in Render') + ')';
+              el.className = 'rounded-xl bg-emerald-500/10 border border-emerald-500/40 px-3 py-2 text-[11px] font-bold text-emerald-400';
+            }
+          })
+          .catch(() => {
+            if (timer) clearTimeout(timer);
+            el.textContent = 'Backend waking up / timeout — tap Retry API';
+            el.className = 'rounded-xl bg-amber-500/10 border border-amber-500/40 px-3 py-2 text-[11px] font-bold text-amber-300';
+          });
+      }
+      const btnRetry = document.getElementById('btnRetryRenderApi');
+      if (btnRetry) btnRetry.addEventListener('click', pingRenderApi);
+
+      document.querySelectorAll('[data-jump-text]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const kw = btn.dataset.jumpText.toLowerCase();
+          const pane = document.getElementById('pane-results');
+          if (!pane) return;
+          const headings = pane.querySelectorAll('h2, h3, h4, div');
+          for (const h of headings) {
+            if ((h.textContent || '').toLowerCase().includes(kw) && h.children.length === 0) {
+              h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              break;
+            }
+          }
+        });
+      });
 
   // --- v16 Logo Splash Screen Auto-Dismiss ---
   (function initV16Splash() {

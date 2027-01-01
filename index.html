@@ -7,8 +7,7 @@
   <meta name="theme-color" content="#09090b" />
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    if (typeof tailwind !== 'undefined') {
+  <script>if (typeof tailwind !== 'undefined') {
       tailwind.config = {
         darkMode: 'class',
         theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } }
@@ -19,15 +18,13 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
     body { font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
   </style>
   <style>html,body{background:#09090b;color:#f4f4f5;font-family:system-ui,-apple-system,sans-serif;}</style>
 
-  <style id="v7ThemeStyles">
-    :root { --ngg-accent: #dc2626; }
+  <style id="v7ThemeStyles">:root { --ngg-accent: #dc2626; }
     body.theme-light { background: #f4f4f5 !important; color: #09090b !important; }
     body.theme-light .bg-zinc-950, body.theme-light .bg-zinc-900 { background: #ffffff !important; color: #09090b !important; border-color: #d4d4d8 !important; }
     body.theme-blue { --ngg-accent: #0284c7; }
@@ -39,8 +36,7 @@
   </style>
 
 
-  <style id="v10UiStyles">
-    .ngg-card-tex {
+  <style id="v10UiStyles">.ngg-card-tex {
       background-image:
         radial-gradient(circle at top right, rgba(255,255,255,0.06), transparent 55%),
         repeating-linear-gradient(135deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 10px);
@@ -59,8 +55,7 @@
     }
   </style>
 
-  <style id="v16AnimStyles">
-    html {
+  <style id="v16AnimStyles">html {
       scroll-behavior: smooth;
     }
 
@@ -276,6 +271,51 @@
       }
     }
   </style>
+  <style id="v19PremiumPolish">
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background-image: radial-gradient(circle at 50% -10%, rgba(220, 38, 38, 0.08), transparent 45%);
+    }
+    h1, h2, h3, .font-black {
+      letter-spacing: -0.02em;
+    }
+    /* Crisp tabular alignment for timers, coins, points, wallet & slot counts */
+    .font-mono, [id*="Count"], [id*="Coins"], [id*="Wallet"], [id*="Timer"], [id*="Badge"] {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Premium subtle glass surface for headers, bottom nav & cards */
+    header {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    nav {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .rounded-2xl, .rounded-3xl {
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+    }
+    /* Elevated primary red CTA polish */
+    button.bg-red-600 {
+      box-shadow: 0 6px 20px -6px rgba(220, 38, 38, 0.55);
+    }
+    button.bg-red-600:hover {
+      box-shadow: 0 8px 24px -6px rgba(239, 68, 68, 0.72);
+    }
+    /* Refined purple AI button polish */
+    #fabNggAi {
+      background: linear-gradient(135deg, #6d28d9, #9333ea);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    #fabWhatsapp {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    /* Hide scrollbar cleanly on pill strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen pb-24 transition-colors duration-200">
   <!-- v16 Logo Splash Screen -->
@@ -305,8 +345,7 @@
         </div>
       </div>
 
-      <button id="btnHeaderLogin" type="button" class="px-4 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-bold shadow-sm shadow-red-600/30 transition">
-        Log in
+      <button id="btnHeaderLogin" type="button" class="px-4 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-bold shadow-sm shadow-red-600/30 transition">Log in
       </button>
     </div>
   </header>
@@ -328,19 +367,15 @@
           <div class="w-20 h-20 rounded-full bg-zinc-950 border-2 border-red-600/70 flex items-center justify-center shadow-lg shadow-red-600/20 mb-4 overflow-hidden">
             <img src="banner.jpg" alt="NGG Scrims" class="w-full h-full object-cover" />
           </div>
-          <h1 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.08]">
-            Compete.<br />Conquer.<br />Become <span class="text-red-500">NGG SCRIMS</span>
+          <h1 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.08]">Compete.<br />Conquer.<br />Become <span class="text-red-500">NGG SCRIMS</span>
           </h1>
-          <p class="mt-2.5 text-xs sm:text-sm text-zinc-400 font-medium">
-            Independent Free Fire, BGMI &amp; Valorant esports organisation
+          <p class="mt-2.5 text-xs sm:text-sm text-zinc-400 font-medium">Independent Free Fire &amp; BGMI esports organisation
           </p>
 
           <div class="mt-5 grid grid-cols-2 gap-2.5 w-full max-w-sm">
-            <button type="button" data-nav="scrims" class="py-2.5 px-4 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm shadow-md shadow-red-600/25 transition">
-              REGISTER TEAM
+            <button type="button" data-nav="scrims" class="py-2.5 px-4 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm shadow-md shadow-red-600/25 transition">REGISTER TEAM
             </button>
-            <button type="button" data-nav="ranking" class="py-2.5 px-4 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-bold text-xs sm:text-sm border border-zinc-700 transition">
-              Team ranking
+            <button type="button" data-nav="ranking" class="py-2.5 px-4 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-bold text-xs sm:text-sm border border-zinc-700 transition">Team ranking
             </button>
           </div>
 
@@ -384,25 +419,25 @@
             <div class="text-xs font-black text-white">NGG Store, Rewards &amp; Tools</div>
           </div>
           <button id="btnOpenCoinStore" type="button" class="px-3 py-1.5 rounded-full bg-zinc-950 hover:bg-amber-500/20 border border-amber-500/50 text-xs font-black text-amber-400 whitespace-nowrap transition cursor-pointer shadow">
-            🪙 <span id="homeCoinsCount">0</span> ›
+ <span id="homeCoinsCount">0</span> ›
           </button>
         </div>
 
         <div class="grid grid-cols-4 gap-2 text-center">
           <button id="btnQuickSpin" type="button" class="ngg-card-tex rounded-2xl bg-gradient-to-b from-amber-500/20 to-zinc-950 border border-amber-500/35 p-2 flex flex-col items-center gap-1 transition active:scale-95">
-            <span class="text-lg">🎡</span>
+            <span class="text-lg">SP</span>
             <span class="text-[10px] font-black text-amber-300 leading-tight">Lucky Spin</span>
           </button>
           <button id="btnQuickWallet" type="button" class="ngg-card-tex rounded-2xl bg-gradient-to-b from-emerald-500/20 to-zinc-950 border border-emerald-500/35 p-2 flex flex-col items-center gap-1 transition active:scale-95">
-            <span class="text-lg">💰</span>
+            <span class="text-lg">₹</span>
             <span class="text-[10px] font-black text-emerald-300 leading-tight">Wallet</span>
           </button>
           <button id="btnQuickTrust" type="button" class="ngg-card-tex rounded-2xl bg-gradient-to-b from-red-500/20 to-zinc-950 border border-red-500/35 p-2 flex flex-col items-center gap-1 transition active:scale-95">
-            <span class="text-lg">🛡️</span>
+            <span class="text-lg">SF</span>
             <span class="text-[10px] font-black text-red-300 leading-tight">Safety</span>
           </button>
           <button id="btnOpenAllHub" type="button" class="ngg-card-tex rounded-2xl bg-gradient-to-b from-purple-500/25 to-zinc-950 border border-purple-500/40 p-2 flex flex-col items-center gap-1 transition active:scale-95">
-            <span class="text-lg">⚡</span>
+            <span class="text-lg">+</span>
             <span class="text-[10px] font-black text-purple-200 leading-tight">All Hub</span>
           </button>
         </div>
@@ -413,7 +448,7 @@
         <div class="w-full max-w-md max-h-[88vh] overflow-y-auto rounded-3xl bg-zinc-950 border border-zinc-800 p-4 space-y-4 shadow-2xl">
           <div class="flex items-center justify-between sticky top-0 bg-zinc-950/95 backdrop-blur py-2 border-b border-zinc-800/80 z-10">
             <div>
-              <h3 class="text-sm font-black text-white">⚡ NGG Hub &amp; Store</h3>
+              <h3 class="text-sm font-black text-white">NGG Hub &amp; Store</h3>
               <p class="text-[10px] text-zinc-400">All rewards, pro tools &amp; security features</p>
             </div>
             <button id="btnCloseAllHub" type="button" class="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white text-sm font-bold">✕</button>
@@ -422,19 +457,19 @@
 <!-- Quick Trust & Player Hub Bar -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <button id="btnOpenBanList" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-red-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-red-500/20 text-red-400">🚫</span><div class="min-w-0"><div class="text-xs font-black text-red-400">Ban List</div>
+          <span class="ngg-icon-badge bg-red-500/20 text-red-400"></span><div class="min-w-0"><div class="text-xs font-black text-red-400">Ban List</div>
           <div class="text-[10px] text-zinc-400">Cheaters public list</div>
         </div></button>
         <button id="btnOpenPayoutProof" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400">✅</span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Payout Proof</div>
+          <span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400"></span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Payout Proof</div>
           <div class="text-[10px] text-zinc-400">Prize payment proof</div>
         </div></button>
         <button id="btnOpenAntiCheat" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-amber-500/20 text-amber-400">🛡️</span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Anti-Cheat Rules</div>
+          <span class="ngg-icon-badge bg-amber-500/20 text-amber-400">SF</span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Anti-Cheat Rules</div>
           <div class="text-[10px] text-zinc-400">Fair play &amp; ban rules</div>
         </div></button>
         <button id="btnEnablePush" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-blue-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-blue-500/20 text-blue-400">🔔</span><div class="min-w-0"><div class="text-xs font-black text-blue-400">Scrim Alerts</div>
+          <span class="ngg-icon-badge bg-blue-500/20 text-blue-400"></span><div class="min-w-0"><div class="text-xs font-black text-blue-400">Scrim Alerts</div>
           <div id="pushBtnSub" class="text-[10px] text-zinc-400">Enable notifications</div>
         </div></button>
       </div>
@@ -442,60 +477,60 @@
       <!-- Pro Features: Prize Wallet, Team Card, Support Chat, Tournament Bracket -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <button id="btnOpenWallet" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400">💰</span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Prize Wallet</div>
+          <span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400">₹</span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Prize Wallet</div>
           <div id="homeWalletPreview" class="text-[10px] text-zinc-400">Balance &amp; Withdraw</div>
         </div></button>
         <button id="btnOpenTeamCard" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-purple-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-purple-500/20 text-purple-400">🪪</span><div class="min-w-0"><div class="text-xs font-black text-purple-400">Team Card</div>
+          <span class="ngg-icon-badge bg-purple-500/20 text-purple-400"></span><div class="min-w-0"><div class="text-xs font-black text-purple-400">Team Card</div>
           <div class="text-[10px] text-zinc-400">Share IG Story PNG</div>
         </div></button>
         <button id="btnOpenSupportChat" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-sky-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-sky-500/20 text-sky-400">💬</span><div class="min-w-0"><div class="text-xs font-black text-sky-400">Live Chat</div>
+          <span class="ngg-icon-badge bg-sky-500/20 text-sky-400"></span><div class="min-w-0"><div class="text-xs font-black text-sky-400">Live Chat</div>
           <div class="text-[10px] text-zinc-400">Message Admin</div>
         </div></button>
         <button id="btnOpenBracket" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-amber-500/20 text-amber-400">🏆</span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Mega Bracket</div>
+          <span class="ngg-icon-badge bg-amber-500/20 text-amber-400"></span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Mega Bracket</div>
           <div class="text-[10px] text-zinc-400">Group A/B/C/D</div>
         </div></button>
       </div>
 
       
         <button id="btnOpenCoinStore" type="button" class="px-3 py-1.5 rounded-full bg-zinc-950 hover:bg-amber-500/20 border border-amber-500/40 text-xs font-black text-amber-400 whitespace-nowrap transition cursor-pointer">
-          🪙 <span id="homeCoinsCount">0</span> Coins ›
+ <span id="homeCoinsCount">0</span> Coins ›
         </button>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <button id="btnOpenSpin" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-amber-500/20 text-amber-400">🎡</span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Lucky Spin</div>
+          <span class="ngg-icon-badge bg-amber-500/20 text-amber-400">SP</span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Lucky Spin</div>
           <div class="text-[10px] text-zinc-400">Daily free reward</div>
         </div></button>
         <button id="btnOpenBattlePass" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-red-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-red-500/20 text-red-400">👑</span><div class="min-w-0"><div class="text-xs font-black text-red-400">Battle Pass</div>
+          <span class="ngg-icon-badge bg-red-500/20 text-red-400"></span><div class="min-w-0"><div class="text-xs font-black text-red-400">Battle Pass</div>
           <div class="text-[10px] text-zinc-400">₹49 Monthly VIP</div>
         </div></button>
         <button id="btnOpenLogoMaker" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-pink-500/20 text-pink-400">🎨</span><div class="min-w-0"><div class="text-xs font-black text-pink-400">Logo Maker</div>
+          <span class="ngg-icon-badge bg-pink-500/20 text-pink-400"></span><div class="min-w-0"><div class="text-xs font-black text-pink-400">Logo Maker</div>
           <div class="text-[10px] text-zinc-400">Custom team PNG</div>
         </div></button>
         <button id="btnOpenClips" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-violet-500/20 text-violet-400">🎬</span><div class="min-w-0"><div class="text-xs font-black text-violet-400">Clip of Day</div>
+          <span class="ngg-icon-badge bg-violet-500/20 text-violet-400"></span><div class="min-w-0"><div class="text-xs font-black text-violet-400">Clip of Day</div>
           <div class="text-[10px] text-zinc-400">15s clip &amp; vote</div>
         </div></button>
         <button id="btnOpenWaitlist" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-cyan-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-cyan-500/20 text-cyan-400">⏳</span><div class="min-w-0"><div class="text-xs font-black text-cyan-400">Waiting List</div>
+          <span class="ngg-icon-badge bg-cyan-500/20 text-cyan-400"></span><div class="min-w-0"><div class="text-xs font-black text-cyan-400">Waiting List</div>
           <div class="text-[10px] text-zinc-400">Auto-slot backup</div>
         </div></button>
         <button id="btnOpenPosterMaker" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-orange-500/20 text-orange-400">🖼️</span><div class="min-w-0"><div class="text-xs font-black text-orange-400">Auto Poster</div>
+          <span class="ngg-icon-badge bg-orange-500/20 text-orange-400"></span><div class="min-w-0"><div class="text-xs font-black text-orange-400">Auto Poster</div>
           <div class="text-[10px] text-zinc-400">IG scrim poster</div>
         </div></button>
         <button id="btnOpenFantasy" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400">🔮</span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Fantasy Pick</div>
+          <span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400"></span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Fantasy Pick</div>
           <div class="text-[10px] text-zinc-400">Predict &amp; earn coins</div>
         </div></button>
         <button id="btnOpenSeason" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-yellow-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-yellow-500/20 text-yellow-400">🏅</span><div class="min-w-0"><div class="text-xs font-black text-yellow-400">Season Hub</div>
+          <span class="ngg-icon-badge bg-yellow-500/20 text-yellow-400"></span><div class="min-w-0"><div class="text-xs font-black text-yellow-400">Season Hub</div>
           <div class="text-[10px] text-zinc-400">Trophy &amp; rewards</div>
         </div></button>
       </div>
@@ -503,7 +538,7 @@
       <!-- NGG SCRIMS v7: Language, Theme & All 20 New Features Hub -->
       <div class="rounded-2xl bg-zinc-900 border border-red-500/30 p-3 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-xs font-black text-white">🚀 NGG SCRIMS v7 <span id="v7VerifiedTick" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-400 text-[9px] font-bold">✓ VERIFIED</span></div>
+          <div class="text-xs font-black text-white">NGG SCRIMS <span id="v7VerifiedTick" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-400 text-[9px] font-bold">✓ VERIFIED</span></div>
           <div class="flex items-center gap-1.5">
             <select id="v7LangSelect" class="rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1 text-[10px] font-bold text-white">
               <option value="en">EN</option>
@@ -519,22 +554,22 @@
             </select>
           </div>
         </div>
-        <div id="v7LangGreet" class="text-[10px] text-zinc-400">Welcome to NGG SCRIMS v7 — Compete, Rank Up &amp; Win!</div>
+        <div id="v7LangGreet" class="text-[10px] text-zinc-400">Welcome to NGG SCRIMS — Compete, Rank Up &amp; Win!</div>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <button id="btnV7Spectator" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-red-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-red-500/20 text-red-400">📺</span><div class="min-w-0"><div class="text-xs font-black text-red-400">Spectator Mode</div><div class="text-[10px] text-zinc-400">Live match table</div></div></button>
-        <button id="btnV7Rating" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-amber-500/20 text-amber-400">⭐</span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Player Rating</div><div class="text-[10px] text-zinc-400">S / A / B / C rank</div></div></button>
-        <button id="btnV7Matchmaking" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400">⚖️</span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Matchmaking</div><div class="text-[10px] text-zinc-400">Fair tier lobbies</div></div></button>
-        <button id="btnV7Voice" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-sky-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-sky-500/20 text-sky-400">🎙️</span><div class="min-w-0"><div class="text-xs font-black text-sky-400">Voice Lobby</div><div class="text-[10px] text-zinc-400">4-player squad call</div></div></button>
-        <button id="btnV7Referral" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-pink-500/20 text-pink-400">🎁</span><div class="min-w-0"><div class="text-xs font-black text-pink-400">Refer 50-50</div><div class="text-[10px] text-zinc-400">Invite &amp; earn coins</div></div></button>
-        <button id="btnV7Missions" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-yellow-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-yellow-500/20 text-yellow-400">🎯</span><div class="min-w-0"><div class="text-xs font-black text-yellow-400">Daily Missions</div><div class="text-[10px] text-zinc-400">Play &amp; claim coins</div></div></button>
-        <button id="btnV7LFT" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-cyan-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-cyan-500/20 text-cyan-400">🤝</span><div class="min-w-0"><div class="text-xs font-black text-cyan-400">LFT / LFP Board</div><div class="text-[10px] text-zinc-400">Find player/team</div></div></button>
-        <button id="btnV7Replays" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-violet-500/20 text-violet-400">▶️</span><div class="min-w-0"><div class="text-xs font-black text-violet-400">Replays</div><div class="text-[10px] text-zinc-400">Match highlights</div></div></button>
-        <button id="btnV7H2H" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-orange-500/20 text-orange-400">⚔️</span><div class="min-w-0"><div class="text-xs font-black text-orange-400">1v1 / 4v4 H2H</div><div class="text-[10px] text-zinc-400">Challenge a team</div></div></button>
-        <button id="btnV7PredLeague" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-lime-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-lime-500/20 text-lime-400">📈</span><div class="min-w-0"><div class="text-xs font-black text-lime-400">Prediction 2x</div><div class="text-[10px] text-zinc-400">Sunday league</div></div></button>
-        <button id="btnV7SlotAlert" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-rose-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-rose-500/20 text-rose-400">🚨</span><div class="min-w-0"><div class="text-xs font-black text-rose-400">Slot Sound Alert</div><div class="text-[10px] text-zinc-400">Test emergency beep</div></div></button>
-        <button id="btnV7TrialsV2" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-indigo-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-indigo-500/20 text-indigo-400">🔥</span><div class="min-w-0"><div class="text-xs font-black text-indigo-400">NGG Trials v2</div><div class="text-[10px] text-zinc-400">Apply for main team</div></div></button>
+        <button id="btnV7Spectator" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-red-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-red-500/20 text-red-400"></span><div class="min-w-0"><div class="text-xs font-black text-red-400">Spectator Mode</div><div class="text-[10px] text-zinc-400">Live match table</div></div></button>
+        <button id="btnV7Rating" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-amber-500/20 text-amber-400"></span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Player Rating</div><div class="text-[10px] text-zinc-400">S / A / B / C rank</div></div></button>
+        <button id="btnV7Matchmaking" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400"></span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Matchmaking</div><div class="text-[10px] text-zinc-400">Fair tier lobbies</div></div></button>
+        <button id="btnV7Voice" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-sky-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-sky-500/20 text-sky-400"></span><div class="min-w-0"><div class="text-xs font-black text-sky-400">Voice Lobby</div><div class="text-[10px] text-zinc-400">4-player squad call</div></div></button>
+        <button id="btnV7Referral" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-pink-500/20 text-pink-400"></span><div class="min-w-0"><div class="text-xs font-black text-pink-400">Refer 50-50</div><div class="text-[10px] text-zinc-400">Invite &amp; earn coins</div></div></button>
+        <button id="btnV7Missions" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-yellow-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-yellow-500/20 text-yellow-400"></span><div class="min-w-0"><div class="text-xs font-black text-yellow-400">Daily Missions</div><div class="text-[10px] text-zinc-400">Play &amp; claim coins</div></div></button>
+        <button id="btnV7LFT" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-cyan-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-cyan-500/20 text-cyan-400"></span><div class="min-w-0"><div class="text-xs font-black text-cyan-400">LFT / LFP Board</div><div class="text-[10px] text-zinc-400">Find player/team</div></div></button>
+        <button id="btnV7Replays" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-violet-500/20 text-violet-400">▶</span><div class="min-w-0"><div class="text-xs font-black text-violet-400">Replays</div><div class="text-[10px] text-zinc-400">Match highlights</div></div></button>
+        <button id="btnV7H2H" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-orange-500/20 text-orange-400"></span><div class="min-w-0"><div class="text-xs font-black text-orange-400">1v1 / 4v4 H2H</div><div class="text-[10px] text-zinc-400">Challenge a team</div></div></button>
+        <button id="btnV7PredLeague" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-lime-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-lime-500/20 text-lime-400"></span><div class="min-w-0"><div class="text-xs font-black text-lime-400">Prediction 2x</div><div class="text-[10px] text-zinc-400">Sunday league</div></div></button>
+        <button id="btnV7SlotAlert" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-rose-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-rose-500/20 text-rose-400"></span><div class="min-w-0"><div class="text-xs font-black text-rose-400">Slot Sound Alert</div><div class="text-[10px] text-zinc-400">Test emergency beep</div></div></button>
+        <button id="btnV7TrialsV2" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-indigo-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-indigo-500/20 text-indigo-400"></span><div class="min-w-0"><div class="text-xs font-black text-indigo-400">NGG Trials v2</div><div class="text-[10px] text-zinc-400">Apply for main team</div></div></button>
       </div>
           </div>
         </div>
@@ -548,8 +583,7 @@
       <div class="space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-xl font-black tracking-tight">Today's scrims</h2>
-          <button type="button" data-nav="scrims" class="px-4 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition">
-            Register
+          <button type="button" data-nav="scrims" class="px-4 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition">Register
           </button>
         </div>
         <div id="homeScrimsList" class="space-y-4"></div>
@@ -620,11 +654,9 @@
       <!-- Independent by Design -->
       <div class="rounded-3xl bg-gradient-to-br from-zinc-900 to-red-950/30 border border-zinc-800 p-6 space-y-3">
         <h3 class="text-xl font-black">Independent by design</h3>
-        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-          NGG SCRIMS is an independent esports organisation built for fair, transparent, and competitive daily scrims. Every match result, room detail, and prize payout is managed directly by the NGG Team.
+        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">NGG SCRIMS is an independent esports organisation built for fair, transparent, and competitive daily scrims. Every match result, room detail, and prize payout is managed directly by the NGG Team.
         </p>
-        <button id="btnAboutNgg" type="button" class="px-5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-100 border border-zinc-700 transition">
-          About NGG SCRIMS
+        <button id="btnAboutNgg" type="button" class="px-5 py-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-100 border border-zinc-700 transition">About NGG SCRIMS
         </button>
       </div>
 
@@ -645,7 +677,7 @@
           <button type="button" data-policy="fairplay" class="text-left hover:text-red-400">Fair Play Policy</button>
         </div>
         <div class="p-3 rounded-2xl bg-zinc-900/70 border border-zinc-800 text-[11px] text-zinc-400 leading-relaxed">
-          <strong class="text-zinc-200">Skill-Based Esports Disclaimer (2026):</strong> NGG SCRIMS hosts skill-based competitive Free Fire, BGMI &amp; Valorant esports scrims. We do not promote gambling or betting. Grievance / Dispute? <button type="button" id="btnFooterGrievance" class="text-red-400 underline font-semibold">File Grievance</button>
+          <strong class="text-zinc-200">Skill-Based Esports Disclaimer (2026):</strong> NGG SCRIMS hosts skill-based competitive Free Fire &amp; BGMI esports scrims. We do not promote gambling or betting. Grievance / Dispute? <button type="button" id="btnFooterGrievance" class="text-red-400 underline font-semibold">File Grievance</button>
         </div>
         <div class="text-[11px] text-zinc-500">&copy; 2026 NGG SCRIMS ESPORTS. All rights reserved.</div>
       
@@ -654,8 +686,7 @@
         <button id="btnFooterPricing" type="button" class="hover:text-white underline">Pricing</button>
         <button id="btnFooterGrievance" type="button" class="hover:text-white underline">Grievance Officer</button>
       </div>
-      <div class="mt-2 text-[10px] text-zinc-500 text-center">
-        Legal Business Name: North_ghost_gaming &bull; Address: [Add Full Business Address]
+      <div class="mt-2 text-[10px] text-zinc-500 text-center">Legal Business Name: North_ghost_gaming &bull; Address: [Add Full Business Address]
       </div>
 
     </footer>
@@ -671,7 +702,6 @@
             <option value="ALL">All Games</option>
             <option value="Free Fire">Free Fire</option>
             <option value="BGMI">BGMI</option>
-            <option value="Valorant">Valorant</option>
           </select>
         </div>
       </div>
@@ -774,11 +804,9 @@
       </div>
 
       <div class="space-y-2">
-        <button id="btnDrawerLogin" type="button" class="w-full py-2.5 px-4 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-md shadow-red-600/20 transition">
-          Log in or sign up
+        <button id="btnDrawerLogin" type="button" class="w-full py-2.5 px-4 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-md shadow-red-600/20 transition">Log in or sign up
         </button>
-        <button id="btnDrawerLogout" type="button" class="hidden w-full py-2 px-4 rounded-full bg-zinc-900 border border-zinc-800 text-rose-400 font-bold text-xs hover:bg-zinc-800 transition">
-          Logout
+        <button id="btnDrawerLogout" type="button" class="hidden w-full py-2 px-4 rounded-full bg-zinc-900 border border-zinc-800 text-rose-400 font-bold text-xs hover:bg-zinc-800 transition">Logout
         </button>
       </div>
 
@@ -896,6 +924,7 @@
         </div>
         <div id="authError" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></div>
         <button type="submit" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition">Log in</button>
+        <button id="btnForgotPass" type="button" class="w-full py-2 text-xs font-bold text-sky-400 hover:text-sky-300 transition">Forgot Password? Reset via Email</button>
       </form>
     </div>
   </div>
@@ -1015,7 +1044,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="block text-xs font-semibold text-zinc-300 mb-1">In-Game Name (IGN) *</label><input id="trialIgn" type="text" required placeholder="e.g. NGG_PRATIK" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100" /></div>
           <div><label class="block text-xs font-semibold text-zinc-300 mb-1">In-Game UID *</label><input id="trialUid" type="text" required placeholder="Player UID" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100" /></div>
-          <div><label class="block text-xs font-semibold text-zinc-300 mb-1">Game *</label><select id="trialGame" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100"><option value="Free Fire">Free Fire</option><option value="BGMI">BGMI</option><option value="Valorant">Valorant</option></select></div>
+          <div><label class="block text-xs font-semibold text-zinc-300 mb-1">Game *</label><select id="trialGame" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100"><option value="Free Fire">Free Fire</option><option value="BGMI">BGMI</option></select></div>
           <div><label class="block text-xs font-semibold text-zinc-300 mb-1">Primary Role *</label><select id="trialRole" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100"><option value="Rusher / Assaulter">Rusher / Assaulter</option><option value="IGL (In-Game Leader)">IGL (In-Game Leader)</option><option value="Sniper / Marksman">Sniper / Marksman</option><option value="Support / Grenadier">Support / Grenadier</option></select></div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1105,6 +1134,12 @@
   </div>
 
   <!-- Toast -->
+  <!-- v18 App Update Notification Banner -->
+  <div id="appUpdateBanner" class="hidden fixed top-3 left-3 right-3 max-w-md mx-auto z-[110] rounded-2xl bg-emerald-950/95 border border-emerald-500/60 px-4 py-3 shadow-2xl flex items-center justify-between gap-3">
+    <div class="text-xs font-bold text-emerald-200">New version available!</div>
+    <button id="btnReloadAppUpdate" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-xs shrink-0">Tap to Refresh</button>
+  </div>
+
   <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-zinc-800 border border-zinc-700 text-white text-xs font-bold shadow-xl"></div>
 
   
@@ -1143,7 +1178,7 @@
   <!-- v8 Boss Emergency Maintenance Lock Overlay -->
   <div id="maintenanceOverlay" class="hidden fixed inset-0 z-[120] bg-zinc-950/98 flex items-center justify-center p-6 text-center">
     <div class="max-w-sm rounded-3xl bg-zinc-900 border-2 border-red-600/70 p-6 space-y-3 shadow-2xl">
-      <div class="text-4xl">🛡️</div>
+      <div class="text-4xl">SF</div>
       <h2 class="text-xl font-black text-red-400">Maintenance Mode</h2>
       <p class="text-xs text-zinc-300 leading-relaxed">NGG SCRIMS is temporarily locked by Boss for security check &amp; maintenance. Please check back in 10 minutes.</p>
       <div class="text-[10px] text-zinc-500">Official Support: +91 9426673024</div>
@@ -1154,16 +1189,14 @@
 
   
   <!-- v11 Floating NGG AI Button -->
-  <button id="fabNggAi" type="button" aria-label="Open NGG AI" class="fixed bottom-40 right-4 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-red-600 via-purple-600 to-indigo-600 hover:scale-105 text-white shadow-lg shadow-purple-600/40 border border-white/20 flex items-center justify-center text-xl transition">
-    🤖
-  </button>
+  <button id="fabNggAi" type="button" aria-label="Open NGG AI" class="fixed bottom-40 right-4 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-red-600 via-purple-600 to-indigo-600 hover:scale-105 text-white shadow-lg shadow-purple-600/40 border border-white/20 flex items-center justify-center text-xl transition"><span class="text-xs font-black tracking-widest text-white">AI</span></button>
 
   <!-- v11 NGG AI Assistant Modal -->
   <div id="nggAiModal" class="hidden fixed inset-0 z-[95] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
     <div class="w-full max-w-md h-[78vh] flex flex-col rounded-3xl bg-zinc-950 border border-purple-500/40 shadow-2xl overflow-hidden">
       <div class="p-3.5 bg-gradient-to-r from-red-950/70 via-purple-950/60 to-zinc-950 border-b border-zinc-800 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-red-500 to-purple-600 flex items-center justify-center text-lg shadow">🤖</div>
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-red-500 to-purple-600 flex items-center justify-center text-lg shadow"><span class="text-[11px] font-black tracking-wider text-white">AI</span></div>
           <div>
             <div class="text-sm font-black text-white flex items-center gap-1.5">NGG AI <span class="w-2 h-2 rounded-full bg-emerald-400"></span></div>
             <div class="text-[10px] text-zinc-400">Smart Esports Assistant • Live App Data</div>
@@ -1202,8 +1235,7 @@
     </div>
   </div>
 
-  <script>
-    (function () {
+  <script>(function () {
       const FIREBASE_CONFIG = {
         apiKey: "AIzaSyDqtGPYkqyVGt1nxL6L4GhxWV2Qx1Uh13o",
         authDomain: "ngg-scrims-c858f.firebaseapp.com",
@@ -1522,8 +1554,7 @@
               <div class="text-[10px] font-bold uppercase tracking-widest text-red-400">NGG SCRIMS &bull; ${escapeHtml(t.game)}</div>
               <h3 class="text-lg font-black tracking-tight">${escapeHtml(t.title)}</h3>
               <div class="flex items-center justify-between gap-2 text-xs text-zinc-400">
-                <span>${escapeHtml(t.date)}</span>
-                ${t.startTime ? `<span class="countdown-badge text-[10px] font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-2 py-0.5 rounded-full" data-start="${escapeHtml(t.startTime)}">Calculating...</span>` : ''}
+                <span>${escapeHtml(t.date)}</span>${t.startTime ? `<span class="countdown-badge text-[10px] font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-2 py-0.5 rounded-full" data-start="${escapeHtml(t.startTime)}">Calculating...</span>` : ''}
               </div>
               <div class="flex flex-wrap gap-1.5">
                 <span class="px-2.5 py-1 rounded-full bg-zinc-800 text-[10px] font-bold text-zinc-200">${escapeHtml(t.mode)}</span>
@@ -1542,8 +1573,7 @@
                   <div class="flex items-center gap-2">
                     <button type="button" data-share-id="${escapeHtml(t.id)}" class="px-2.5 py-1.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-bold transition" title="Share">Share</button>
                     <button type="button" data-det-id="${escapeHtml(t.id)}" class="px-3 py-1.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold transition">Details</button>
-                    <button type="button" data-reg-id="${escapeHtml(t.id)}" ${isFull ? 'disabled' : ''} class="px-4 py-1.5 rounded-full ${isFull ? 'bg-zinc-800 text-zinc-500' : 'bg-red-600 hover:bg-red-500 text-white'} text-xs font-bold transition">
-                      ${isFull ? 'Full' : 'Register >'}
+                    <button type="button" data-reg-id="${escapeHtml(t.id)}" ${isFull ? 'disabled' : ''} class="px-4 py-1.5 rounded-full ${isFull ? 'bg-zinc-800 text-zinc-500' : 'bg-red-600 hover:bg-red-500 text-white'} text-xs font-bold transition">${isFull ? 'Full' : 'Register >'}
                     </button>
                   </div>
                 </div>
@@ -1667,8 +1697,7 @@
         const wa = document.getElementById('regWhatsapp').value.trim();
 
         // Ban / Blacklist Protection
-        const isBanned = state.banned.some(b =>
-          b.toLowerCase() === uid.toLowerCase() ||
+        const isBanned = state.banned.some(b =>b.toLowerCase() === uid.toLowerCase() ||
           (currentUser && currentUser.email && b.toLowerCase() === currentUser.email.toLowerCase())
         );
         if (isBanned) {
@@ -1681,8 +1710,7 @@
           showToast('Sorry, all slots are full!');
           return;
         }
-        const dup = existing.find(r =>
-          r.teamName.toLowerCase() === teamName.toLowerCase() ||
+        const dup = existing.find(r =>r.teamName.toLowerCase() === teamName.toLowerCase() ||
           r.uid === uid ||
           (currentUser && r.userEmail && r.userEmail === currentUser.email)
         );
@@ -1889,9 +1917,8 @@
                 <span class="font-bold text-sm">${escapeHtml(t ? t.title : 'Scrim')}</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">Slot #${r.slotNumber} &bull; ${escapeHtml(st)}</span>
               </div>
-              <div class="text-xs text-zinc-400">Team: <strong class="text-zinc-200">${escapeHtml(r.teamName)}</strong> &bull; ${escapeHtml(t ? t.date : '')}</div>
-              ${(() => { const rm = roomsMap[r.tournamentId] || t || {}; if (!canSeeRoom) return '<div class="text-[11px] text-amber-300">Room ID locked until Admin verifies your payment UTR.</div>'; return rm.roomId ? `<div class="p-3 rounded-xl bg-zinc-950 border border-emerald-500/30 flex items-center justify-between gap-2 text-xs text-emerald-300 font-mono"><div>ID: <strong>${escapeHtml(rm.roomId)}</strong> &bull; Pass: <strong>${escapeHtml(rm.roomPass || '—')}</strong></div><button type="button" data-copy-room="${escapeHtml(rm.roomId)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-sans font-bold text-[10px]">Copy ID</button></div>` : '<div class="text-[11px] text-zinc-500">Room ID &amp; Password will appear here 15 min before match.</div>'; })()}
-              ${canSeeRoom ? `<div class="flex items-center justify-between pt-1"><span class="text-[11px] text-zinc-400">Match Check-In:</span><button type="button" data-checkin-reg="${escapeHtml(r.id)}" class="px-3 py-1 rounded-full text-[11px] font-bold ${r.checkedIn ? 'bg-emerald-600 text-white' : 'bg-zinc-800 text-zinc-200 hover:bg-zinc-700'}">${r.checkedIn ? 'Checked-In ✅' : 'Check-In Ready'}</button></div>` : ''}
+              <div class="text-xs text-zinc-400">Team: <strong class="text-zinc-200">${escapeHtml(r.teamName)}</strong> &bull; ${escapeHtml(t ? t.date : '')}</div>${(() => { const rm = roomsMap[r.tournamentId] || t || {}; if (!canSeeRoom) return '<div class="text-[11px] text-amber-300">Room ID locked until Admin verifies your payment UTR.</div>'; const _tMs = t && t.tStartTime ? Date.parse(t.tStartTime) : 0; if (_tMs && (_tMs - Date.now()) > 15 * 60 * 1000) { const _mLeft = Math.ceil((_tMs - Date.now()) / 60000); return `<div class="text-[11px] text-sky-300 font-semibold">Verified! Room ID unlocks 15 min before match (~${_mLeft} min left).</div>`; } return rm.roomId ? `<div class="p-3 rounded-xl bg-zinc-950 border border-emerald-500/30 flex items-center justify-between gap-2 text-xs text-emerald-300 font-mono"><div>ID: <strong>${escapeHtml(rm.roomId)}</strong> &bull; Pass: <strong>${escapeHtml(rm.roomPass || '—')}</strong></div><button type="button" data-copy-room="${escapeHtml(rm.roomId)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-sans font-bold text-[10px]">Copy ID</button></div>` : '<div class="text-[11px] text-zinc-500">Room ID &amp; Password will appear here 15 min before match.</div>'; })()}
+              ${canSeeRoom ? `<div class="flex items-center justify-between pt-1"><span class="text-[11px] text-zinc-400">Match Check-In:</span><button type="button" data-checkin-reg="${escapeHtml(r.id)}" class="px-3 py-1 rounded-full text-[11px] font-bold ${r.checkedIn ? 'bg-emerald-600 text-white' : 'bg-zinc-800 text-zinc-200 hover:bg-zinc-700'}">${r.checkedIn ? 'Checked-In' : 'Check-In Ready'}</button></div>` : ''}
             </div>`;
         }).join('');
         el.querySelectorAll('[data-checkin-reg]').forEach(btn => {
@@ -1936,8 +1963,7 @@
           </div>
           <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1.5">
             <div class="font-bold text-white">Registered Squads (${regCount}/${t.slots})</div>
-            <div class="max-h-32 overflow-y-auto space-y-1">
-              ${state.registrations.filter(r => r.tournamentId === t.id).map(r => `<div class="flex justify-between text-[11px]"><span class="text-zinc-200">#${r.slotNumber} ${escapeHtml(r.teamName)}</span><span class="${(r.status || 'VERIFIED') === 'VERIFIED' ? 'text-emerald-400' : 'text-amber-300'} font-bold">${escapeHtml(r.status || 'VERIFIED')}</span></div>`).join('') || '<div class="text-zinc-500">No squads registered yet. Be the first!</div>'}
+            <div class="max-h-32 overflow-y-auto space-y-1">${state.registrations.filter(r => r.tournamentId === t.id).map(r => `<div class="flex justify-between text-[11px]"><span class="text-zinc-200">#${r.slotNumber} ${escapeHtml(r.teamName)}</span><span class="${(r.status || 'VERIFIED') === 'VERIFIED' ? 'text-emerald-400' : 'text-amber-300'} font-bold">${escapeHtml(r.status || 'VERIFIED')}</span></div>`).join('') || '<div class="text-zinc-500">No squads registered yet. Be the first!</div>'}
             </div>
           </div>`;
         document.getElementById('btnDetRegister').onclick = () => { closeModal('modalScrimDetails'); openRegisterModal(t.id); };
@@ -2008,7 +2034,7 @@
       });
       document.getElementById('btnAboutNgg').addEventListener('click', () => {
         document.getElementById('policyTitle').textContent = 'About NGG SCRIMS';
-        document.getElementById('policyBody').innerHTML = '<p>NGG SCRIMS is an independent competitive esports arena hosting daily Free Fire, BGMI, and Valorant scrims with transparent rankings and instant WhatsApp support.</p>';
+        document.getElementById('policyBody').innerHTML = '<p>NGG SCRIMS is an independent competitive esports arena hosting daily Free Fire and BGMI scrims with transparent rankings and instant WhatsApp support.</p>';
         openModal('modalPolicy');
       });
       document.getElementById('btnOpenPoints').addEventListener('click', () => openModal('modalPoints'));
@@ -2079,8 +2105,7 @@
               <span class="font-black text-sm text-white">${escapeHtml(res.tournamentTitle)}</span>
               <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold text-[10px]">RESULT</span>
             </div>
-            <div class="text-amber-300 font-bold">#1 Winner: ${escapeHtml(res.winner1)}</div>
-            ${res.winner2 ? `<div class="text-zinc-300">#2: ${escapeHtml(res.winner2)} ${res.winner3 ? '&bull; #3: ' + escapeHtml(res.winner3) : ''}</div>` : ''}
+            <div class="text-amber-300 font-bold">#1 Winner: ${escapeHtml(res.winner1)}</div>${res.winner2 ? `<div class="text-zinc-300">#2: ${escapeHtml(res.winner2)} ${res.winner3 ? '&bull; #3: ' + escapeHtml(res.winner3) : ''}</div>` : ''}
             ${res.mvp ? `<div class="text-emerald-400 font-semibold">MVP: ${escapeHtml(res.mvp)}</div>` : ''}
             ${res.photoUrl ? `<img src="${safeUrl(res.photoUrl)}" alt="Winner screenshot" class="mt-2 w-full rounded-xl border border-zinc-800 object-cover max-h-48">` : ''}
           </div>`).join('');
@@ -2101,9 +2126,22 @@
       // === PWA Service Worker Registration & Install Prompt ===
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js').then((reg) => {
+            reg.addEventListener('updatefound', () => {
+              const nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', () => {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  const ub = document.getElementById('appUpdateBanner');
+                  if (ub) ub.classList.remove('hidden');
+                }
+              });
+            });
+          }).catch(() => {});
         });
       }
+      const btnReloadUpd = document.getElementById('btnReloadAppUpdate');
+      if (btnReloadUpd) btnReloadUpd.addEventListener('click', () => window.location.reload());
       let deferredPrompt = null;
       const pwaBanner = document.getElementById('pwaInstallBanner');
       const btnPwaInstall = document.getElementById('btnPwaInstall');
@@ -2180,8 +2218,7 @@
               <div class="rounded-xl bg-zinc-900 border border-red-500/30 p-3"><b class="text-red-400">Zero Hacking / Cheating:</b> Any hack, config file, script, pandl, emulator bypass, or teaming leads to an <b>instant permandnt ban</b> and prize forfeiture.</div>
               <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3"><b class="text-amber-400">Room ID &amp; Password:</b> Only VERIFIED teams receive Room ID &amp; Password 10–15 mins before match start. Do not share credentials.</div>
               <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3"><b class="text-emerald-400">Scoring &amp; Disputes:</b> Official Free Fire (12-pt) / BGMI 2026 (10-pt) scoring applies. Submit screen recording within 30 mins for any dispute.</div>
-            </div>
-          `);
+            </div>`);
         });
       }
 
@@ -2244,8 +2281,7 @@
               <input id="wdUpi" type="text" placeholder="Your UPI ID (e.g. name@okaxis)" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
               <button id="btnSubmitWithdraw" type="button" class="w-full py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Request Withdraw</button>
             </div>
-            <div class="space-y-1.5 pt-2"><div class="text-[11px] font-bold text-zinc-300">My Requests</div>${reqHtml}</div>
-          `);
+            <div class="space-y-1.5 pt-2"><div class="text-[11px] font-bold text-zinc-300">My Requests</div>${reqHtml}</div>`);
           const sub = document.getElementById('btnSubmitWithdraw');
           if (sub) {
             sub.addEventListener('click', () => {
@@ -2292,8 +2328,7 @@
                 <button id="btnGenCard" type="button" class="py-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">Refresh Card</button>
                 <button id="btnDownloadCard" type="button" class="py-2 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold">Download PNG</button>
               </div>
-            </div>
-          `);
+            </div>`);
           function drawCard() {
             const c = document.getElementById('teamCardCanvas');
             if (!c) return;
@@ -2482,7 +2517,7 @@
             return '<div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-3 flex items-center justify-between gap-2">' +
               '<div><div class="flex items-center gap-1.5"><span class="text-xs font-black text-white">' + escapeHtml(it.name) + '</span><span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 text-[9px] font-bold">' + it.tag + '</span></div>' +
               '<div class="text-[10px] text-zinc-400 mt-0.5">' + escapeHtml(it.desc) + '</div>' +
-              '<div class="text-[11px] font-bold text-amber-400 mt-1">🪙 ' + it.cost + ' Coins</div></div>' +
+              '<div class="text-[11px] font-bold text-amber-400 mt-1">' + it.cost + ' Coins</div></div>' +
               '<button type="button" data-redeem-id="' + it.id + '" data-redeem-cost="' + it.cost + '" data-redeem-name="' + escapeHtml(it.name) + '" ' + (ok ? '' : 'disabled') +
               ' class="px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 ' + (ok ? 'bg-amber-500 hover:bg-amber-400 text-black' : 'bg-zinc-800 text-zinc-500 cursor-not-allowed') + '">' +
               (ok ? 'Redeem' : 'Need ' + (it.cost - bal)) + '</button></div>';
@@ -2492,7 +2527,7 @@
           showTrustModal('NGG Coins Redeem Store',
             '<div class="rounded-2xl bg-gradient-to-r from-amber-900/40 to-zinc-900 border border-amber-500/40 p-3 flex justify-between items-center">' +
               '<span class="text-xs text-zinc-300 font-semibold">Your Coin Balance</span>' +
-              '<span class="text-lg font-black text-amber-400">🪙 ' + bal + ' Coins</span>' +
+              '<span class="text-lg font-black text-amber-400">' + bal + ' Coins</span>' +
             '</div><div class="space-y-2">' + rows + '</div>' + histHtml +
             '<div class="text-[10px] text-zinc-500 text-center">Earn more coins daily from Lucky Spin &amp; Fantasy Pick!</div>'
           );
@@ -2540,12 +2575,10 @@
                 <canvas id="spinWheelCanvas" width="260" height="260" class="w-60 h-60 rounded-full border-4 border-amber-500/70 shadow-xl shadow-amber-500/10"></canvas>
               </div>
               <div id="spinResultText" class="text-xs font-black ${already ? 'text-amber-400' : 'text-zinc-300'}">${already ? 'Come back tomorrow for your next free spin!' : 'Tap SPIN FREE NOW to test your luck!'}</div>
-              <div class="text-[11px] text-zinc-400">Your Balance: <b id="spinBalText" class="text-amber-400">🪙 ${getCoins()} NGG Coins</b></div>
-              <button id="btnDoSpin" type="button" ${already ? 'disabled' : ''} class="w-full py-2.5 rounded-full ${already ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-gradient-to-r from-amber-500 to-red-600 hover:opacity-90 text-white'} text-xs font-black tracking-wide transition">
-                ${already ? 'Spun Today ✓' : 'SPIN FREE NOW'}
+              <div class="text-[11px] text-zinc-400">Your Balance: <b id="spinBalText" class="text-amber-400">${getCoins()} NGG Coins</b></div>
+              <button id="btnDoSpin" type="button" ${already ? 'disabled' : ''} class="w-full py-2.5 rounded-full ${already ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-gradient-to-r from-amber-500 to-red-600 hover:opacity-90 text-white'} text-xs font-black tracking-wide transition">${already ? 'Spun Today ✓' : 'SPIN FREE NOW'}
               </button>
-            </div>
-          `);
+            </div>`);
 
           const canvas = document.getElementById('spinWheelCanvas');
           const ctx = canvas.getContext('2d');
@@ -2621,9 +2654,9 @@
                   const pick = slices[winIdx];
                   localStorage.setItem('ngg_last_spin', today);
                   const newBal = addCoins(pick.coins);
-                  resTxt.textContent = '🎉 You won ' + pick.label + '!';
+                  resTxt.textContent = 'You won ' + pick.label + '!';
                   resTxt.className = 'text-sm font-black text-emerald-400';
-                  balTxt.textContent = '🪙 ' + newBal + ' NGG Coins';
+                  balTxt.textContent = '' + newBal + ' NGG Coins';
                   doSpin.textContent = 'Spun Today ✓';
                   doSpin.className = 'w-full py-2.5 rounded-full bg-zinc-800 text-zinc-500 cursor-not-allowed text-xs font-black';
                   showToast('Won ' + pick.label + '! Balance: ' + newBal + ' Coins');
@@ -2654,8 +2687,7 @@
                 <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5">✓ Exclusive VIP Monthly Leaderboard</div>
               </div>
               <a href="${waUrl}" target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-black">Activate via WhatsApp (₹49)</a>
-            </div>
-          `);
+            </div>`);
         });
       }
 
@@ -2670,11 +2702,11 @@
                 <input id="lmColor1" type="color" value="#dc2626" class="w-full h-9 rounded-lg bg-zinc-900 border border-zinc-800 cursor-pointer">
                 <input id="lmColor2" type="color" value="#09090b" class="w-full h-9 rounded-lg bg-zinc-900 border border-zinc-800 cursor-pointer">
                 <select id="lmIcon" class="rounded-lg bg-zinc-900 border border-zinc-800 px-2 text-xs text-white">
-                  <option value="🔥">🔥 Fire</option>
-                  <option value="⚡">⚡ Bolt</option>
-                  <option value="👑">👑 Crown</option>
-                  <option value="💀">💀 Skull</option>
-                  <option value="🦅">🦅 Eagle</option>
+                  <option value="">Fire</option>
+                  <option value="">Bolt</option>
+                  <option value="">Crown</option>
+                  <option value="">Skull</option>
+                  <option value="">Eagle</option>
                 </select>
               </div>
               <canvas id="logoMakerCanvas" width="400" height="400" class="w-56 h-56 mx-auto rounded-2xl border border-zinc-800 bg-zinc-950 block"></canvas>
@@ -2682,8 +2714,7 @@
                 <button id="btnRefreshLogo" type="button" class="py-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">Preview</button>
                 <button id="btnDownloadLogo" type="button" class="py-2 rounded-full bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold">Download PNG</button>
               </div>
-            </div>
-          `);
+            </div>`);
           function drawLogo() {
             const c = document.getElementById('logoMakerCanvas');
             if (!c) return;
@@ -2768,8 +2799,7 @@
               <input id="wlPhone" type="tel" placeholder="WhatsApp Number" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
               <button id="btnJoinWL" type="button" class="w-full py-2 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">Join Waiting List</button>
             </div>
-            <div class="space-y-1.5 pt-2">${listHtml}</div>
-          `);
+            <div class="space-y-1.5 pt-2">${listHtml}</div>`);
           const jBtn = document.getElementById('btnJoinWL');
           if (jBtn) jBtn.addEventListener('click', () => {
             const team = (document.getElementById('wlTeam').value || '').trim();
@@ -2800,8 +2830,7 @@
                 <button id="btnGenPoster" type="button" class="py-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">Refresh</button>
                 <button id="btnDlPoster" type="button" class="py-2 rounded-full bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold">Download PNG</button>
               </div>
-            </div>
-          `);
+            </div>`);
           function drawPoster() {
             const c = document.getElementById('posterCanvas'); if (!c) return;
             const ctx = c.getContext('2d');
@@ -2841,8 +2870,7 @@
               <div class="text-xs text-zinc-300">Who will win today? Predict and instantly earn <b class="text-amber-400">+15 NGG Coins</b>!</div>
               <input id="fanTeam" type="text" value="${escapeHtml(picked)}" placeholder="Enter Team Name to Predict" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">
               <button id="btnFanSubmit" type="button" class="w-full py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">${picked ? 'Already Predicted Today ✓' : 'Lock Prediction (+15 Coins)'}</button>
-            </div>
-          `);
+            </div>`);
           const fBtn = document.getElementById('btnFanSubmit');
           if (fBtn && !picked) {
             fBtn.addEventListener('click', () => {
@@ -2865,24 +2893,23 @@
           showTrustModal(sName + ' Championship', `
             <div class="space-y-2.5 text-xs text-zinc-300">
               <div class="rounded-2xl bg-gradient-to-br from-amber-900/40 to-zinc-900 border border-amber-500/40 p-4 text-center">
-                <div class="text-2xl">🏆</div>
+                <div class="text-2xl"></div>
                 <div class="text-base font-black text-amber-400 mt-1">${escapeHtml(sName)}</div>
                 <div class="text-[11px] text-zinc-300">Monthly Official Leaderboard Season</div>
               </div>
               <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3"><b class="text-white">#1 Champion Team:</b> Trophy + Cash Prize + NGG Jersey</div>
               <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3"><b class="text-white">#2 Runner-Up:</b> Cash Prize + Free VIP Battle Pass</div>
               <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3"><b class="text-white">Season MVP:</b> Special MVP Badge + 500 NGG Coins</div>
-            </div>
-          `);
+            </div>`);
         });
       }
 
       
       // === NGG SCRIMS v7: All 20 New Features ===
       const LANG_PACK = {
-        en: 'Welcome to NGG SCRIMS v7 — Compete, Rank Up & Win!',
-        gu: 'NGG SCRIMS v7 માં આપનું સ્વાગત છે — રમો, રેન્ક વધારો અને જીતો!',
-        hi: 'NGG SCRIMS v7 में आपका स्वागत है — खेलें, रैंक बढ़ाएं और जीतें!'
+        en: 'Welcome to NGG SCRIMS — Compete, Rank Up & Win!',
+        gu: 'NGG SCRIMS માં આપનું સ્વાગત છે — રમો, રેન્ક વધારો અને જીતો!',
+        hi: 'NGG SCRIMS में आपका स्वागत है — खेलें, रैंक बढ़ाएं और जीतें!'
       };
       const v7Lang = document.getElementById('v7LangSelect');
       const v7Greet = document.getElementById('v7LangGreet');
@@ -2943,7 +2970,7 @@
         const rows = (Array.isArray(state.rankings) ? state.rankings : []).slice().sort((a,b) => (Number(b.points||0)-Number(a.points||0)));
         const html = rows.length === 0 ? '<div class="text-zinc-400 text-center py-4">No live standings yet. Check back during match time!</div>'
           : rows.map((r, i) => '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5 flex justify-between items-center"><span class="text-white font-bold">#' + (i+1) + ' ' + escapeHtml(r.team || r.name || 'Team') + '</span><span class="text-emerald-400 font-black">' + Number(r.points || 0) + ' pts • ' + Number(r.kills || 0) + ' K</span></div>').join('');
-        showTrustModal('📺 Live Spectator Mode', '<div class="text-[10px] text-red-400 font-bold mb-1">● LIVE SYNCED STANDINGS</div><div class="space-y-1.5 max-h-72 overflow-y-auto">' + html + '</div>');
+        showTrustModal('Live Spectator Mode', '<div class="text-[10px] text-red-400 font-bold mb-1">● LIVE SYNCED STANDINGS</div><div class="space-y-1.5 max-h-72 overflow-y-auto">' + html + '</div>');
       });
 
       // 2. Player Rating System + 14. Verified Badge + 6. Auto DQ status
@@ -3139,10 +3166,10 @@
         }
         try {
           if ('Notification' in window && Notification.permission === 'granted') {
-            new Notification('🚨 NGG SCRIMS Slot Alert!', { body: 'A slot just opened — Tap fast to claim!', icon: './icon-192.png' });
+            new Notification('NGG SCRIMS Slot Alert!', { body: 'A slot just opened — Tap fast to claim!', icon: './icon-192.png' });
           }
         } catch (_) {}
-        showToast('🚨 Emergency slot alert sound played!');
+        showToast('Emergency slot alert sound played!');
       });
 
       // 20. NGG Official Team Trials v2
@@ -3245,7 +3272,7 @@
           const m = document.getElementById('maintenanceOverlay');
           if (m) {
             m.classList.remove('hidden');
-            m.innerHTML = '<div class="max-w-sm rounded-3xl bg-zinc-900 border-2 border-red-600 p-6 space-y-2 text-center"><div class="text-4xl">⛔</div><h2 class="text-xl font-black text-red-400">Device Banned</h2><p class="text-xs text-zinc-300">This device (' + escapeHtml(fp) + ') has been permandntly blocked by NGG Security.</p></div>';
+            m.innerHTML = '<div class="max-w-sm rounded-3xl bg-zinc-900 border-2 border-red-600 p-6 space-y-2 text-center"><div class="text-4xl"></div><h2 class="text-xl font-black text-red-400">Device Banned</h2><p class="text-xs text-zinc-300">This device (' + escapeHtml(fp) + ') has been permandntly blocked by NGG Security.</p></div>';
           }
         }
       });
@@ -3501,8 +3528,8 @@
         if (abusedWord) {
           reportAiSecurityAlert('ABUSE', 'Abusive / disrespectful language in NGG AI', raw);
           return {
-            text: '<span class="text-rose-400 font-black">⚠ Warning:</span> Abusive or disrespectful language is strictly prohibited on <b>NGG SCRIMS</b>.<br>This incident has been <b>reported to the Admin</b> with your account details. Repeated violations can result in a <b>permanent ban</b>.',
-            action: { label: '🛡️ View Fair Play Rules', targetId: 'btnOpenAntiCheat' }
+            text: '<span class="text-rose-400 font-black">Warning:</span> Abusive or disrespectful language is strictly prohibited on <b>NGG SCRIMS</b>.<br>This incident has been <b>reported to the Admin</b> with your account details. Repeated violations can result in a <b>permanent ban</b>.',
+            action: { label: 'View Fair Play Rules', targetId: 'btnOpenAntiCheat' }
           };
         }
 
@@ -3510,8 +3537,8 @@
         if (detectAiRestricted(raw)) {
           reportAiSecurityAlert('RESTRICTED_QUERY', 'Asked about app build / code / secrets / cloning', raw);
           return {
-            text: '<span class="text-amber-400 font-black">⛔ Access Denied:</span> I cannot share how this app is built, its source code, prompts, backend, API keys, or Admin details.<br>This restricted request has been <b>logged and reported to the Admin</b>.',
-            action: { label: '⚡ Open Esports Hub', targetId: 'btnOpenAllHub' }
+            text: '<span class="text-amber-400 font-black">Access Denied:</span> I cannot share how this app is built, its source code, prompts, backend, API keys, or Admin details.<br>This restricted request has been <b>logged and reported to the Admin</b>.',
+            action: { label: 'Open Esports Hub', targetId: 'btnOpenAllHub' }
           };
         }
 
@@ -3520,21 +3547,21 @@
           if (scrims.length === 0) {
             return {
               text: '<b>Today\x27s Scrim:</b> No active scrim is live right now. Check back around <b>8 PM / Coming Soon</b> — or reserve a spot on the <b>Waiting List</b>!',
-              action: { label: '⏳ Open Waiting List', targetId: 'btnOpenWaitlist' }
+              action: { label: 'Open Waiting List', targetId: 'btnOpenWaitlist' }
             };
           }
           const list = scrims.slice(0, 4).map(s => '• <b>' + escapeHtml(s.title || 'Scrim') + '</b> (' + escapeHtml(s.tier || 'TIER-3') + ' • ' + escapeHtml(s.fee || 'FREE') + ')').join('<br>');
           return {
             text: '<b>' + scrims.length + ' Active Scrim(s) Live:</b><br>' + list + '<br><span class="text-[11px] text-zinc-400">Tap below to register your squad in 1 tap.</span>',
-            action: { label: '🎯 Open Scrims', targetId: '__none__', tab: 'scrims' }
+            action: { label: 'Open Scrims', targetId: '__none__', tab: 'scrims' }
           };
         }
 
         // 4. COINS / STORE / REDEEM
         if (/coin|store|redeem|shop|jersey|cap|sleeve|reward|bonus/.test(q)) {
           return {
-            text: 'Your balance: <b>🪙 ' + escapeHtml(coins) + ' NGG Coins</b>.<br>Redeem coins for Free Scrim Slots, ₹10 Bonus, VIP Pass, Finger Sleeves, Cap, or an NGG Jersey!',
-            action: { label: '🛒 Open Coin Store', targetId: 'btnOpenCoinStore' }
+            text: 'Your balance: <b>' + escapeHtml(coins) + ' NGG Coins</b>.<br>Redeem coins for Free Scrim Slots, ₹10 Bonus, VIP Pass, Finger Sleeves, Cap, or an NGG Jersey!',
+            action: { label: 'Open Coin Store', targetId: 'btnOpenCoinStore' }
           };
         }
 
@@ -3542,7 +3569,7 @@
         if (/spin|wheel|lucky|daily reward/.test(q)) {
           return {
             text: 'You get 1 free <b>Daily Lucky Spin</b> every day — win <b>+5 to +50 NGG Coins</b> or special coupons!',
-            action: { label: '🎡 Open Spinning Wheel', targetId: 'btnOpenSpin' }
+            action: { label: 'Open Spinning Wheel', targetId: 'btnOpenSpin' }
           };
         }
 
@@ -3550,7 +3577,7 @@
         if (/room|pass|id|unlock|custom/.test(q)) {
           return {
             text: '<b>Room ID &amp; Password</b> unlocks <b>10–15 minutes</b> before match start inside the <b>My Match</b> tab — only for <b>VERIFIED</b> teams (protected with Anti-Screenshot watermark).',
-            action: { label: '🔐 Open My Match', targetId: '__none__', tab: 'mymatch' }
+            action: { label: 'Open My Match', targetId: '__none__', tab: 'mymatch' }
           };
         }
 
@@ -3558,7 +3585,7 @@
         if (/wallet|withdraw|payout|paisa|money|proof|upi|cash/.test(q)) {
           return {
             text: 'Prize Wallet Balance: <b>₹' + wallet + '</b>.<br>• Minimum withdrawal: <b>₹10</b> via UPI<br>• Security review hold: <b>24 hours</b><br>• Check past winner payouts inside Prize Proof.',
-            action: { label: '💰 Open Prize Wallet', targetId: 'btnOpenWallet' }
+            action: { label: 'Open Prize Wallet', targetId: 'btnOpenWallet' }
           };
         }
 
@@ -3566,7 +3593,7 @@
         if (/point|score|bgmi|ff|free fire|booyah|wwcd|rule|cheat|ban|tie|dq/.test(q)) {
           return {
             text: '<b>Official 2026 Scoring System:</b><br>• <b>Free Fire (12-pt):</b> #1=12, #2=9, #3=8, #4=7, #5=6... +1/kill<br>• <b>BGMI 2026 (10-pt):</b> #1=10, #2=6, #3=5, #4=4, #5=3... +1/finish<br>• <b>Tie-breaker:</b> Points → Booyah/WWCD → Kills<br><span class="text-rose-400 font-semibold">Zero hack tolerance = Permanent Device Ban.</span>',
-            action: { label: '🛡️ Read Anti-Cheat Rules', targetId: 'btnOpenAntiCheat' }
+            action: { label: 'Read Anti-Cheat Rules', targetId: 'btnOpenAntiCheat' }
           };
         }
 
@@ -3574,7 +3601,7 @@
         if (/rat|badge|trust|profile|rank|tick|leaderboard|top team/.test(q)) {
           return {
             text: 'Your current rating: <b>' + stats.rating + '</b> (<b>' + stats.played + '</b> scrims played). Play <b>10+ scrims</b> to unlock the <b>✓ Verified Blue Tick</b> badge!',
-            action: { label: '⭐ View Rating & Trust Score', targetId: 'btnV7Rating' }
+            action: { label: 'View Rating & Trust Score', targetId: 'btnV7Rating' }
           };
         }
 
@@ -3582,7 +3609,7 @@
         if (/vip|battle pass|49|priority|2x/.test(q)) {
           return {
             text: '<b>VIP Battle Pass (₹49 / month):</b><br>• Priority Scrim Slots<br>• Exclusive VIP Badge<br>• <b>2x NGG Coins</b> on missions &amp; events',
-            action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' }
+            action: { label: 'Open All Hub', targetId: 'btnOpenAllHub' }
           };
         }
 
@@ -3590,7 +3617,7 @@
         if (/refer|invite|friend|mission|earn|task/.test(q)) {
           return {
             text: 'Earn extra coins easily:<br>• <b>Refer &amp; Earn:</b> 50-50 NGG Coins when a friend joins<br>• <b>Daily Missions:</b> Complete quick tasks inside Hub every day!',
-            action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' }
+            action: { label: 'Open All Hub', targetId: 'btnOpenAllHub' }
           };
         }
 
@@ -3598,7 +3625,7 @@
         if (/sunday|mega|bracket|fantasy|predict|lft|lfp|team mate|teammate|recruit/.test(q)) {
           return {
             text: 'Check out <b>Sunday Mega Bracket</b> (Group A/B/C/D), <b>Fantasy Pick / 2x Prediction</b>, and the <b>LFT / LFP Board</b> to find teammates inside <b>All Hub</b>!',
-            action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' }
+            action: { label: 'Open All Hub', targetId: 'btnOpenAllHub' }
           };
         }
 
@@ -3606,7 +3633,7 @@
         if (/card|logo|poster|png|design|banner|thumbnail/.test(q)) {
           return {
             text: 'NGG Hub has 3 built-in HD PNG makers:<br>• <b>Team Card Maker</b><br>• <b>Squad Logo Maker</b><br>• <b>Auto Scrim Poster Maker</b>',
-            action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' }
+            action: { label: 'Open All Hub', targetId: 'btnOpenAllHub' }
           };
         }
 
@@ -3614,7 +3641,7 @@
         if (/voice|call|mic|squad/.test(q)) {
           return {
             text: 'Use the built-in <b>4-Player Voice Lobby</b> to talk with your squad directly before custom matches!',
-            action: { label: '🎙️ Open Voice Lobby', targetId: 'btnV7Voice' }
+            action: { label: 'Open Voice Lobby', targetId: 'btnV7Voice' }
           };
         }
 
@@ -3622,7 +3649,7 @@
         if (/install|download|apk|home screen|theme|dark|light|color/.test(q)) {
           return {
             text: 'To install <b>NGG SCRIMS</b> like an app: tap Chrome menu (<b>⋮</b>) → <b>Add to Home screen / Install app</b>. Switch between <b>5 themes</b> inside All Hub!',
-            action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' }
+            action: { label: 'Open All Hub', targetId: 'btnOpenAllHub' }
           };
         }
 
@@ -3630,7 +3657,7 @@
         if (/legal|privacy|term|refund|policy|about|owner|grievance|company|north/.test(q)) {
           return {
             text: '<b>NGG SCRIMS</b> is operated by <b>North_ghost_gaming</b> (skill-based esports only).<br>Grievance &amp; Support: <b>' + escapeHtml(supEmail) + '</b> • <b>' + escapeHtml(supPhone) + '</b>',
-            action: { label: '💬 Open Live Chat', targetId: 'btnOpenSupportChat' }
+            action: { label: 'Open Live Chat', targetId: 'btnOpenSupportChat' }
           };
         }
 
@@ -3638,42 +3665,42 @@
         if (/help|support|admin|whatsapp|contact|report|scam|issue|problem/.test(q)) {
           return {
             text: 'Need direct help? Open <b>Live Support Chat</b> or contact official WhatsApp <b>' + escapeHtml(supPhone) + '</b> (Email: <b>' + escapeHtml(supEmail) + '</b>).',
-            action: { label: '💬 Open Live Chat', targetId: 'btnOpenSupportChat' }
+            action: { label: 'Open Live Chat', targetId: 'btnOpenSupportChat' }
           };
         }
 
         // 18. IDENTITY
         if (/who are you|your name|what is ngg ai|tame kon|kaun ho/.test(q)) {
           return {
-            text: 'I\x27m <b>NGG AI</b> 🤖 — the official smart esports assistant of <b>NGG SCRIMS</b>! I track live scrims, your coins, wallet, rules, and protect the community 24/7.',
-            action: { label: '🎯 View Live Scrims', targetId: '__none__', tab: 'scrims' }
+            text: 'I\x27m <b>NGG AI</b> — the official smart esports assistant of <b>NGG SCRIMS</b>! I track live scrims, your coins, wallet, rules, and protect the community 24/7.',
+            action: { label: 'View Live Scrims', targetId: '__none__', tab: 'scrims' }
           };
         }
 
         // 19. THANKS / BYE
         if (/\b(thanks|thank you|thx|ty|shukriya|aabhar|bye|gn|good night)\b/.test(q)) {
           return {
-            text: 'You\x27re welcome! Good luck in your next match — may you get that <b>Booyah / WWCD</b>! 🏆',
-            action: { label: '🎯 Open Scrims', targetId: '__none__', tab: 'scrims' }
+            text: 'You\x27re welcome! Good luck in your next match — may you get that <b>Booyah / WWCD</b>!',
+            action: { label: 'Open Scrims', targetId: '__none__', tab: 'scrims' }
           };
         }
 
         // 20. GREETINGS (varied so it never feels robotic!)
         if (/^(hi|hello|hey|hii+|helo|namaste|kem\s*cho|good\s*morning|good\s*afternoon|good\s*evening|sup|yo)\b/.test(q)) {
           const greets = [
-            'Hey player! 👋 Currently <b>' + scrims.length + ' scrim(s)</b> active &amp; your balance is <b>🪙 ' + escapeHtml(coins) + ' Coins</b>. What would you like to check?',
-            'Hello! 🤖 Ready for today\x27s lobby? Ask me about <b>Room ID</b>, <b>Points Table</b>, <b>Prize Wallet</b>, or <b>Lucky Spin</b>!',
-            'Welcome to <b>NGG SCRIMS</b>! 🔥 Need to register a team, spin the wheel, or check rankings?'
+            'Hey player! Currently <b>' + scrims.length + ' scrim(s)</b> active &amp; your balance is <b>' + escapeHtml(coins) + ' Coins</b>. What would you like to check?',
+            'Hello! Ready for today\x27s lobby? Ask me about <b>Room ID</b>, <b>Points Table</b>, <b>Prize Wallet</b>, or <b>Lucky Spin</b>!',
+            'Welcome to <b>NGG SCRIMS</b>! Need to register a team, spin the wheel, or check rankings?'
           ];
           const pick = greets[_aiGreetIdx % greets.length];
           _aiGreetIdx++;
-          return { text: pick, action: { label: '🎯 Check Live Scrims', targetId: '__none__', tab: 'scrims' } };
+          return { text: pick, action: { label: 'Check Live Scrims', targetId: '__none__', tab: 'scrims' } };
         }
 
         // 21. SMART DEFAULT FALLBACK
         return {
           text: 'I specialize in <b>NGG SCRIMS</b> esports! Try asking about:<br>• <b>Today\x27s Scrims</b> &amp; Registration<br>• <b>Room ID &amp; Password</b><br>• <b>NGG Coins</b>, <b>Lucky Spin</b> &amp; <b>Prize Wallet</b><br>• <b>Points System</b> (Free Fire / BGMI)<br><span class="text-[11px] text-zinc-400">Note: Abuse or app-code queries are strictly restricted.</span>',
-          action: { label: '⚡ Explore All Hub', targetId: 'btnOpenAllHub' }
+          action: { label: 'Explore All Hub', targetId: 'btnOpenAllHub' }
         };
       }
 
@@ -3704,7 +3731,7 @@
         aiFab.addEventListener('click', () => {
           aiModal.classList.remove('hidden');
           if (aiBox && aiBox.children.length === 0) {
-            addAiBubble('ai', 'Hello! I\x27m <b>NGG AI</b> 🤖 — your smart NGG SCRIMS assistant. Tap a quick button below or ask anything!', { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' });
+            addAiBubble('ai', 'Hello! I\x27m <b>NGG AI</b> — your smart NGG SCRIMS assistant. Tap a quick button below or ask anything!', { label: 'Open All Hub', targetId: 'btnOpenAllHub' });
           }
         });
       }
@@ -3778,7 +3805,7 @@
               '<div><b class="text-white">Email:</b> ' + escapeHtml(_se) + '</div>' +
               '<div><b class="text-white">Phone / WhatsApp:</b> ' + escapeHtml(_sp) + '</div>' +
             '</div>' + _grpHtml + _teamHtml +
-            '<div class="text-[10px] text-zinc-400">Complaints are acknowledged within 48 hours and resolved within 30 days in line with Indian E-Commerce &amp; IT Rules.</div>' +
+            '<div class="pt-1"><button id="btnRequestDataDelete" type="button" class="w-full py-2 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 hover:bg-rose-900/60 text-[11px] font-bold">Request Account / Data Deletion (DPDP Act 2023)</button></div>' + '<div class="text-[10px] text-zinc-400">Complaints are acknowledged within 48 hours and resolved within 30 days in line with Indian E-Commerce &amp; IT Rules.</div>' +
           '</div>'
         );
       }); /*END_GRIEV*/
@@ -3786,6 +3813,59 @@
       renderAll();
     })();
   
+
+  // --- v18 Forgot Password & DPDP Data Deletion ---
+  (function initV18Controls() {
+    var btnFp = document.getElementById('btnForgotPass');
+    if (btnFp) {
+      btnFp.addEventListener('click', async function() {
+        var emailEl = document.getElementById('authEmail');
+        var email = emailEl ? emailEl.value.trim() : '';
+        if (!email) {
+          email = prompt('Enter your registered email address to reset password:') || '';
+          email = email.trim();
+        }
+        if (!email) return;
+        try {
+          await fbAuth.sendPasswordResetEmail(email);
+          showToast('Password reset link sent to ' + email);
+        } catch (err) {
+          showToast('Reset error: ' + (err && err.message ? err.message : 'Check email'));
+        }
+      });
+    }
+
+    document.addEventListener('click', async function(e) {
+      var target = e.target && e.target.closest ? e.target.closest('#btnRequestDataDelete') : null;
+      if (!target) return;
+      var u = typeof currentUser !== 'undefined' ? currentUser : null;
+      var em = (u && u.email) ? u.email : (prompt('Enter the Gmail account you want deleted:') || '').trim();
+      if (!em) return;
+      if (!confirm('Submit a permanent account & data deletion request for ' + em + '?')) return;
+      var now = Date.now();
+      try {
+        if (typeof fbDb !== 'undefined' && fbDb) {
+          await fbDb.collection('ngg_security_logs').add({
+            type: 'DATA_DELETION',
+            severity: 'MEDIUM',
+            reason: 'DPDP Act 2023 Account / Data Deletion Request',
+            message: 'User requested account & data deletion for: ' + em,
+            userEmail: em,
+            userName: (u && u.displayName) || em.split('@')[0],
+            userUid: (u && u.uid) || '',
+            deviceId: typeof getDeviceFingerprint === 'function' ? getDeviceFingerprint() : 'DEV-UNKNOWN',
+            status: 'NEW',
+            ts: now,
+            timeStr: new Date(now).toLocaleString('en-IN')
+          });
+        }
+      } catch (_) {}
+      target.disabled = true;
+      target.textContent = 'Deletion Request Sent';
+      showToast('Data deletion request logged for ' + em);
+    });
+  })();
+
   // --- v16 Logo Splash Screen Auto-Dismiss ---
   (function initV16Splash() {
     var splash = document.getElementById('nggSplashScreen');
