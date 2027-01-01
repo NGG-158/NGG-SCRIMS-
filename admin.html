@@ -204,7 +204,7 @@
         <button type="button" data-tab="feed" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Feed Posts</button>
         <button type="button" data-tab="ranking" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Rankings</button>
         <button type="button" data-tab="results" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Winners &amp; MVP</button>
-        <button type="button" data-tab="bans" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Ban / Blacklist</button>
+        <button type="button" data-tab="bans" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Bans <span id="navAlertBadge" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black align-middle">0</span></button>
         <button id="tabBtnStaff" type="button" data-tab="staff" class="hidden tab-btn px-4 py-2 rounded-full text-xs font-bold bg-amber-500/20 border border-amber-500/40 text-amber-300">Boss: Staff &amp; Admins</button>
         <button id="tabBtnSettings" type="button" data-tab="settings" class="hidden tab-btn px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">Boss: Settings &amp; Backup</button>
       </div>
@@ -466,6 +466,30 @@
 
       <!-- TAB 4C: BAN / BLACKLIST -->
       <div id="pane-bans" class="pane hidden space-y-3">
+        <!-- v17 LIVE NGG AI SECURITY ALERTS -->
+        <div class="p-4 rounded-2xl bg-rose-950/25 border border-rose-500/40 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                <h3 class="text-sm font-black text-white">Live NGG AI Security Alerts</h3>
+                <span id="aiAlertCountBadge" class="px-2 py-0.5 rounded-full bg-rose-600/30 border border-rose-500/40 text-rose-300 text-[10px] font-black">0 NEW</span>
+              </div>
+              <p class="text-[11px] text-zinc-400 mt-0.5">Real-time alerts when players send abusive language or ask how the app was built.</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-alert-filter="ALL" class="ai-alert-filter px-2.5 py-1 rounded-full bg-zinc-800 text-white text-[10px] font-bold">All</button>
+              <button type="button" data-alert-filter="ABUSE" class="ai-alert-filter px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 text-[10px] font-bold">Abuse</button>
+              <button type="button" data-alert-filter="RESTRICTED_QUERY" class="ai-alert-filter px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 text-[10px] font-bold">Restricted</button>
+              <button type="button" id="btnClearReviewedAlerts" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-rose-500/40 text-rose-300 text-[10px] font-bold">Clear Done</button>
+            </div>
+          </div>
+          <div id="adminAiAlertsList" class="space-y-2 max-h-96 overflow-y-auto">
+            <div class="text-xs text-zinc-500 py-3 text-center">No AI security alerts yet.</div>
+          </div>
+        </div>
+
+
         <form id="formBan" class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex gap-2">
           <input id="banTarget" type="text" required placeholder="Enter Cheater UID or Email to Ban" class="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
           <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-bold text-xs">Ban User</button>
@@ -1582,6 +1606,123 @@
       renderAll();
     })();
   
+
+      // === v17 LIVE NGG AI SECURITY ALERTS LISTENER ===
+      let aiSecurityAlerts = [];
+      let aiAlertFilter = 'ALL';
+      let aiAlertSeenIds = new Set();
+      let aiAlertInitialLoad = true;
+
+      function updateAiAlertBadges() {
+        const newCount = aiSecurityAlerts.filter(a => a.status === 'NEW').length;
+        const navBadge = document.getElementById('navAlertBadge');
+        const cardBadge = document.getElementById('aiAlertCountBadge');
+        if (navBadge) {
+          navBadge.textContent = String(newCount);
+          navBadge.classList.toggle('hidden', newCount === 0);
+        }
+        if (cardBadge) {
+          cardBadge.textContent = newCount + ' NEW';
+        }
+      }
+
+      function renderAiAlerts() {
+        updateAiAlertBadges();
+        const box = document.getElementById('adminAiAlertsList');
+        if (!box) return;
+        const rows = aiSecurityAlerts.filter(a => aiAlertFilter === 'ALL' || a.type === aiAlertFilter);
+        if (rows.length === 0) {
+          box.innerHTML = '<div class="text-xs text-zinc-500 py-3 text-center">No matching AI alerts.</div>';
+          return;
+        }
+        box.innerHTML = rows.map(a => {
+          const isAbuse = a.type === 'ABUSE';
+          const pillCls = isAbuse ? 'bg-rose-600/20 text-rose-300 border-rose-500/40' : 'bg-amber-600/20 text-amber-300 border-amber-500/40';
+          const pillTxt = isAbuse ? 'ABUSE / GALI' : 'RESTRICTED QUERY';
+          const newRing = a.status === 'NEW' ? 'border-rose-500/60 bg-rose-950/20' : 'border-zinc-800 bg-zinc-950/70 opacity-75';
+          const banTarget = a.userEmail && !a.userEmail.startsWith('Guest') ? a.userEmail : (a.deviceId || '');
+          return (
+            '<div class="p-3 rounded-xl border ' + newRing + ' space-y-2">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<span class="px-2 py-0.5 rounded-full border text-[10px] font-black ' + pillCls + '">' + pillTxt + '</span>' +
+                  (a.status === 'NEW' ? '<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-black">NEW</span>' : '') +
+                '</div>' +
+                '<span class="text-[10px] text-zinc-500">' + escapeHtml(a.timeStr || '') + '</span>' +
+              '</div>' +
+              '<div class="text-xs text-white font-semibold bg-zinc-900/90 border border-zinc-800 rounded-lg p-2 break-words">&ldquo;' + escapeHtml(a.message || '') + '&rdquo;</div>' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400">' +
+                '<div><b class="text-zinc-200">' + escapeHtml(a.userName || 'Guest') + '</b> &bull; ' + escapeHtml(a.userEmail || 'Guest') + ' &bull; <span class="font-mono text-sky-400">' + escapeHtml(a.deviceId || '') + '</span></div>' +
+                '<div class="flex items-center gap-1.5">' +
+                  (a.status === 'NEW' ? '<button type="button" data-alert-done="' + escapeHtml(a.id) + '" class="px-2 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold">Mark Done</button>' : '') +
+                  (banTarget ? '<button type="button" data-alert-ban="' + escapeHtml(banTarget) + '" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold">Ban</button>' : '') +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        box.querySelectorAll('[data-alert-done]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.alertDone;
+            if (fbDb && id) fbDb.collection('ngg_security_logs').doc(id).update({ status: 'REVIEWED' }).catch(() => {});
+          });
+        });
+        box.querySelectorAll('[data-alert-ban]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tgt = btn.dataset.alertBan;
+            const inp = document.getElementById('banTarget');
+            if (inp) {
+              inp.value = tgt;
+              inp.focus();
+              showToast('Ready to ban: ' + tgt + ' — tap Ban User.');
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll('.ai-alert-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          aiAlertFilter = btn.dataset.alertFilter || 'ALL';
+          document.querySelectorAll('.ai-alert-filter').forEach(b => {
+            const act = b.dataset.alertFilter === aiAlertFilter;
+            b.className = act
+              ? 'ai-alert-filter px-2.5 py-1 rounded-full bg-zinc-800 text-white text-[10px] font-bold'
+              : 'ai-alert-filter px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 text-[10px] font-bold';
+          });
+          renderAiAlerts();
+        });
+      });
+
+      const btnClearAlerts = document.getElementById('btnClearReviewedAlerts');
+      if (btnClearAlerts) {
+        btnClearAlerts.addEventListener('click', () => {
+          if (!fbDb) return;
+          const doneRows = aiSecurityAlerts.filter(a => a.status !== 'NEW');
+          if (doneRows.length === 0) { showToast('No reviewed alerts to clear.'); return; }
+          doneRows.forEach(a => fbDb.collection('ngg_security_logs').doc(a.id).delete().catch(() => {}));
+          showToast('Cleared ' + doneRows.length + ' reviewed alert(s).');
+        });
+      }
+
+      if (typeof fbDb !== 'undefined' && fbDb) {
+        fbDb.collection('ngg_security_logs').orderBy('ts', 'desc').limit(50).onSnapshot((snap) => {
+          const items = [];
+          snap.forEach(doc => {
+            const d = doc.data() || {};
+            d.id = doc.id;
+            items.push(d);
+            if (!aiAlertInitialLoad && d.status === 'NEW' && !aiAlertSeenIds.has(doc.id)) {
+              showToast('⚠ AI Alert (' + (d.type === 'ABUSE' ? 'ABUSE' : 'RESTRICTED') + '): ' + (d.userName || 'Guest'));
+            }
+            aiAlertSeenIds.add(doc.id);
+          });
+          aiAlertInitialLoad = false;
+          aiSecurityAlerts = items;
+          renderAiAlerts();
+        }, () => {});
+      }
+
   // --- v16 Logo Splash Screen Auto-Dismiss ---
   (function initV16Splash() {
     var splash = document.getElementById('nggSplashScreen');

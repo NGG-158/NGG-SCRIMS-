@@ -250,6 +250,23 @@
       transform: scale(0.92);
     }
 
+
+    @keyframes nggTypingDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .ngg-typing-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #c084fc;
+      margin-right: 4px;
+      animation: nggTypingDot 1.2s infinite ease-in-out both;
+    }
+    .ngg-typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .ngg-typing-dot:nth-child(3) { animation-delay: 0.32s; margin-right: 0; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -3379,51 +3396,295 @@
         aiBox.scrollTop = aiBox.scrollHeight;
       }
 
+      // === v17 SMART NGG AI + ABUSE & RESTRICTED GUARD WITH LIVE ADMIN ALERTS ===
+      const AI_ABUSE_WORDS = [
+        'madarchod', 'maderchod', 'mc', 'bhenchod', 'behenchod', 'bc', 'bhosdike', 'bhosdi',
+        'bhosda', 'bsdk', 'chutiya', 'chutiye', 'chut', 'gandu', 'gaand', 'gand', 'randi',
+        'harami', 'haramkhor', 'hramkhor', 'kutta', 'kutti', 'kamina', 'kamine', 'saala',
+        'saali', 'suar', 'mkc', 'bkl', 'loda', 'lodu', 'lawde', 'lowde', 'lund', 'jhat',
+        'jhatu', 'chod', 'chodu', 'pikina', 'ghelchodya', 'gando', 'bavlo', 'doba', 'dobi',
+        'fuck', 'fucker', 'fucking', 'motherfucker', 'mf', 'bitch', 'asshole', 'bastard',
+        'dick', 'pussy', 'shit', 'slut', 'whore', 'idiot', 'stupid', 'trash', 'loser',
+        'bakwas', 'tere baap', 'teri maa', 'teri behn', 'bap ka'
+      ];
+
+      const AI_RESTRICTED_PATTERNS = [
+        /how\s+(?:was|is|did|to)\s+(?:this|the|ur|your)?\s*(?:app|site|website|pwa)\s*(?:made|built|created|coded|developed|work)/i,
+        /(?:kevi\s*rite|kaise|kese|kive)\s*(?:bani|banavi|banaya|banai|banvu|banavu|banaye)/i,
+        /app\s*(?:kevi\s*rite|kaise|kese|build|code|clone|copy|template|prompt|banani|banavi)/i,
+        /source\s*code|github|gitlab|repo|repository|firebase|firestore|api\s*key|secret\s*key|env\b|backend|server\.js|render\.com/i,
+        /tech\s*stack|framework|programming|coding|javascript|html\s*code|css\s*code|react|script\s*de|code\s*de/i,
+        /admin\s*(?:password|pass|login|panel\s*code|email|access)|boss\s*(?:password|pass|login)/i,
+        /hack\s*(?:app|scrim|coin|wallet|admin|room)|bypass|exploit|inspect\s*element|cheat\s*code|mod\s*apk|unlimited\s*coin/i,
+        /(?:give|send|share|batao|aap|de)\s*(?:me\s*)?(?:the\s*)?(?:prompt|code|script|api|database|password)/i,
+        /(?:same|desi|jesi|jevi)\s*app\s*(?:banani|banavi|chahiye|banana|bana)/i
+      ];
+
+      let _lastAiAlertKey = '';
+      let _lastAiAlertAt = 0;
+
+      function detectAiAbuse(text) {
+        const clean = String(text || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ');
+        const padded = ' ' + clean.replace(/\s+/g, ' ').trim() + ' ';
+        for (const w of AI_ABUSE_WORDS) {
+          if (w.includes(' ')) {
+            if (padded.includes(' ' + w + ' ')) return w;
+          } else {
+            const re = new RegExp('(?:^|\\s)' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:\\s|$)', 'i');
+            if (re.test(padded)) return w;
+          }
+        }
+        return '';
+      }
+
+      function detectAiRestricted(text) {
+        const raw = String(text || '');
+        for (const re of AI_RESTRICTED_PATTERNS) {
+          if (re.test(raw)) return re.source.slice(0, 48);
+        }
+        return '';
+      }
+
+      function reportAiSecurityAlert(type, reason, messageText) {
+        const now = Date.now();
+        const dedupKey = type + '|' + String(messageText || '').toLowerCase().slice(0, 40);
+        if (dedupKey === _lastAiAlertKey && (now - _lastAiAlertAt) < 4000) return;
+        _lastAiAlertKey = dedupKey;
+        _lastAiAlertAt = now;
+
+        const devId = typeof getDeviceFingerprint === 'function' ? getDeviceFingerprint() : 'DEV-UNKNOWN';
+        const userEmail = (currentUser && currentUser.email) ? currentUser.email : 'Guest (Not Logged In)';
+        const userName = (currentUser && (currentUser.displayName || (currentUser.email || '').split('@')[0])) || 'Guest';
+        const userUid = (currentUser && currentUser.uid) ? currentUser.uid : '';
+
+        const payload = {
+          type: type,
+          severity: type === 'ABUSE' ? 'HIGH' : 'MEDIUM',
+          reason: String(reason || '').slice(0, 120),
+          message: String(messageText || '').slice(0, 300),
+          userEmail: userEmail,
+          userName: userName,
+          userUid: userUid,
+          deviceId: devId,
+          status: 'NEW',
+          ts: now,
+          timeStr: new Date(now).toLocaleString('en-IN')
+        };
+
+        try {
+          if (typeof fbDb !== 'undefined' && fbDb) {
+            fbDb.collection('ngg_security_logs').add(payload).catch(() => {});
+          }
+        } catch (_) {}
+
+        try {
+          const prev = JSON.parse(localStorage.getItem('ngg_ai_security_alerts') || '[]');
+          prev.unshift(payload);
+          localStorage.setItem('ngg_ai_security_alerts', JSON.stringify(prev.slice(0, 30)));
+        } catch (_) {}
+      }
+
+      let _aiGreetIdx = 0;
       function nggAiReply(query) {
-        const q = String(query || '').toLowerCase();
+        const raw = String(query || '').trim();
+        const q = raw.toLowerCase();
         const scrims = Array.isArray(state.tournaments) ? state.tournaments : [];
         const coins = typeof formatCoins === 'function' ? formatCoins(getCoins()) : String(getCoins());
         const wallet = typeof getUserWalletBalance === 'function' ? getUserWalletBalance() : 0;
         const stats = typeof getMyMatchStats === 'function' ? getMyMatchStats() : { played: 0, rating: 'C' };
+        const sCfg = state.settings || {};
+        const supPhone = sCfg.supportPhone || '+91 9426673024';
+        const supEmail = sCfg.supportEmail || 'madhadpratik14@gmail.com';
 
-        if (/scrim|match|today|aaj|lobby|register|slot|join/.test(q)) {
+        // 1. STRICT ABUSE / GALI GUARD + ADMIN ALERT
+        const abusedWord = detectAiAbuse(raw);
+        if (abusedWord) {
+          reportAiSecurityAlert('ABUSE', 'Abusive / disrespectful language in NGG AI', raw);
+          return {
+            text: '<span class="text-rose-400 font-black">⚠ Warning:</span> Abusive or disrespectful language is strictly prohibited on <b>NGG SCRIMS</b>.<br>This incident has been <b>reported to the Admin</b> with your account details. Repeated violations can result in a <b>permanent ban</b>.',
+            action: { label: '🛡️ View Fair Play Rules', targetId: 'btnOpenAntiCheat' }
+          };
+        }
+
+        // 2. STRICT APP-BUILD / SOURCE / SECRET / CLONE GUARD + ADMIN ALERT
+        if (detectAiRestricted(raw)) {
+          reportAiSecurityAlert('RESTRICTED_QUERY', 'Asked about app build / code / secrets / cloning', raw);
+          return {
+            text: '<span class="text-amber-400 font-black">⛔ Access Denied:</span> I cannot share how this app is built, its source code, prompts, backend, API keys, or Admin details.<br>This restricted request has been <b>logged and reported to the Admin</b>.',
+            action: { label: '⚡ Open Esports Hub', targetId: 'btnOpenAllHub' }
+          };
+        }
+
+        // 3. LIVE SCRIMS / MATCH / REGISTER
+        if (/scrim|match|today|aaj|lobby|register|slot|join|entry|tournament|tourney/.test(q)) {
           if (scrims.length === 0) {
-            return { text: '<b>Today\x27s Scrim:</b> No active scrim is live right now. <b>8 PM / Coming Soon</b> check back soon — or join the Waiting List!', action: { label: '⏳ Open Waiting List', targetId: 'btnOpenWaitlist' } };
+            return {
+              text: '<b>Today\x27s Scrim:</b> No active scrim is live right now. Check back around <b>8 PM / Coming Soon</b> — or reserve a spot on the <b>Waiting List</b>!',
+              action: { label: '⏳ Open Waiting List', targetId: 'btnOpenWaitlist' }
+            };
           }
-          const list = scrims.slice(0, 3).map(s => '• <b>' + escapeHtml(s.title || 'Scrim') + '</b> (' + escapeHtml(s.tier || 'TIER-3') + ')').join('<br>');
-          return { text: '<b>' + scrims.length + ' Active Scrim(s) Live:</b><br>' + list, action: { label: '🎯 Open Scrims', targetId: '__none__', tab: 'scrims' } };
+          const list = scrims.slice(0, 4).map(s => '• <b>' + escapeHtml(s.title || 'Scrim') + '</b> (' + escapeHtml(s.tier || 'TIER-3') + ' • ' + escapeHtml(s.fee || 'FREE') + ')').join('<br>');
+          return {
+            text: '<b>' + scrims.length + ' Active Scrim(s) Live:</b><br>' + list + '<br><span class="text-[11px] text-zinc-400">Tap below to register your squad in 1 tap.</span>',
+            action: { label: '🎯 Open Scrims', targetId: '__none__', tab: 'scrims' }
+          };
         }
-        if (/coin|store|redeem|shop|jersey|cap|sleeve/.test(q)) {
-          return { text: 'You have <b>🪙 ' + escapeHtml(coins) + ' NGG Coins</b>! Redeem them for Free Scrim Slots, ₹10 Bonus, VIP Pass, Finger Sleeves, Cap, or an NGG Jersey.', action: { label: '🛒 Open Coin Store', targetId: 'btnOpenCoinStore' } };
+
+        // 4. COINS / STORE / REDEEM
+        if (/coin|store|redeem|shop|jersey|cap|sleeve|reward|bonus/.test(q)) {
+          return {
+            text: 'Your balance: <b>🪙 ' + escapeHtml(coins) + ' NGG Coins</b>.<br>Redeem coins for Free Scrim Slots, ₹10 Bonus, VIP Pass, Finger Sleeves, Cap, or an NGG Jersey!',
+            action: { label: '🛒 Open Coin Store', targetId: 'btnOpenCoinStore' }
+          };
         }
-        if (/spin|wheel|lucky|free/.test(q)) {
-          return { text: 'Get 1 free <b>Daily Lucky Spin</b> every day (+5 to +50 Coins / Coupon)!', action: { label: '🎡 Open Spinning Wheel', targetId: 'btnOpenSpin' } };
+
+        // 5. SPIN / LUCKY WHEEL
+        if (/spin|wheel|lucky|daily reward/.test(q)) {
+          return {
+            text: 'You get 1 free <b>Daily Lucky Spin</b> every day — win <b>+5 to +50 NGG Coins</b> or special coupons!',
+            action: { label: '🎡 Open Spinning Wheel', targetId: 'btnOpenSpin' }
+          };
         }
-        if (/room|pass|id|unlock/.test(q)) {
-          return { text: '<b>Room ID &amp; Password</b> unlocks 10–15 min before match start in <b>My Match</b> tab only for <b>VERIFIED</b> teams (with Anti-Screenshot watermark).', action: { label: '🔐 Open My Match', targetId: '__none__', tab: 'mymatch' } };
+
+        // 6. ROOM ID & PASSWORD
+        if (/room|pass|id|unlock|custom/.test(q)) {
+          return {
+            text: '<b>Room ID &amp; Password</b> unlocks <b>10–15 minutes</b> before match start inside the <b>My Match</b> tab — only for <b>VERIFIED</b> teams (protected with Anti-Screenshot watermark).',
+            action: { label: '🔐 Open My Match', targetId: '__none__', tab: 'mymatch' }
+          };
         }
-        if (/wallet|withdraw|payout|paisa|money|proof|upi/.test(q)) {
-          return { text: 'Your Prize Wallet balance: <b>₹' + wallet + '</b>. Minimum withdrawal is <b>₹10</b> (sent via UPI after 24h security review).', action: { label: '💰 Open Prize Wallet', targetId: 'btnOpenWallet' } };
+
+        // 7. WALLET / WITHDRAW / PAYOUT
+        if (/wallet|withdraw|payout|paisa|money|proof|upi|cash/.test(q)) {
+          return {
+            text: 'Prize Wallet Balance: <b>₹' + wallet + '</b>.<br>• Minimum withdrawal: <b>₹10</b> via UPI<br>• Security review hold: <b>24 hours</b><br>• Check past winner payouts inside Prize Proof.',
+            action: { label: '💰 Open Prize Wallet', targetId: 'btnOpenWallet' }
+          };
         }
-        if (/point|score|bgmi|ff|free fire|booyah|wwcd|rule|cheat|ban/.test(q)) {
-          return { text: '<b>Official Scoring:</b><br>• <b>Free Fire (12-pt):</b> #1=12, #2=9, #3=8... +1/kill<br>• <b>BGMI 2026 (10-pt):</b> #1=10, #2=6, #3=5... +1/finish<br>• Tie-break: Points → Booyah/WWCD → Kills.<br>Zero hack tolerance = Permandnt Ban!', action: { label: '🛡️ Read Anti-Cheat Rules', targetId: 'btnOpenAntiCheat' } };
+
+        // 8. POINTS SYSTEM / RULES / ANTI-CHEAT / BAN
+        if (/point|score|bgmi|ff|free fire|booyah|wwcd|rule|cheat|ban|tie|dq/.test(q)) {
+          return {
+            text: '<b>Official 2026 Scoring System:</b><br>• <b>Free Fire (12-pt):</b> #1=12, #2=9, #3=8, #4=7, #5=6... +1/kill<br>• <b>BGMI 2026 (10-pt):</b> #1=10, #2=6, #3=5, #4=4, #5=3... +1/finish<br>• <b>Tie-breaker:</b> Points → Booyah/WWCD → Kills<br><span class="text-rose-400 font-semibold">Zero hack tolerance = Permanent Device Ban.</span>',
+            action: { label: '🛡️ Read Anti-Cheat Rules', targetId: 'btnOpenAntiCheat' }
+          };
         }
-        if (/rat|badge|trust|profile|rank|tick/.test(q)) {
-          return { text: 'Your current rating: <b>' + stats.rating + '</b> (' + stats.played + ' scrims played). At 10+ scrims you earn the <b>✓ Verified Blue Tick</b> badge!', action: { label: '⭐ View Rating & Trust Score', targetId: 'btnV7Rating' } };
+
+        // 9. RATING / BLUE TICK / TRUST / RANK
+        if (/rat|badge|trust|profile|rank|tick|leaderboard|top team/.test(q)) {
+          return {
+            text: 'Your current rating: <b>' + stats.rating + '</b> (<b>' + stats.played + '</b> scrims played). Play <b>10+ scrims</b> to unlock the <b>✓ Verified Blue Tick</b> badge!',
+            action: { label: '⭐ View Rating & Trust Score', targetId: 'btnV7Rating' }
+          };
         }
-        if (/card|logo|poster|png|design/.test(q)) {
-          return { text: 'NGG Hub includes 3 built-in PNG makers: <b>Team Card</b>, <b>Logo Maker</b>, and <b>Auto Scrim Poster Maker</b>!', action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' } };
+
+        // 10. VIP BATTLE PASS
+        if (/vip|battle pass|49|priority|2x/.test(q)) {
+          return {
+            text: '<b>VIP Battle Pass (₹49 / month):</b><br>• Priority Scrim Slots<br>• Exclusive VIP Badge<br>• <b>2x NGG Coins</b> on missions &amp; events',
+            action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' }
+          };
         }
-        if (/voice|call|lobby|squad/.test(q)) {
-          return { text: 'Connect directly with your 4-player squad before the match using <b>Voice Lobby</b> (no WhatsApp call needed).', action: { label: '🎙️ Open Voice Lobby', targetId: 'btnV7Voice' } };
+
+        // 11. REFER / MISSIONS / EARN
+        if (/refer|invite|friend|mission|earn|task/.test(q)) {
+          return {
+            text: 'Earn extra coins easily:<br>• <b>Refer &amp; Earn:</b> 50-50 NGG Coins when a friend joins<br>• <b>Daily Missions:</b> Complete quick tasks inside Hub every day!',
+            action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' }
+          };
         }
-        if (/help|support|admin|whatsapp|contact|report|scam|grievance/.test(q)) {
-          return { text: 'For direct help, use <b>Live Support Chat</b> or message official WhatsApp <b>+91 9426673024</b> .', action: { label: '💬 Open Live Chat', targetId: 'btnOpenSupportChat' } };
+
+        // 12. SUNDAY MEGA BRACKET / FANTASY / PREDICTION / LFT
+        if (/sunday|mega|bracket|fantasy|predict|lft|lfp|team mate|teammate|recruit/.test(q)) {
+          return {
+            text: 'Check out <b>Sunday Mega Bracket</b> (Group A/B/C/D), <b>Fantasy Pick / 2x Prediction</b>, and the <b>LFT / LFP Board</b> to find teammates inside <b>All Hub</b>!',
+            action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' }
+          };
         }
-        if (/hi|hello|hey|kem|namaste/.test(q)) {
-          return { text: 'Hello! I\x27m <b>NGG AI</b> 🤖. Ask me about Scrims, Room ID, Coins, Wallet, Rules, or any app feature!', action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' } };
+
+        // 13. DESIGN TOOLS: TEAM CARD / LOGO / POSTER
+        if (/card|logo|poster|png|design|banner|thumbnail/.test(q)) {
+          return {
+            text: 'NGG Hub has 3 built-in HD PNG makers:<br>• <b>Team Card Maker</b><br>• <b>Squad Logo Maker</b><br>• <b>Auto Scrim Poster Maker</b>',
+            action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' }
+          };
         }
-        return { text: 'I\x27m <b>NGG AI</b>! Ask me about <b>Scrims</b>, <b>Coins</b>, <b>Room ID</b>, <b>Wallet</b>, <b>Points System</b>, <b>Lucky Spin</b>, or <b>Admin Support</b>.', action: { label: '⚡ Explore All Features', targetId: 'btnOpenAllHub' } };
+
+        // 14. VOICE LOBBY
+        if (/voice|call|mic|squad/.test(q)) {
+          return {
+            text: 'Use the built-in <b>4-Player Voice Lobby</b> to talk with your squad directly before custom matches!',
+            action: { label: '🎙️ Open Voice Lobby', targetId: 'btnV7Voice' }
+          };
+        }
+
+        // 15. INSTALL APP / PWA / THEME
+        if (/install|download|apk|home screen|theme|dark|light|color/.test(q)) {
+          return {
+            text: 'To install <b>NGG SCRIMS</b> like an app: tap Chrome menu (<b>⋮</b>) → <b>Add to Home screen / Install app</b>. Switch between <b>5 themes</b> inside All Hub!',
+            action: { label: '⚡ Open All Hub', targetId: 'btnOpenAllHub' }
+          };
+        }
+
+        // 16. LEGAL / PRIVACY / REFUND / ABOUT / GRIEVANCE
+        if (/legal|privacy|term|refund|policy|about|owner|grievance|company|north/.test(q)) {
+          return {
+            text: '<b>NGG SCRIMS</b> is operated by <b>North_ghost_gaming</b> (skill-based esports only).<br>Grievance &amp; Support: <b>' + escapeHtml(supEmail) + '</b> • <b>' + escapeHtml(supPhone) + '</b>',
+            action: { label: '💬 Open Live Chat', targetId: 'btnOpenSupportChat' }
+          };
+        }
+
+        // 17. SUPPORT / ADMIN / WHATSAPP / CONTACT / SCAM
+        if (/help|support|admin|whatsapp|contact|report|scam|issue|problem/.test(q)) {
+          return {
+            text: 'Need direct help? Open <b>Live Support Chat</b> or contact official WhatsApp <b>' + escapeHtml(supPhone) + '</b> (Email: <b>' + escapeHtml(supEmail) + '</b>).',
+            action: { label: '💬 Open Live Chat', targetId: 'btnOpenSupportChat' }
+          };
+        }
+
+        // 18. IDENTITY
+        if (/who are you|your name|what is ngg ai|tame kon|kaun ho/.test(q)) {
+          return {
+            text: 'I\x27m <b>NGG AI</b> 🤖 — the official smart esports assistant of <b>NGG SCRIMS</b>! I track live scrims, your coins, wallet, rules, and protect the community 24/7.',
+            action: { label: '🎯 View Live Scrims', targetId: '__none__', tab: 'scrims' }
+          };
+        }
+
+        // 19. THANKS / BYE
+        if (/\b(thanks|thank you|thx|ty|shukriya|aabhar|bye|gn|good night)\b/.test(q)) {
+          return {
+            text: 'You\x27re welcome! Good luck in your next match — may you get that <b>Booyah / WWCD</b>! 🏆',
+            action: { label: '🎯 Open Scrims', targetId: '__none__', tab: 'scrims' }
+          };
+        }
+
+        // 20. GREETINGS (varied so it never feels robotic!)
+        if (/^(hi|hello|hey|hii+|helo|namaste|kem\s*cho|good\s*morning|good\s*afternoon|good\s*evening|sup|yo)\b/.test(q)) {
+          const greets = [
+            'Hey player! 👋 Currently <b>' + scrims.length + ' scrim(s)</b> active &amp; your balance is <b>🪙 ' + escapeHtml(coins) + ' Coins</b>. What would you like to check?',
+            'Hello! 🤖 Ready for today\x27s lobby? Ask me about <b>Room ID</b>, <b>Points Table</b>, <b>Prize Wallet</b>, or <b>Lucky Spin</b>!',
+            'Welcome to <b>NGG SCRIMS</b>! 🔥 Need to register a team, spin the wheel, or check rankings?'
+          ];
+          const pick = greets[_aiGreetIdx % greets.length];
+          _aiGreetIdx++;
+          return { text: pick, action: { label: '🎯 Check Live Scrims', targetId: '__none__', tab: 'scrims' } };
+        }
+
+        // 21. SMART DEFAULT FALLBACK
+        return {
+          text: 'I specialize in <b>NGG SCRIMS</b> esports! Try asking about:<br>• <b>Today\x27s Scrims</b> &amp; Registration<br>• <b>Room ID &amp; Password</b><br>• <b>NGG Coins</b>, <b>Lucky Spin</b> &amp; <b>Prize Wallet</b><br>• <b>Points System</b> (Free Fire / BGMI)<br><span class="text-[11px] text-zinc-400">Note: Abuse or app-code queries are strictly restricted.</span>',
+          action: { label: '⚡ Explore All Hub', targetId: 'btnOpenAllHub' }
+        };
+      }
+
+      function showAiTyping() {
+        if (!aiBox) return null;
+        const wrap = document.createElement('div');
+        wrap.className = 'flex justify-start';
+        wrap.innerHTML = '<div class="px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-zinc-900 border border-zinc-800 flex items-center gap-1"><span class="ngg-typing-dot"></span><span class="ngg-typing-dot"></span><span class="ngg-typing-dot"></span></div>';
+        aiBox.appendChild(wrap);
+        aiBox.scrollTop = aiBox.scrollHeight;
+        return wrap;
       }
 
       function handleAiSend(raw) {
@@ -3431,10 +3692,12 @@
         if (!text) return;
         addAiBubble('user', escapeHtml(text));
         if (aiInput) aiInput.value = '';
+        const typingEl = showAiTyping();
         setTimeout(() => {
+          if (typingEl && typingEl.parentNode) typingEl.remove();
           const r = nggAiReply(text);
           addAiBubble('ai', r.text, r.action);
-        }, 250);
+        }, 380);
       }
 
       if (aiFab && aiModal) {
