@@ -424,7 +424,7 @@
           </div>
         </div>
         <div class="mt-4 rounded-2xl bg-zinc-900 border border-amber-500/40 p-4 space-y-3">
-          <h3 class="text-sm font-black text-amber-400">NGG Coins Manager (Gmail-wise Add / Remove)</h3>
+          <h3 class="text-sm font-black text-amber-400">🪙 NGG Coins Manager (Gmail-wise Add / Remove)</h3>
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
             <input id="coinEmail" type="email" placeholder="Player Gmail" class="sm:col-span-2 rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
             <input id="coinDelta" type="number" placeholder="Coins (e.g. 50)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
@@ -437,7 +437,7 @@
         </div>
 
         <div class="mt-4 rounded-2xl bg-zinc-900 border border-amber-500/30 p-4 space-y-3">
-          <h3 class="text-sm font-black text-amber-300">Redeem Store Manager (Add / Edit / Delete Items)</h3>
+          <h3 class="text-sm font-black text-amber-300">🛒 Redeem Store Manager (Add / Edit / Delete Items)</h3>
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
             <input id="rdmName" type="text" placeholder="Item Name" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
             <input id="rdmCost" type="number" min="1" placeholder="Cost (Coins)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
@@ -452,13 +452,13 @@
           </div>
         </div>
         <div class="mt-4 rounded-2xl bg-zinc-900 border border-indigo-500/40 p-4 space-y-3">
-          <h3 class="text-sm font-black text-indigo-400">Admin Analytics Dashboard (Live)</h3>
+          <h3 class="text-sm font-black text-indigo-400">📊 Admin Analytics Dashboard (Live)</h3>
           <div id="adminV7Analytics" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs"></div>
           <div id="adminV7Bars" class="space-y-1.5 pt-1 text-[10px]"></div>
         </div>
 
         <div class="mt-4 rounded-2xl bg-zinc-900 border border-violet-500/30 p-4 space-y-2.5">
-          <h3 class="text-sm font-black text-violet-400">Match Replays &amp; Highlights Manager</h3>
+          <h3 class="text-sm font-black text-violet-400">🎬 Match Replays &amp; Highlights Manager</h3>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <input id="repTitle" type="text" placeholder="Highlight Title" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
             <input id="repUrl" type="url" placeholder="YouTube / Video URL" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
@@ -468,7 +468,7 @@
         </div>
 
         <div class="mt-4 rounded-2xl bg-zinc-900 border border-emerald-500/30 p-4 space-y-2.5">
-          <h3 class="text-sm font-black text-emerald-400">Auto WhatsApp Slot Confirm &amp; Trials v2</h3>
+          <h3 class="text-sm font-black text-emerald-400">✅ Auto WhatsApp Slot Confirm &amp; Trials v2</h3>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <input id="waConfirmPhone" type="tel" placeholder="Player Phone (91...)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
             <input id="waConfirmSlot" type="number" placeholder="Slot # (e.g. 7)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
@@ -477,7 +477,7 @@
           <div id="adminTrialsList" class="space-y-1.5 pt-2 text-xs"></div>
         </div>
         <div id="adminV8SecurityCard" class="mt-4 rounded-2xl bg-zinc-900 border border-red-500/40 p-4 space-y-3">
-          <h3 class="text-sm font-black text-red-400">Security Control Center</h3>
+          <h3 class="text-sm font-black text-red-400">🔐 Security Control Center</h3>
           <div id="adminServerStatus" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-[11px] font-bold text-amber-400">Checking Render API...</div>
           <div class="flex flex-wrap gap-2">
             <button id="btnToggleMaint" type="button" class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold">Emergency Maintenance Lock: OFF</button>
@@ -499,7 +499,7 @@
         </div>
         <div id="adminSupportMgrCard" class="mt-4 rounded-2xl bg-zinc-900 border border-emerald-500/40 p-4 space-y-3">
           <div>
-            <h3 class="text-sm font-black text-emerald-400">Support Contacts &amp; Team Numbers (10+)</h3>
+            <h3 class="text-sm font-black text-emerald-400">📞 Support Contacts &amp; Team Numbers (10+)</h3>
             <p class="text-[10px] text-zinc-400">Boss Gmail (<b>madhadpratik14@gmail.com</b>) is permanently locked and cannot be changed here.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1586,7 +1586,7 @@
           .then(r => r.json())
           .then(d => {
             if (d && d.status === 'ok') {
-              srvEl.textContent = 'Backend API Live (' + (d.firebaseReady ? 'Firebase Connected' : 'Add FIREBASE_SERVICE_ACCOUNT in Render') + ')';
+              srvEl.textContent = '🟢 Backend API Live (' + (d.firebaseReady ? 'Firebase Connected' : 'Add FIREBASE_SERVICE_ACCOUNT in Render') + ')';
               srvEl.className = 'rounded-xl bg-emerald-500/10 border border-emerald-500/40 px-3 py-2 text-[11px] font-bold text-emerald-400';
             }
           })
@@ -1767,7 +1767,7 @@
             d.id = doc.id;
             items.push(d);
             if (!aiAlertInitialLoad && d.status === 'NEW' && !aiAlertSeenIds.has(doc.id)) {
-              showToast('AI Alert (' + (d.type === 'ABUSE' ? 'ABUSE' : 'RESTRICTED') + '): ' + (d.userName || 'Guest'));
+              showToast('⚠ AI Alert (' + (d.type === 'ABUSE' ? 'ABUSE' : 'RESTRICTED') + '): ' + (d.userName || 'Guest'));
             }
             aiAlertSeenIds.add(doc.id);
           });
@@ -1812,7 +1812,7 @@
               Object.assign(state, parsed);
               if (typeof saveAll === 'function') await saveAll();
               else if (typeof persistPublicData === 'function') await persistPublicData();
-              showToast('Backup restored successfully!');
+              showToast('✅ Backup restored successfully!');
               setTimeout(() => window.location.reload(), 900);
             } catch (err) {
               showToast('Failed to parse backup JSON.');
@@ -1835,13 +1835,13 @@
           .then(d => {
             if (timer) clearTimeout(timer);
             if (d && d.status === 'ok') {
-              el.textContent = 'Backend API Live (' + (d.firebaseReady ? 'Firebase Connected' : 'Add FIREBASE_SERVICE_ACCOUNT in Render') + ')';
+              el.textContent = '🟢 Backend API Live (' + (d.firebaseReady ? 'Firebase Connected' : 'Add FIREBASE_SERVICE_ACCOUNT in Render') + ')';
               el.className = 'rounded-xl bg-emerald-500/10 border border-emerald-500/40 px-3 py-2 text-[11px] font-bold text-emerald-400';
             }
           })
           .catch(() => {
             if (timer) clearTimeout(timer);
-            el.textContent = 'Backend waking up / timeout — tap Retry API';
+            el.textContent = '🟡 Backend waking up / timeout — tap Retry API';
             el.className = 'rounded-xl bg-amber-500/10 border border-amber-500/40 px-3 py-2 text-[11px] font-bold text-amber-300';
           });
       }
