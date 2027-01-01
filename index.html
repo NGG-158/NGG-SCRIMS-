@@ -59,51 +59,219 @@
     }
   </style>
 
+  <style id="v16AnimStyles">
+    html {
+      scroll-behavior: smooth;
+    }
 
-  <style id="nggAnimStyles">
-    /* Smooth global transitions */
-    * { -webkit-tap-highlight-color: transparent; }
-    button, a, select, input, textarea { transition: transform 0.18s cubic-bezier(.22,1,.36,1), opacity 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
-    button:active, a:active { transform: scale(0.96); }
-    section.active-tab, [data-tab-panel]:not(.hidden), .ngg-anim-in { animation: nggTabIn 0.32s cubic-bezier(.22,1,.36,1) both; }
-    @keyframes nggTabIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+    @keyframes nggSplashBgOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.04); visibility: hidden; }
+    }
+    @keyframes nggSplashLogoIn {
+      0% { opacity: 0; transform: scale(0.7) translateY(12px); }
+      60% { opacity: 1; transform: scale(1.06) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes nggSplashRing {
+      0%, 100% { transform: scale(0.95); opacity: 0.45; }
+      50% { transform: scale(1.18); opacity: 0.9; }
+    }
+    @keyframes nggSplashBar {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(0%); }
+    }
+
+    @keyframes nggBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes nggDrawerSlideIn {
+      from { opacity: 0.4; transform: translateX(-100%); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes nggSheetSlideUp {
+      from { opacity: 0; transform: translateY(36px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    /* Splash screen */
+    @keyframes nggModalPop {
+      from { opacity: 0; transform: scale(0.92) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes nggTabReveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes nggBubblePop {
+      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes nggToastPop {
+      from { opacity: 0; transform: translate(-50%, 18px) scale(0.92); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    @keyframes nggBannerSlideUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes nggFabFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes nggFabGlowPurple {
+      0%, 100% { box-shadow: 0 8px 22px rgba(168, 85, 247, 0.38); }
+      50% { box-shadow: 0 10px 30px rgba(168, 85, 247, 0.72), 0 0 0 6px rgba(168, 85, 247, 0.14); }
+    }
+    @keyframes nggFabGlowGreen {
+      0%, 100% { box-shadow: 0 8px 22px rgba(34, 197, 94, 0.35); }
+      50% { box-shadow: 0 10px 28px rgba(34, 197, 94, 0.65), 0 0 0 6px rgba(34, 197, 94, 0.12); }
+    }
+
+    /* Logo Splash Screen */
     #nggSplashScreen {
-      position: fixed; inset: 0; z-index: 9999;
-      background: radial-gradient(circle at center, #18181b 0%, #09090b 65%, #000 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      transition: opacity 0.55s cubic-bezier(.22,1,.36,1), transform 0.55s cubic-bezier(.22,1,.36,1), visibility 0.55s;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, rgba(220, 38, 38, 0.18), #09090b 65%);
+      backdrop-filter: blur(8px);
     }
-    #nggSplashScreen.ngg-hide { opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none; }
-    .ngg-splash-logo {
-      width: 112px; height: 112px; border-radius: 28px;
-      box-shadow: 0 0 0 0 rgba(220,38,38,0.55), 0 18px 50px rgba(0,0,0,0.8);
-      animation: nggLogoPop 0.9s cubic-bezier(.22,1,.36,1) both, nggPulseGlow 1.8s ease-in-out infinite 0.5s;
+    #nggSplashScreen.ngg-splash-hide {
+      pointer-events: none;
+      animation: nggSplashBgOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes nggLogoPop {
-      0% { opacity: 0; transform: scale(0.6) rotate(-8deg); }
-      60% { opacity: 1; transform: scale(1.08) rotate(2deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    #nggSplashScreen .ngg-splash-logo-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: nggSplashLogoIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    @keyframes nggPulseGlow {
-      0%, 100% { box-shadow: 0 0 18px rgba(56,189,248,0.35), 0 0 36px rgba(236,72,153,0.25); }
-      50% { box-shadow: 0 0 32px rgba(56,189,248,0.65), 0 0 58px rgba(236,72,153,0.55); }
+    #nggSplashScreen .ngg-splash-ring {
+      position: absolute;
+      width: 118px;
+      height: 118px;
+      border-radius: 9999px;
+      border: 2px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 32px rgba(239, 68, 68, 0.35), 0 0 60px rgba(168, 85, 247, 0.25);
+      animation: nggSplashRing 1.4s ease-in-out infinite;
     }
-    .ngg-splash-bar { width: 140px; height: 3px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; margin-top: 18px; }
-    .ngg-splash-bar > span { display: block; height: 100%; width: 45%; background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899); border-radius: 99px; animation: nggLoadBar 1.2s ease-in-out infinite; }
-    @keyframes nggLoadBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(320%); } }
+    #nggSplashScreen .ngg-splash-bar-track {
+      width: 132px;
+      height: 3px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.1);
+      margin-top: 18px;
+    }
+    #nggSplashScreen .ngg-splash-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #ef4444, #a855f7, #3b82f6);
+      animation: nggSplashBar 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Drawer Slide-In & Backdrop Fade */
+    #drawerOverlay:not(.hidden) {
+      animation: nggBackdropIn 0.24s ease both;
+    }
+    #drawerOverlay:not(.hidden) > aside {
+      animation: nggDrawerSlideIn 0.30s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+
+    /* Modals & Overlays Smooth Pop / Slide-Up */
+    #nggAiModal:not(.hidden),
+    #allHubModal:not(.hidden),
+    #trustInfoModal:not(.hidden),
+    #maintenanceOverlay:not(.hidden),
+    [id^="modal"]:not(.hidden) {
+      animation: nggBackdropIn 0.22s ease both;
+    }
+    #nggAiModal:not(.hidden) > div,
+    #allHubModal:not(.hidden) > div {
+      animation: nggSheetSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+    #trustInfoModal:not(.hidden) > div,
+    #maintenanceOverlay:not(.hidden) > div,
+    [id^="modal"]:not(.hidden) > div {
+      animation: nggModalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+
+    /* 5 Main Tabs Smooth Fade + Slide-Up */
+    #tab-home:not(.hidden),
+    #tab-scrims:not(.hidden),
+    #tab-feed:not(.hidden),
+    #tab-ranking:not(.hidden),
+    #tab-mymatch:not(.hidden) {
+      animation: nggTabReveal 0.30s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+
+    /* NGG AI Chat Bubbles Pop-In */
+    #nggAiMessages > div {
+      animation: nggBubblePop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Toast & Banners */
+    #toast:not(.hidden) {
+      animation: nggToastPop 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #pwaInstallBanner:not(.hidden),
+    #cookieConsentBanner:not(.hidden) {
+      animation: nggBannerSlideUp 0.30s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Tactile Button & Card Transitions */
+    button, a[href], input, select, textarea {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.16s ease,
+                  background-color 0.2s ease,
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
+    button:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    /* Floating Action Buttons Subtle Float & Glow */
+    #fabNggAi {
+      animation: nggFabFloat 3.2s ease-in-out infinite, nggFabGlowPurple 2.8s ease-in-out infinite;
+    }
+    #fabWhatsapp {
+      animation: nggFabFloat 3.6s ease-in-out 0.4s infinite, nggFabGlowGreen 3.0s ease-in-out infinite;
+    }
+    #fabNggAi:active, #fabWhatsapp:active {
+      transform: scale(0.92);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen pb-24 transition-colors duration-200">
-  <!-- NGG SCRIMS Splash Screen Animation -->
-  <div id="nggSplashScreen" aria-hidden="true">
-    <img src="./icon-192.png" alt="NGG SCRIMS Logo" class="ngg-splash-logo" />
-    <div style="margin-top:16px;font-weight:900;font-size:20px;letter-spacing:0.18em;color:#fff;">NGG SCRIMS</div>
-    <div style="margin-top:4px;font-size:11px;letter-spacing:0.22em;color:#a1a1aa;text-transform:uppercase;">North Ghost Gaming</div>
-    <div class="ngg-splash-bar"><span></span></div>
+  <!-- v16 Logo Splash Screen -->
+  <div id="nggSplashScreen" aria-label="NGG SCRIMS Loading">
+    <div class="ngg-splash-logo-wrap">
+      <div class="ngg-splash-ring"></div>
+      <img src="./icon-192.png" alt="NGG SCRIMS Logo" class="w-24 h-24 rounded-full object-cover shadow-2xl border-2 border-zinc-800 relative z-10" />
+    </div>
+    <h1 class="mt-5 text-xl font-black tracking-wider text-white">NGG SCRIMS</h1>
+    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-red-400 mt-1">Loading Arena...</p>
+    <div class="ngg-splash-bar-track">
+      <div class="ngg-splash-bar-fill"></div>
+    </div>
   </div>
 
 
@@ -1147,12 +1315,11 @@
         fbDb.collection('ngg_scrims_regs').onSnapshot((snap) => {
           const cloudRegs = [];
           snap.forEach(doc => cloudRegs.push({ id: doc.id, ...doc.data() }));
-          const byId = {};
-          (state.registrations || []).forEach(r => { if (r && r.id) byId[r.id] = r; });
-          cloudRegs.forEach(r => { if (r && r.id) byId[r.id] = r; });
-          state.registrations = Object.values(byId);
-          saveStateLocal();
-          renderAll();
+          if (cloudRegs.length > 0) {
+            state.registrations = cloudRegs;
+            saveStateLocal();
+            renderAll();
+          }
         });
         fbDb.collection('ngg_scrims_likes').onSnapshot((snap) => {
           const likesMap = {};
@@ -3333,84 +3500,41 @@
 
       const fGriev = document.getElementById('btnFooterGrievance');
       if (fGriev) fGriev.addEventListener('click', () => {
-        showTrustModal('Grievance Officer',
+        const _s = state.settings || {};
+        const _se = _s.supportEmail || 'madhadpratik14@gmail.com';
+        const _sp = _s.supportPhone || '+91 9426673024';
+        const _sg = _s.supportGroup || '';
+        const _teamArr = Array.isArray(_s.supportTeamPhones) ? _s.supportTeamPhones : [];
+        const _teamHtml = _teamArr.length === 0 ? '' : '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 space-y-1"><div class="text-[11px] font-bold text-emerald-400">Support Team Numbers (' + _teamArr.length + ')</div>' + _teamArr.map(t => '<div class="flex justify-between text-[11px]"><span class="text-white">' + escapeHtml(t.name || 'Support') + '</span><a href="tel:' + escapeHtml(String(t.phone || '').replace(/[^+\d]/g,'')) + '" class="text-sky-400 font-semibold">' + escapeHtml(t.phone || '') + '</a></div>').join('') + '</div>';
+        const _grpHtml = !_sg ? '' : '<div class="rounded-xl bg-zinc-900 border border-emerald-500/30 p-2.5 text-[11px]"><b class="text-emerald-400">Support Group:</b> ' + (/^https?:/i.test(_sg) ? '<a href="' + safeUrl(_sg) + '" target="_blank" rel="noopener" class="text-sky-400 underline">Join Support Group</a>' : '<span class="text-white">' + escapeHtml(_sg) + '</span>') + '</div>';
+        showTrustModal('Grievance Officer & Support Team',
           '<div class="space-y-2.5 text-xs text-zinc-300 leading-relaxed">' +
             '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 space-y-1">' +
               '<div><b class="text-white">Name:</b> NGG SCRIMS TEAM</div>' +
-              '<div><b class="text-white">Designation:</b> Grievance & Support Team</div>' +
-              '<div><b class="text-white">Email:</b> madhadpratik14@gmail.com</div>' +
-              '<div><b class="text-white">Phone / WhatsApp:</b> +91 9426673024</div>' +
-            '</div>' +
+              '<div><b class="text-white">Designation:</b> Grievance &amp; Support Team</div>' +
+              '<div><b class="text-white">Email:</b> ' + escapeHtml(_se) + '</div>' +
+              '<div><b class="text-white">Phone / WhatsApp:</b> ' + escapeHtml(_sp) + '</div>' +
+            '</div>' + _grpHtml + _teamHtml +
             '<div class="text-[10px] text-zinc-400">Complaints are acknowledged within 48 hours and resolved within 30 days in line with Indian E-Commerce &amp; IT Rules.</div>' +
           '</div>'
         );
-      });
+      }); /*END_GRIEV*/
 
       renderAll();
     })();
-  </script>
-
   
-  <script>
-    (function(){
-      // Hide splash screen smoothly
-      function hideSplash() {
-        const sp = document.getElementById('nggSplashScreen');
-        if (sp && !sp.classList.contains('ngg-hide')) {
-          sp.classList.add('ngg-hide');
-          setTimeout(() => { try { sp.remove(); } catch(e){} }, 600);
-        }
-      }
-      window.addEventListener('load', () => setTimeout(hideSplash, 900));
-      setTimeout(hideSplash, 2600);
+  // --- v16 Logo Splash Screen Auto-Dismiss ---
+  (function initV16Splash() {
+    var splash = document.getElementById('nggSplashScreen');
+    if (!splash) return;
+    function dismissSplash() {
+      if (splash.classList.contains('ngg-splash-hide')) return;
+      splash.classList.add('ngg-splash-hide');
+      setTimeout(function() { splash.remove(); }, 500);
+    }
+    setTimeout(dismissSplash, 1150);
+  })();
+</script>
 
-      // Keep Dynamic Support Email, WhatsApp, Support Group & 10+ Team Support Phones updated
-      function applyDynamicSupport() {
-        try {
-          if (typeof state === 'undefined' || !state.settings) return;
-          const wa = (state.settings.whatsapp || '919426673024').replace(/\D/g, '') || '919426673024';
-          const fab = document.getElementById('fabWhatsapp');
-          if (fab) fab.href = 'https://wa.me/' + wa + '?text=Hello%20NGG%20SCRIMS%20Team%2C%20I%20need%20help!';
-          const sgRaw = (state.settings.supportGroup || '').trim();
-          let sgBox = document.getElementById('nggTeamSupportBox');
-          const phones = Array.isArray(state.settings.teamPhones) ? state.settings.teamPhones : [];
-          const supEmail = (state.settings.supportEmail || '').trim();
-          if (sgRaw || phones.length > 0 || supEmail) {
-            if (!sgBox) {
-              const target = document.querySelector('footer') || document.body;
-              sgBox = document.createElement('div');
-              sgBox.id = 'nggTeamSupportBox';
-              sgBox.className = 'mt-4 p-4 rounded-2xl bg-zinc-900/90 border border-zinc-800 text-left max-w-xl mx-auto ngg-anim-in';
-              target.insertBefore(sgBox, target.firstChild);
-            }
-            let html = '<div class="text-xs font-bold text-emerald-400 mb-2">Official Team Support</div>';
-            if (supEmail) {
-              html += '<div class="text-[11px] text-zinc-300 mb-1">Support Email: <a class="underline text-white" href="mailto:' + encodeURIComponent(supEmail) + '">' + supEmail.replace(/[<>]/g,'') + '</a></div>';
-            }
-            if (sgRaw) {
-              const isUrl = /^https?:\/\//i.test(sgRaw);
-              const href = isUrl ? sgRaw : ('https://wa.me/' + sgRaw.replace(/\D/g,''));
-              html += '<div class="mb-2"><a href="' + href + '" target="_blank" rel="noopener" class="inline-block px-3 py-1.5 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold">Join Support Group</a></div>';
-            }
-            if (phones.length > 0) {
-              html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2">';
-              phones.forEach(line => {
-                const parts = String(line).split(':');
-                const label = parts.length > 1 ? parts[0].trim() : 'Support';
-                const num = (parts.length > 1 ? parts.slice(1).join(':') : parts[0]).replace(/\D/g,'');
-                if (num.length >= 10) {
-                  html += '<a href="https://wa.me/' + num + '" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] text-zinc-200 flex items-center justify-between hover:border-emerald-500/50"><span>' + label.replace(/[<>]/g,'') + '</span><span class="text-emerald-400 font-mono">+' + num + '</span></a>';
-                }
-              });
-              html += '</div>';
-            }
-            sgBox.innerHTML = html;
-          }
-        } catch(e){}
-      }
-      setInterval(applyDynamicSupport, 2000);
-      setTimeout(applyDynamicSupport, 600);
-    })();
-  </script>
-</body>
+  </body>
 </html>

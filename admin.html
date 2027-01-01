@@ -22,15 +22,121 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
     body { font-family: 'Inter', system-ui, sans-serif; }
   </style>
-
-    <style>
-      .pane:not(.hidden) { animation: nggFadeSlide 0.28s cubic-bezier(.22,1,.36,1) both; }
-      @keyframes nggFadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-      button, a { transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.2s ease, border-color 0.2s ease; }
-      button:active { transform: scale(0.97); }
-    </style>
-  </head>
+  <style id="v16AnimStyles">
+    html {
+      scroll-behavior: smooth;
+    }
+    @keyframes nggSplashBgOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.04); visibility: hidden; }
+    }
+    @keyframes nggSplashLogoIn {
+      0% { opacity: 0; transform: scale(0.72) translateY(12px); }
+      60% { opacity: 1; transform: scale(1.05) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes nggSplashRing {
+      0%, 100% { transform: scale(0.95); opacity: 0.45; }
+      50% { transform: scale(1.18); opacity: 0.9; }
+    }
+    @keyframes nggSplashBar {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(0%); }
+    }
+    @keyframes nggTabReveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes nggToastPop {
+      from { opacity: 0; transform: translate(-50%, 18px) scale(0.92); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    #nggSplashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, rgba(220, 38, 38, 0.2), #09090b 65%);
+      backdrop-filter: blur(8px);
+    }
+    #nggSplashScreen.ngg-splash-hide {
+      pointer-events: none;
+      animation: nggSplashBgOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #nggSplashScreen .ngg-splash-logo-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: nggSplashLogoIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #nggSplashScreen .ngg-splash-ring {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      border-radius: 9999px;
+      border: 2px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 32px rgba(239, 68, 68, 0.35);
+      animation: nggSplashRing 1.4s ease-in-out infinite;
+    }
+    #nggSplashScreen .ngg-splash-bar-track {
+      width: 132px;
+      height: 3px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.1);
+      margin-top: 18px;
+    }
+    #nggSplashScreen .ngg-splash-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #ef4444);
+      animation: nggSplashBar 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .pane:not(.hidden) {
+      animation: nggTabReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+    #toast:not(.hidden) {
+      animation: nggToastPop 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    button, a[href], input, select, textarea {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.16s ease,
+                  background-color 0.2s ease,
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
+    button:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen pb-12">
+  <!-- v16 Logo Splash Screen -->
+  <div id="nggSplashScreen" aria-label="NGG.STAFF Loading">
+    <div class="ngg-splash-logo-wrap">
+      <div class="ngg-splash-ring"></div>
+      <img src="./icon-192.png" alt="NGG SCRIMS Logo" class="w-24 h-24 rounded-full object-cover shadow-2xl border-2 border-zinc-800 relative z-10" />
+    </div>
+    <h1 class="mt-5 text-xl font-black tracking-wider text-white">NGG.STAFF</h1>
+    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-red-400 mt-1">Admin Command...</p>
+    <div class="ngg-splash-bar-track">
+      <div class="ngg-splash-bar-fill"></div>
+    </div>
+  </div>
+
 
   <!-- Top Bar -->
   <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
@@ -334,6 +440,28 @@
             <div id="adminActivityLogEl" class="space-y-1 max-h-40 overflow-y-auto text-[10px] text-zinc-400"></div>
           </div>
         </div>
+        <div id="adminSupportMgrCard" class="mt-4 rounded-2xl bg-zinc-900 border border-emerald-500/40 p-4 space-y-3">
+          <div>
+            <h3 class="text-sm font-black text-emerald-400">📞 Support Contacts &amp; Team Numbers (10+)</h3>
+            <p class="text-[10px] text-zinc-400">Boss Gmail (<b>madhadpratik14@gmail.com</b>) is permanently locked and cannot be changed here.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="supEmailInp" type="email" placeholder="Public Support Email" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <input id="supPhoneInp" type="tel" placeholder="Public Support Phone (+91...)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+            <input id="supGroupInp" type="text" placeholder="Support Group Link or Number (WhatsApp Group)" class="sm:col-span-2 rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+          </div>
+          <button id="btnSaveSupportInfo" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Save Support Info</button>
+
+          <div class="pt-3 border-t border-zinc-800 space-y-2">
+            <div class="text-[11px] font-bold text-zinc-300">Support Team Phone Numbers (Add 10+ Numbers)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="teamPhName" type="text" placeholder="Member Name (e.g. Rahul)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <input id="teamPhNum" type="tel" placeholder="Phone (+91...)" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white">
+              <button id="btnAddTeamPhone" type="button" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">+ Add Number</button>
+            </div>
+            <div id="adminTeamPhonesList" class="space-y-1.5 max-h-56 overflow-y-auto text-xs"></div>
+          </div>
+        </div>
       </div>
 
       <!-- TAB 4C: BAN / BLACKLIST -->
@@ -364,15 +492,8 @@
       <div id="pane-settings" class="pane hidden space-y-4">
         <form id="formSettings" class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-[11px] text-zinc-400 mb-1">Public Support WhatsApp (with 91)</label><input id="setWa" type="text" placeholder="919426673024" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
-            <div><label class="block text-[11px] text-zinc-400 mb-1">Public Support Email</label><input id="setSupportEmail" type="email" placeholder="support@nggscrims.com" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
-            <div><label class="block text-[11px] text-zinc-400 mb-1">Support Group (WhatsApp Link / Number)</label><input id="setSupportGroup" type="text" placeholder="https://chat.whatsapp.com/... or 91..." class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
+            <div><label class="block text-[11px] text-zinc-400 mb-1">Admin WhatsApp (with 91)</label><input id="setWa" type="text" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
             <div><label class="block text-[11px] text-zinc-400 mb-1">Admin UPI ID</label><input id="setUpi" type="text" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
-            <div class="sm:col-span-2">
-              <label class="block text-[11px] text-zinc-400 mb-1">Team Support Phone Numbers (10+ allowed, 1 per line — format: Name: 919876543210)</label>
-              <textarea id="setTeamPhones" rows="5" placeholder="Rahul (Support): 919876543210&#10;Meet (Slots): 919876543211&#10;Support Group 1: 919876543212" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white font-mono"></textarea>
-              <p class="text-[10px] text-zinc-500 mt-1">Boss account (madhadpratik14@gmail.com) stays permanently protected and locked.</p>
-            </div>
             <div class="sm:col-span-2"><label class="block text-[11px] text-zinc-400 mb-1">Top Announcement Banner Text</label><input id="setAnnouncement" type="text" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
             <div><label class="block text-[11px] text-zinc-400 mb-1">Discord URL</label><input id="setDiscord" type="url" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
             <div><label class="block text-[11px] text-zinc-400 mb-1">Instagram URL</label><input id="setInsta" type="url" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" /></div>
@@ -418,7 +539,11 @@
 
       const STORAGE_KEY = 'ngg_scrims_v2_state';
       let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
-        settings: { whatsapp: '919426673024', upi: '', qrDataUrl: '', discord: 'https://discord.com', instagram: 'https://instagram.com', youtube: 'https://youtube.com', whatsappChannel: 'https://whatsapp.com', announcement: 'Daily Scrims Live • Instant Slot Registration & Room ID in My Match' },
+        settings: { whatsapp: '919426673024',
+          supportEmail: 'madhadpratik14@gmail.com',
+          supportPhone: '+91 9426673024',
+          supportGroup: '',
+          supportTeamPhones: [], upi: '', qrDataUrl: '', discord: 'https://discord.com', instagram: 'https://instagram.com', youtube: 'https://youtube.com', whatsappChannel: 'https://whatsapp.com', announcement: 'Daily Scrims Live • Instant Slot Registration & Room ID in My Match' },
         tournaments: [],
         registrations: [],
         feed: [],
@@ -729,9 +854,6 @@
 
         // Settings
         document.getElementById('setWa').value = state.settings.whatsapp || '';
-        const _se = document.getElementById('setSupportEmail'); if (_se) _se.value = state.settings.supportEmail || '';
-        const _sg = document.getElementById('setSupportGroup'); if (_sg) _sg.value = state.settings.supportGroup || '';
-        const _tp = document.getElementById('setTeamPhones'); if (_tp) _tp.value = Array.isArray(state.settings.teamPhones) ? state.settings.teamPhones.join('\n') : (state.settings.teamPhones || '');
         document.getElementById('setUpi').value = state.settings.upi || '';
         document.getElementById('setAnnouncement').value = state.settings.announcement || '';
         document.getElementById('setDiscord').value = state.settings.discord || '';
@@ -881,14 +1003,6 @@
         e.preventDefault();
         if (!isBoss) return;
         state.settings.whatsapp = document.getElementById('setWa').value.trim();
-        const _seVal = document.getElementById('setSupportEmail');
-        if (_seVal) state.settings.supportEmail = _seVal.value.trim();
-        const _sgVal = document.getElementById('setSupportGroup');
-        if (_sgVal) state.settings.supportGroup = _sgVal.value.trim();
-        const _tpVal = document.getElementById('setTeamPhones');
-        if (_tpVal) state.settings.teamPhones = _tpVal.value.split('\n').map(x => x.trim()).filter(Boolean);
-        // Protect BOSS email permanently - never allow settings to overwrite BOSS_EMAIL
-        state.settings.bossEmail = BOSS_EMAIL;
         state.settings.upi = document.getElementById('setUpi').value.trim();
         state.settings.announcement = document.getElementById('setAnnouncement').value.trim();
         state.settings.discord = document.getElementById('setDiscord').value.trim();
@@ -1403,8 +1517,82 @@
           });
       }
 
+      
+      // === ADMIN v15: Editable Support Email / Phone / Group + 10+ Team Numbers (Boss Gmail Locked!) ===
+      function renderSupportMgr() {
+        const s = state.settings || {};
+        const eInp = document.getElementById('supEmailInp');
+        const pInp = document.getElementById('supPhoneInp');
+        const gInp = document.getElementById('supGroupInp');
+        if (eInp && !eInp.value) eInp.value = s.supportEmail || 'madhadpratik14@gmail.com';
+        if (pInp && !pInp.value) pInp.value = s.supportPhone || '+91 9426673024';
+        if (gInp && !gInp.value) gInp.value = s.supportGroup || '';
+
+        const listEl = document.getElementById('adminTeamPhonesList');
+        if (!listEl) return;
+        const arr = Array.isArray(s.supportTeamPhones) ? s.supportTeamPhones : [];
+        listEl.innerHTML = arr.length === 0
+          ? '<div class="text-[11px] text-zinc-500">No support team numbers added yet.</div>'
+          : arr.map((item, i) =>
+            '<div class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 flex items-center justify-between gap-2">' +
+              '<div><span class="font-bold text-white">' + escapeHtml(item.name || ('Member ' + (i+1))) + '</span> &bull; <span class="text-emerald-400">' + escapeHtml(item.phone || '') + '</span></div>' +
+              '<button type="button" data-del-tph="' + i + '" class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 text-[10px] font-bold">Remove</button>' +
+            '</div>'
+          ).join('');
+        listEl.querySelectorAll('[data-del-tph]').forEach(b => b.addEventListener('click', () => {
+          state.settings.supportTeamPhones.splice(Number(b.dataset.delTph), 1);
+          if (typeof logAdminAction === 'function') logAdminAction('Removed support team phone');
+          saveCloud(); renderSupportMgr(); showToast('Number removed');
+        }));
+      }
+
+      const btnSaveSup = document.getElementById('btnSaveSupportInfo');
+      if (btnSaveSup) btnSaveSup.addEventListener('click', () => {
+        if (!state.settings) state.settings = {};
+        const em = (document.getElementById('supEmailInp').value || '').trim();
+        const ph = (document.getElementById('supPhoneInp').value || '').trim();
+        const grp = (document.getElementById('supGroupInp').value || '').trim();
+        if (em) state.settings.supportEmail = em;
+        if (ph) {
+          state.settings.supportPhone = ph;
+          const digits = ph.replace(/\D/g, '');
+          if (digits.length >= 10) state.settings.whatsapp = digits;
+        }
+        state.settings.supportGroup = grp;
+        // Boss email stays permanently protected!
+        if (typeof logAdminAction === 'function') logAdminAction('Updated Support Email/Phone/Group');
+        saveCloud(); showToast('Support contact info saved! (Boss Gmail unchanged)');
+      });
+
+      const btnAddTph = document.getElementById('btnAddTeamPhone');
+      if (btnAddTph) btnAddTph.addEventListener('click', () => {
+        const name = (document.getElementById('teamPhName').value || '').trim();
+        const phone = (document.getElementById('teamPhNum').value || '').trim();
+        if (!phone) { showToast('Enter a phone number'); return; }
+        if (!state.settings) state.settings = {};
+        if (!Array.isArray(state.settings.supportTeamPhones)) state.settings.supportTeamPhones = [];
+        state.settings.supportTeamPhones.push({ name: name || ('Support #' + (state.settings.supportTeamPhones.length + 1)), phone });
+        document.getElementById('teamPhName').value = '';
+        document.getElementById('teamPhNum').value = '';
+        if (typeof logAdminAction === 'function') logAdminAction('Added support team number ' + phone);
+        saveCloud(); renderSupportMgr(); showToast('Team number added! Total: ' + state.settings.supportTeamPhones.length);
+      });
+      renderSupportMgr();
+
       renderAll();
     })();
-  </script>
+  
+  // --- v16 Logo Splash Screen Auto-Dismiss ---
+  (function initV16Splash() {
+    var splash = document.getElementById('nggSplashScreen');
+    if (!splash) return;
+    function dismissSplash() {
+      if (splash.classList.contains('ngg-splash-hide')) return;
+      splash.classList.add('ngg-splash-hide');
+      setTimeout(function() { splash.remove(); }, 500);
+    }
+    setTimeout(dismissSplash, 1150);
+  })();
+</script>
 </body>
 </html>
