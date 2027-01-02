@@ -95,7 +95,7 @@
     }
     @keyframes nggTabReveal {
       from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
+      to { opacity: 1; transform: none; }
     }
     @keyframes nggBubblePop {
       from { opacity: 0; transform: translateY(10px) scale(0.95); }
@@ -204,8 +204,7 @@
     #tab-feed:not(.hidden),
     #tab-ranking:not(.hidden),
     #tab-mymatch:not(.hidden) {
-      animation: nggTabReveal 0.30s cubic-bezier(0.22, 1, 0.36, 1) both;
-      will-change: transform, opacity;
+      animation: nggTabReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* NGG AI Chat Bubbles Pop-In */
@@ -443,135 +442,7 @@
       </div>
 
       <!-- v10 All-Features App Store / Hub Modal (keeps ALL 28 IDs active & beautifully textured!) -->
-      <div id="allHubModal" class="hidden fixed inset-0 z-[80] bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
-        <div class="w-full max-w-md max-h-[88vh] overflow-y-auto rounded-3xl bg-zinc-950 border border-zinc-800 p-4 space-y-4 shadow-2xl">
-          <div class="flex items-center justify-between sticky top-0 bg-zinc-950/95 backdrop-blur py-2 border-b border-zinc-800/80 z-10">
-            <div>
-              <h3 class="text-sm font-black text-white">NGG Hub &amp; Store</h3>
-              <p class="text-[10px] text-zinc-400">All rewards, pro tools &amp; security features</p>
-            </div>
-            <button id="btnCloseAllHub" type="button" class="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white text-sm font-bold">✕</button>
-          </div>
-          <div id="allHubInner" class="space-y-3">
-<!-- Quick Trust & Player Hub Bar -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <button id="btnOpenBanList" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-red-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-red-500/20 text-red-400"></span><div class="min-w-0"><div class="text-xs font-black text-red-400">Ban List</div>
-          <div class="text-[10px] text-zinc-400">Cheaters public list</div>
-        </div></button>
-        <button id="btnOpenPayoutProof" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400"></span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Payout Proof</div>
-          <div class="text-[10px] text-zinc-400">Prize payment proof</div>
-        </div></button>
-        <button id="btnOpenAntiCheat" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-amber-500/20 text-amber-400">🛡️</span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Anti-Cheat Rules</div>
-          <div class="text-[10px] text-zinc-400">Fair play &amp; ban rules</div>
-        </div></button>
-        <button id="btnEnablePush" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-blue-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-blue-500/20 text-blue-400"></span><div class="min-w-0"><div class="text-xs font-black text-blue-400">Scrim Alerts</div>
-          <div id="pushBtnSub" class="text-[10px] text-zinc-400">Enable notifications</div>
-        </div></button>
-      </div>
-
-      <!-- Pro Features: Prize Wallet, Team Card, Support Chat, Tournament Bracket -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <button id="btnOpenWallet" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400">💰</span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Prize Wallet</div>
-          <div id="homeWalletPreview" class="text-[10px] text-zinc-400">Balance &amp; Withdraw</div>
-        </div></button>
-        <button id="btnOpenTeamCard" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-purple-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-purple-500/20 text-purple-400"></span><div class="min-w-0"><div class="text-xs font-black text-purple-400">Team Card</div>
-          <div class="text-[10px] text-zinc-400">Share IG Story PNG</div>
-        </div></button>
-        <button id="btnOpenSupportChat" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-sky-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-sky-500/20 text-sky-400"></span><div class="min-w-0"><div class="text-xs font-black text-sky-400">Live Chat</div>
-          <div class="text-[10px] text-zinc-400">Message Admin</div>
-        </div></button>
-        <button id="btnOpenBracket" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-amber-500/20 text-amber-400"></span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Mega Bracket</div>
-          <div class="text-[10px] text-zinc-400">Group A/B/C/D</div>
-        </div></button>
-      </div>
-
       
-        <button id="btnOpenCoinStore" type="button" class="px-3 py-1.5 rounded-full bg-zinc-950 hover:bg-amber-500/20 border border-amber-500/40 text-xs font-black text-amber-400 whitespace-nowrap transition cursor-pointer">
- <span id="homeCoinsCount">0</span> Coins ›
-        </button>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <button id="btnOpenSpin" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-amber-500/20 text-amber-400">🎡</span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Lucky Spin</div>
-          <div class="text-[10px] text-zinc-400">Daily free reward</div>
-        </div></button>
-        <button id="btnOpenBattlePass" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-red-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-red-500/20 text-red-400"></span><div class="min-w-0"><div class="text-xs font-black text-red-400">Battle Pass</div>
-          <div class="text-[10px] text-zinc-400">₹49 Monthly VIP</div>
-        </div></button>
-        <button id="btnOpenLogoMaker" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-pink-500/20 text-pink-400"></span><div class="min-w-0"><div class="text-xs font-black text-pink-400">Logo Maker</div>
-          <div class="text-[10px] text-zinc-400">Custom team PNG</div>
-        </div></button>
-        <button id="btnOpenClips" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-violet-500/20 text-violet-400"></span><div class="min-w-0"><div class="text-xs font-black text-violet-400">Clip of Day</div>
-          <div class="text-[10px] text-zinc-400">15s clip &amp; vote</div>
-        </div></button>
-        <button id="btnOpenWaitlist" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-cyan-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-cyan-500/20 text-cyan-400"></span><div class="min-w-0"><div class="text-xs font-black text-cyan-400">Waiting List</div>
-          <div class="text-[10px] text-zinc-400">Auto-slot backup</div>
-        </div></button>
-        <button id="btnOpenPosterMaker" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-orange-500/20 text-orange-400"></span><div class="min-w-0"><div class="text-xs font-black text-orange-400">Auto Poster</div>
-          <div class="text-[10px] text-zinc-400">IG scrim poster</div>
-        </div></button>
-        <button id="btnOpenFantasy" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400"></span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Fantasy Pick</div>
-          <div class="text-[10px] text-zinc-400">Predict &amp; earn coins</div>
-        </div></button>
-        <button id="btnOpenSeason" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-yellow-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
-          <span class="ngg-icon-badge bg-yellow-500/20 text-yellow-400"></span><div class="min-w-0"><div class="text-xs font-black text-yellow-400">Season Hub</div>
-          <div class="text-[10px] text-zinc-400">Trophy &amp; rewards</div>
-        </div></button>
-      </div>
-
-      <!-- NGG SCRIMS v7: Language, Theme & All 20 New Features Hub -->
-      <div class="rounded-2xl bg-zinc-900 border border-red-500/30 p-3 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-xs font-black text-white">NGG SCRIMS <span id="v7VerifiedTick" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-400 text-[9px] font-bold">✓ VERIFIED</span></div>
-          <div class="flex items-center gap-1.5">
-            <select id="v7LangSelect" class="rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1 text-[10px] font-bold text-white">
-              <option value="en">EN</option>
-              <option value="gu">ગુજરાતી</option>
-              <option value="hi">हिन्दी</option>
-            </select>
-            <select id="v7ThemeSelect" class="rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1 text-[10px] font-bold text-white">
-              <option value="dark">Dark Red</option>
-              <option value="light">Light</option>
-              <option value="blue">Cyber Blue</option>
-              <option value="green">Neon Green</option>
-              <option value="gold">Royal Gold</option>
-            </select>
-          </div>
-        </div>
-        <div id="v7LangGreet" class="text-[10px] text-zinc-400">Welcome to NGG SCRIMS — Compete, Rank Up &amp; Win!</div>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <button id="btnV7Spectator" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-red-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-red-500/20 text-red-400"></span><div class="min-w-0"><div class="text-xs font-black text-red-400">Spectator Mode</div><div class="text-[10px] text-zinc-400">Live match table</div></div></button>
-        <button id="btnV7Rating" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-amber-500/20 text-amber-400"></span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Player Rating</div><div class="text-[10px] text-zinc-400">S / A / B / C rank</div></div></button>
-        <button id="btnV7Matchmaking" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400"></span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Matchmaking</div><div class="text-[10px] text-zinc-400">Fair tier lobbies</div></div></button>
-        <button id="btnV7Voice" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-sky-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-sky-500/20 text-sky-400"></span><div class="min-w-0"><div class="text-xs font-black text-sky-400">Voice Lobby</div><div class="text-[10px] text-zinc-400">4-player squad call</div></div></button>
-        <button id="btnV7Referral" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-pink-500/20 text-pink-400"></span><div class="min-w-0"><div class="text-xs font-black text-pink-400">Refer 50-50</div><div class="text-[10px] text-zinc-400">Invite &amp; earn coins</div></div></button>
-        <button id="btnV7Missions" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-yellow-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-yellow-500/20 text-yellow-400"></span><div class="min-w-0"><div class="text-xs font-black text-yellow-400">Daily Missions</div><div class="text-[10px] text-zinc-400">Play &amp; claim coins</div></div></button>
-        <button id="btnV7LFT" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-cyan-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-cyan-500/20 text-cyan-400"></span><div class="min-w-0"><div class="text-xs font-black text-cyan-400">LFT / LFP Board</div><div class="text-[10px] text-zinc-400">Find player/team</div></div></button>
-        <button id="btnV7Replays" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-violet-500/20 text-violet-400">▶</span><div class="min-w-0"><div class="text-xs font-black text-violet-400">Replays</div><div class="text-[10px] text-zinc-400">Match highlights</div></div></button>
-        <button id="btnV7H2H" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-orange-500/20 text-orange-400"></span><div class="min-w-0"><div class="text-xs font-black text-orange-400">1v1 / 4v4 H2H</div><div class="text-[10px] text-zinc-400">Challenge a team</div></div></button>
-        <button id="btnV7PredLeague" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-lime-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-lime-500/20 text-lime-400"></span><div class="min-w-0"><div class="text-xs font-black text-lime-400">Prediction 2x</div><div class="text-[10px] text-zinc-400">Sunday league</div></div></button>
-        <button id="btnV7SlotAlert" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-rose-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-rose-500/20 text-rose-400"></span><div class="min-w-0"><div class="text-xs font-black text-rose-400">Slot Sound Alert</div><div class="text-[10px] text-zinc-400">Test emergency beep</div></div></button>
-        <button id="btnV7TrialsV2" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-indigo-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-indigo-500/20 text-indigo-400"></span><div class="min-w-0"><div class="text-xs font-black text-indigo-400">NGG Trials v2</div><div class="text-[10px] text-zinc-400">Apply for main team</div></div></button>
-      </div>
-          </div>
-        </div>
       </div>
 
 
@@ -1191,6 +1062,137 @@
   <button id="fabNggAi" type="button" aria-label="Open NGG AI" class="fixed bottom-40 right-4 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-red-600 via-purple-600 to-indigo-600 hover:scale-105 text-white shadow-lg shadow-purple-600/40 border border-white/20 flex items-center justify-center text-xl transition">🤖</button>
 
   <!-- v11 NGG AI Assistant Modal -->
+
+  <div id="allHubModal" class="hidden fixed inset-0 z-[80] bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+        <div class="w-full max-w-md max-h-[88vh] overflow-y-auto rounded-3xl bg-zinc-950 border border-zinc-800 p-4 space-y-4 shadow-2xl">
+          <div class="flex items-center justify-between sticky top-0 bg-zinc-950/95 backdrop-blur py-2 border-b border-zinc-800/80 z-10">
+            <div>
+              <h3 class="text-sm font-black text-white">NGG Hub &amp; Store</h3>
+              <p class="text-[10px] text-zinc-400">All rewards, pro tools &amp; security features</p>
+            </div>
+            <button id="btnCloseAllHub" type="button" class="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white text-sm font-bold">✕</button>
+          </div>
+          <div id="allHubInner" class="space-y-3">
+<!-- Quick Trust & Player Hub Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button id="btnOpenBanList" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-red-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-red-500/20 text-red-400">🚫</span><div class="min-w-0"><div class="text-xs font-black text-red-400">Ban List</div>
+          <div class="text-[10px] text-zinc-400">Cheaters public list</div>
+        </div></button>
+        <button id="btnOpenPayoutProof" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400">✅</span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Payout Proof</div>
+          <div class="text-[10px] text-zinc-400">Prize payment proof</div>
+        </div></button>
+        <button id="btnOpenAntiCheat" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-amber-500/20 text-amber-400">🛡️</span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Anti-Cheat Rules</div>
+          <div class="text-[10px] text-zinc-400">Fair play &amp; ban rules</div>
+        </div></button>
+        <button id="btnEnablePush" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-blue-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-blue-500/20 text-blue-400">🔔</span><div class="min-w-0"><div class="text-xs font-black text-blue-400">Scrim Alerts</div>
+          <div id="pushBtnSub" class="text-[10px] text-zinc-400">Enable notifications</div>
+        </div></button>
+      </div>
+
+      <!-- Pro Features: Prize Wallet, Team Card, Support Chat, Tournament Bracket -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button id="btnOpenWallet" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400">💰</span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Prize Wallet</div>
+          <div id="homeWalletPreview" class="text-[10px] text-zinc-400">Balance &amp; Withdraw</div>
+        </div></button>
+        <button id="btnOpenTeamCard" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-purple-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-purple-500/20 text-purple-400">🪪</span><div class="min-w-0"><div class="text-xs font-black text-purple-400">Team Card</div>
+          <div class="text-[10px] text-zinc-400">Share IG Story PNG</div>
+        </div></button>
+        <button id="btnOpenSupportChat" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-sky-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-sky-500/20 text-sky-400">💬</span><div class="min-w-0"><div class="text-xs font-black text-sky-400">Live Chat</div>
+          <div class="text-[10px] text-zinc-400">Message Admin</div>
+        </div></button>
+        <button id="btnOpenBracket" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-amber-500/20 text-amber-400">🏆</span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Mega Bracket</div>
+          <div class="text-[10px] text-zinc-400">Group A/B/C/D</div>
+        </div></button>
+      </div>
+
+      
+        <button id="btnOpenCoinStore" type="button" class="px-3 py-1.5 rounded-full bg-zinc-950 hover:bg-amber-500/20 border border-amber-500/40 text-xs font-black text-amber-400 whitespace-nowrap transition cursor-pointer">
+ <span id="homeCoinsCount">0</span> Coins ›
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button id="btnOpenSpin" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-amber-500/20 text-amber-400">🎡</span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Lucky Spin</div>
+          <div class="text-[10px] text-zinc-400">Daily free reward</div>
+        </div></button>
+        <button id="btnOpenBattlePass" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-red-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-red-500/20 text-red-400">👑</span><div class="min-w-0"><div class="text-xs font-black text-red-400">Battle Pass</div>
+          <div class="text-[10px] text-zinc-400">₹49 Monthly VIP</div>
+        </div></button>
+        <button id="btnOpenLogoMaker" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-pink-500/20 text-pink-400">🎨</span><div class="min-w-0"><div class="text-xs font-black text-pink-400">Logo Maker</div>
+          <div class="text-[10px] text-zinc-400">Custom team PNG</div>
+        </div></button>
+        <button id="btnOpenClips" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-violet-500/20 text-violet-400">🎬</span><div class="min-w-0"><div class="text-xs font-black text-violet-400">Clip of Day</div>
+          <div class="text-[10px] text-zinc-400">15s clip &amp; vote</div>
+        </div></button>
+        <button id="btnOpenWaitlist" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-cyan-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-cyan-500/20 text-cyan-400">⏳</span><div class="min-w-0"><div class="text-xs font-black text-cyan-400">Waiting List</div>
+          <div class="text-[10px] text-zinc-400">Auto-slot backup</div>
+        </div></button>
+        <button id="btnOpenPosterMaker" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-orange-500/20 text-orange-400">🖼️</span><div class="min-w-0"><div class="text-xs font-black text-orange-400">Auto Poster</div>
+          <div class="text-[10px] text-zinc-400">IG scrim poster</div>
+        </div></button>
+        <button id="btnOpenFantasy" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400">🔮</span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Fantasy Pick</div>
+          <div class="text-[10px] text-zinc-400">Predict &amp; earn coins</div>
+        </div></button>
+        <button id="btnOpenSeason" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-yellow-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5">
+          <span class="ngg-icon-badge bg-yellow-500/20 text-yellow-400">🏅</span><div class="min-w-0"><div class="text-xs font-black text-yellow-400">Season Hub</div>
+          <div class="text-[10px] text-zinc-400">Trophy &amp; rewards</div>
+        </div></button>
+      </div>
+
+      <!-- NGG SCRIMS v7: Language, Theme & All 20 New Features Hub -->
+      <div class="rounded-2xl bg-zinc-900 border border-red-500/30 p-3 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-black text-white">NGG SCRIMS <span id="v7VerifiedTick" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-400 text-[9px] font-bold">✓ VERIFIED</span></div>
+          <div class="flex items-center gap-1.5">
+            <select id="v7LangSelect" class="rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1 text-[10px] font-bold text-white">
+              <option value="en">EN</option>
+              <option value="gu">ગુજરાતી</option>
+              <option value="hi">हिन्दी</option>
+            </select>
+            <select id="v7ThemeSelect" class="rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1 text-[10px] font-bold text-white">
+              <option value="dark">Dark Red</option>
+              <option value="light">Light</option>
+              <option value="blue">Cyber Blue</option>
+              <option value="green">Neon Green</option>
+              <option value="gold">Royal Gold</option>
+            </select>
+          </div>
+        </div>
+        <div id="v7LangGreet" class="text-[10px] text-zinc-400">Welcome to NGG SCRIMS — Compete, Rank Up &amp; Win!</div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button id="btnV7Spectator" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-red-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-red-500/20 text-red-400">📺</span><div class="min-w-0"><div class="text-xs font-black text-red-400">Spectator Mode</div><div class="text-[10px] text-zinc-400">Live match table</div></div></button>
+        <button id="btnV7Rating" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-amber-500/20 text-amber-400">⭐</span><div class="min-w-0"><div class="text-xs font-black text-amber-400">Player Rating</div><div class="text-[10px] text-zinc-400">S / A / B / C rank</div></div></button>
+        <button id="btnV7Matchmaking" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-emerald-500/20 text-emerald-400">⚖️</span><div class="min-w-0"><div class="text-xs font-black text-emerald-400">Matchmaking</div><div class="text-[10px] text-zinc-400">Fair tier lobbies</div></div></button>
+        <button id="btnV7Voice" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-sky-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-sky-500/20 text-sky-400">🎙️</span><div class="min-w-0"><div class="text-xs font-black text-sky-400">Voice Lobby</div><div class="text-[10px] text-zinc-400">4-player squad call</div></div></button>
+        <button id="btnV7Referral" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-pink-500/20 text-pink-400">🎁</span><div class="min-w-0"><div class="text-xs font-black text-pink-400">Refer 50-50</div><div class="text-[10px] text-zinc-400">Invite &amp; earn coins</div></div></button>
+        <button id="btnV7Missions" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-yellow-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-yellow-500/20 text-yellow-400">🎯</span><div class="min-w-0"><div class="text-xs font-black text-yellow-400">Daily Missions</div><div class="text-[10px] text-zinc-400">Play &amp; claim coins</div></div></button>
+        <button id="btnV7LFT" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-cyan-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-cyan-500/20 text-cyan-400">🤝</span><div class="min-w-0"><div class="text-xs font-black text-cyan-400">LFT / LFP Board</div><div class="text-[10px] text-zinc-400">Find player/team</div></div></button>
+        <button id="btnV7Replays" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-violet-500/20 text-violet-400">▶️</span><div class="min-w-0"><div class="text-xs font-black text-violet-400">Replays</div><div class="text-[10px] text-zinc-400">Match highlights</div></div></button>
+        <button id="btnV7H2H" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-orange-500/20 text-orange-400">⚔️</span><div class="min-w-0"><div class="text-xs font-black text-orange-400">1v1 / 4v4 H2H</div><div class="text-[10px] text-zinc-400">Challenge a team</div></div></button>
+        <button id="btnV7PredLeague" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-lime-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-lime-500/20 text-lime-400">📈</span><div class="min-w-0"><div class="text-xs font-black text-lime-400">Prediction 2x</div><div class="text-[10px] text-zinc-400">Sunday league</div></div></button>
+        <button id="btnV7SlotAlert" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-rose-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-rose-500/20 text-rose-400">🚨</span><div class="min-w-0"><div class="text-xs font-black text-rose-400">Slot Sound Alert</div><div class="text-[10px] text-zinc-400">Test emergency beep</div></div></button>
+        <button id="btnV7TrialsV2" type="button" class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-indigo-500/50 p-3 text-left transition ngg-card-tex flex items-center gap-2.5"><span class="ngg-icon-badge bg-indigo-500/20 text-indigo-400">🔥</span><div class="min-w-0"><div class="text-xs font-black text-indigo-400">NGG Trials v2</div><div class="text-[10px] text-zinc-400">Apply for main team</div></div></button>
+      </div>
+          </div>
+        </div>
+
   <div id="nggAiModal" class="hidden fixed inset-0 z-[95] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
     <div class="w-full max-w-md h-[78vh] flex flex-col rounded-3xl bg-zinc-950 border border-purple-500/40 shadow-2xl overflow-hidden">
       <div class="p-3.5 bg-gradient-to-r from-red-950/70 via-purple-950/60 to-zinc-950 border-b border-zinc-800 flex items-center justify-between">
