@@ -350,6 +350,7 @@
           <button type="button" data-jump-text="Redeem Store" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] font-bold text-zinc-200 shrink-0">Store</button>
           <button type="button" data-jump-text="Analytics Dashboard" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] font-bold text-zinc-200 shrink-0">Analytics</button>
           <button type="button" data-jump-text="Security Control Center" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] font-bold text-zinc-200 shrink-0">Security</button>
+          <button type="button" data-jump-text="VIP Battle Pass" class="px-2.5 py-1 rounded-full bg-amber-950/70 border border-amber-500/50 text-[10px] font-bold text-amber-300 shrink-0">VIP Pass</button>
           <button type="button" data-jump-text="Support Contacts" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[10px] font-bold text-zinc-200 shrink-0">Contacts</button>
         </div>
 
@@ -522,6 +523,24 @@
       </div>
 
       <!-- TAB 4C: BAN / BLACKLIST -->
+        <!-- v23 VIP BATTLE PASS & GOLDEN BADGE MANAGER -->
+        <div class="p-4 rounded-2xl bg-amber-950/20 border border-amber-500/40 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-black text-amber-300">👑 VIP Battle Pass Manager</h3>
+              <p class="text-[11px] text-zinc-400">Give Golden VIP Badge + 2x Spin Coins to ₹49 pass buyers (30 days).</p>
+            </div>
+            <span id="vipActiveCount" class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-black">0 Active</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="vipEmailInput" type="email" placeholder="Buyer Gmail (e.g. player@gmail.com)" class="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white" />
+            <button id="btnGiveVip" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs shrink-0">Give VIP (30 Days)</button>
+          </div>
+          <div id="adminVipList" class="space-y-1.5 max-h-60 overflow-y-auto">
+            <div class="text-xs text-zinc-500 py-2 text-center">No active VIP members yet.</div>
+          </div>
+        </div>
+
       <div id="pane-bans" class="pane hidden space-y-3">
         <!-- v17 LIVE NGG AI SECURITY ALERTS -->
         <div class="p-4 rounded-2xl bg-rose-950/25 border border-rose-500/40 space-y-3">
@@ -683,6 +702,7 @@
             rankings: state.rankings,
             banned: state.banned,
             results: state.results,
+            vipMembers: Array.isArray(state.vipMembers) ? state.vipMembers : [],
             updatedAt: Date.now()
           };
           if (isBoss) {
@@ -705,6 +725,8 @@
             if (Array.isArray(d.admins)) state.admins = d.admins;
             if (Array.isArray(d.banned)) state.banned = d.banned;
             if (Array.isArray(d.results)) state.results = d.results;
+            if (Array.isArray(d.vipMembers)) state.vipMembers = d.vipMembers;
+            if (typeof renderAdminVipList === 'function') renderAdminVipList();
             evaluateAccess();
             renderAll();
           }
@@ -1862,6 +1884,89 @@
           }
         });
       });
+
+
+      // === v23 ADMIN: 1-TAP VIP BATTLE PASS & BADGE MANAGER ===
+      if (!Array.isArray(state.vipMembers)) state.vipMembers = [];
+
+      function renderAdminVipList() {
+        const box = document.getElementById('adminVipList');
+        const cnt = document.getElementById('vipActiveCount');
+        if (!box) return;
+        const now = Date.now();
+        const list = (Array.isArray(state.vipMembers) ? state.vipMembers : []).filter(v => v && v.email);
+        const active = list.filter(v => Number(v.expiryTs || 0) > now);
+        if (cnt) cnt.textContent = active.length + ' Active';
+        if (list.length === 0) {
+          box.innerHTML = '<div class="text-xs text-zinc-500 py-2 text-center">No active VIP members yet.</div>';
+          return;
+        }
+        box.innerHTML = list.map(v => {
+          const isAct = Number(v.expiryTs || 0) > now;
+          const expTxt = v.expiryTs ? new Date(Number(v.expiryTs)).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+          return '<div class="p-2.5 rounded-xl bg-zinc-950 border ' + (isAct ? 'border-amber-500/40' : 'border-zinc-800 opacity-60') + ' flex flex-wrap items-center justify-between gap-2">' +
+            '<div class="min-w-0">' +
+              '<div class="text-xs font-bold text-white flex items-center gap-1.5">' + escapeHtml(v.email) +
+                (isAct ? ' <span class="px-1.5 py-0.5 rounded bg-amber-500 text-zinc-950 text-[9px] font-black">VIP</span>' : ' <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 text-[9px] font-bold">EXPIRED</span>') +
+              '</div>' +
+              '<div class="text-[10px] text-zinc-400">Expires: ' + escapeHtml(expTxt) + '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5">' +
+              '<button type="button" data-vip-ext="' + escapeHtml(v.email) + '" class="px-2 py-1 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-bold">+30d</button>' +
+              '<button type="button" data-vip-del="' + escapeHtml(v.email) + '" class="px-2 py-1 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold">Remove</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        box.querySelectorAll('[data-vip-ext]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const em = btn.dataset.vipExt.toLowerCase();
+            const item = state.vipMembers.find(x => (x.email || '').toLowerCase() === em);
+            if (!item) return;
+            const base = Math.max(Date.now(), Number(item.expiryTs || 0));
+            item.expiryTs = base + 30 * 86400000;
+            if (typeof persist === 'function') await persist();
+            else if (fbDb) await fbDb.collection('ngg_scrims').doc('public_data').set({ vipMembers: state.vipMembers, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+            renderAdminVipList();
+            showToast('Extended VIP +30 days for ' + em);
+          });
+        });
+
+        box.querySelectorAll('[data-vip-del]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const em = btn.dataset.vipDel.toLowerCase();
+            state.vipMembers = state.vipMembers.filter(x => (x.email || '').toLowerCase() !== em);
+            if (typeof persist === 'function') await persist();
+            else if (fbDb) await fbDb.collection('ngg_scrims').doc('public_data').set({ vipMembers: state.vipMembers, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+            renderAdminVipList();
+            showToast('Removed VIP for ' + em);
+          });
+        });
+      }
+
+      const btnGiveVip = document.getElementById('btnGiveVip');
+      if (btnGiveVip) {
+        btnGiveVip.addEventListener('click', async () => {
+          const inp = document.getElementById('vipEmailInput');
+          const em = (inp ? inp.value : '').trim().toLowerCase();
+          if (!em || !em.includes('@')) { showToast('Enter a valid Gmail address.'); return; }
+          if (!Array.isArray(state.vipMembers)) state.vipMembers = [];
+          const existing = state.vipMembers.find(x => (x.email || '').toLowerCase() === em);
+          const exp = Math.max(Date.now(), existing ? Number(existing.expiryTs || 0) : 0) + 30 * 86400000;
+          if (existing) {
+            existing.expiryTs = exp;
+          } else {
+            state.vipMembers.unshift({ email: em, expiryTs: exp, addedAt: Date.now() });
+          }
+          if (fbDb) {
+            await fbDb.collection('ngg_scrims').doc('public_data').set({ vipMembers: state.vipMembers, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+          }
+          if (inp) inp.value = '';
+          renderAdminVipList();
+          showToast('👑 VIP Badge activated (30 days) for ' + em);
+        });
+      }
+      renderAdminVipList();
 
   // --- v16 Logo Splash Screen Auto-Dismiss ---
   (function initV16Splash() {

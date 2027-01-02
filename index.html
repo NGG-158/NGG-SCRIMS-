@@ -1341,6 +1341,8 @@
             if (Array.isArray(d.rankings)) state.rankings = d.rankings;
             if (Array.isArray(d.banned)) state.banned = d.banned;
             if (Array.isArray(d.results)) state.results = d.results;
+            if (Array.isArray(d.vipMembers)) state.vipMembers = d.vipMembers;
+            if (typeof syncVipBadgeUI === 'function') syncVipBadgeUI();
             saveStateLocal();
             document.getElementById('btnFooterGrievance').addEventListener('click', openScamModal);
 
@@ -3022,51 +3024,158 @@
         );
       });
 
-      // 7. Referral Team System (50-50 Coins)
+      // 7. Referral 50-50 Coins (v23 REAL FIRESTORE TWO-WAY SYSTEM)
+      function getMyRefCode() {
+        const em = (currentUser && currentUser.email) ? currentUser.email.toLowerCase() : '';
+        if (!em) return '';
+        const h = Math.abs(em.split('').reduce((a, c) => ((a << 5) - a) + c.charCodeAt(0), 0)).toString().slice(0, 5).padStart(5, '0');
+        return 'NGG' + h;
+      }
+
+      async function syncMyReferralDoc() {
+        if (!currentUser || !currentUser.email || typeof fbDb === 'undefined' || !fbDb) return { invitedCount: 0, pendingBonusCoins: 0 };
+        const code = getMyRefCode();
+        const em = currentUser.email.toLowerCase();
+        const ref = fbDb.collection('ngg_referrals').doc(code);
+        try {
+          const doc = await ref.get();
+          if (!doc.exists) {
+            await ref.set({ code: code, email: em, uid: currentUser.uid || '', invitedCount: 0, pendingBonusCoins: 0, createdAt: Date.now() });
+            return { invitedCount: 0, pendingBonusCoins: 0 };
+          }
+          const d = doc.data() || {};
+          const bonus = Number(d.pendingBonusCoins || 0);
+          if (bonus > 0) {
+            addCoins(bonus);
+            await ref.update({ pendingBonusCoins: 0 });
+            showToast('🎁 Referral bonus collected! +' + bonus + ' NGG Coins');
+          }
+          localStorage.setItem('ngg_my_invited_count', String(Number(d.invitedCount || 0)));
+          return { invitedCount: Number(d.invitedCount || 0), pendingBonusCoins: 0 };
+        } catch (_) {
+          return { invitedCount: Number(localStorage.getItem('ngg_my_invited_count') || 0), pendingBonusCoins: 0 };
+        }
+      }
+
       const bRef = document.getElementById('btnV7Referral');
-      if (bRef) bRef.addEventListener('click', () => {
-        const myCode = 'NGG' + ((currentUser && currentUser.email) ? Math.abs(currentUser.email.split('').reduce((a,c)=>((a<<5)-a)+c.charCodeAt(0),0)).toString().slice(0,5) : '12345');
-        const used = localStorage.getItem('ngg_ref_used') === '1';
+      if (bRef) bRef.addEventListener('click', async () => {
+        if (!currentUser || !currentUser.email) { showToast('Please log in first to use Refer 50-50.'); return; }
+        const myCode = getMyRefCode();
+        const myEm = currentUser.email.toLowerCase();
+        const info = await syncMyReferralDoc();
+        let alreadyClaimed = false;
+        try {
+          if (fbDb) {
+            const cDoc = await fbDb.collection('ngg_referral_claims').doc(myEm).get();
+            alreadyClaimed = cDoc.exists;
+          }
+        } catch (_) {
+          alreadyClaimed = localStorage.getItem('ngg_ref_used') === '1';
+        }
+        const shareTxt = encodeURIComponent('Join NGG SCRIMS using my invite code ' + myCode + ' and get +50 FREE NGG Coins! https://ngg-158.github.io/NGG-SCRIMS-/');
         showTrustModal('Referral System (50-50 Coins)',
           '<div class="space-y-3">' +
-            '<div class="rounded-xl bg-zinc-900 border border-pink-500/40 p-3 text-center"><div class="text-[10px] text-zinc-400">Your Team Invite Code</div><div class="text-xl font-black text-pink-400 tracking-widest">' + myCode + '</div></div>' +
-            '<input id="refCodeInput" type="text" placeholder="Enter Friend Team Code" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white">' +
-            '<button id="btnClaimRef" type="button" ' + (used ? 'disabled' : '') + ' class="w-full py-2.5 rounded-full ' + (used ? 'bg-zinc-800 text-zinc-500' : 'bg-pink-600 hover:bg-pink-500 text-white') + ' text-xs font-black">' + (used ? 'Referral Claimed ✓' : 'Claim +50 NGG Coins') + '</button>' +
+            '<div class="rounded-xl bg-zinc-900 border border-pink-500/40 p-3 text-center space-y-1.5">' +
+              '<div class="text-[10px] text-zinc-400">Your Team Invite Code</div>' +
+              '<div class="text-xl font-black text-pink-400 tracking-widest">' + myCode + '</div>' +
+              '<div class="text-[10px] text-emerald-400 font-bold">Friends Invited: ' + info.invitedCount + ' (+' + (info.invitedCount * 50) + ' Coins Earned)</div>' +
+              '<div class="flex gap-2 justify-center pt-1">' +
+                '<button id="btnCopyMyRef" type="button" class="px-3 py-1 rounded-full bg-zinc-800 border border-zinc-700 text-[10px] font-bold text-white">Copy Code</button>' +
+                '<a href="https://wa.me/?text=' + shareTxt + '" target="_blank" rel="noopener" class="px-3 py-1 rounded-full bg-emerald-600 text-[10px] font-bold text-white">Share on WhatsApp</a>' +
+              '</div>' +
+            '</div>' +
+            '<input id="refCodeInput" type="text" placeholder="Enter Friend Team Code (e.g. NGG12345)" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white uppercase">' +
+            '<button id="btnClaimRef" type="button" ' + (alreadyClaimed ? 'disabled' : '') + ' class="w-full py-2.5 rounded-full ' + (alreadyClaimed ? 'bg-zinc-800 text-zinc-500' : 'bg-pink-600 hover:bg-pink-500 text-white') + ' text-xs font-black">' + (alreadyClaimed ? 'Referral Claimed ✓' : 'Claim +50 NGG Coins (50-50)') + '</button>' +
           '</div>'
         );
+        const btnCopy = document.getElementById('btnCopyMyRef');
+        if (btnCopy) btnCopy.addEventListener('click', () => {
+          navigator.clipboard && navigator.clipboard.writeText(myCode).catch(() => {});
+          showToast('Copied invite code: ' + myCode);
+        });
         const btnC = document.getElementById('btnClaimRef');
-        if (btnC && !used) btnC.addEventListener('click', () => {
+        if (btnC && !alreadyClaimed) btnC.addEventListener('click', async () => {
           const val = (document.getElementById('refCodeInput').value || '').trim().toUpperCase();
-          if (!val || val === myCode) { showToast('Enter a valid friend team code'); return; }
-          localStorage.setItem('ngg_ref_used', '1');
-          const b = addCoins(50);
-          showToast('Referral bonus! +50 Coins (Total: ' + b + ')');
-          trustModal.classList.add('hidden');
+          if (!/^NGG\d{5}$/.test(val) || val === myCode) {
+            showToast('Enter a valid friend code (cannot use your own).');
+            return;
+          }
+          btnC.disabled = true;
+          btnC.textContent = 'Verifying...';
+          try {
+            if (!fbDb) throw new Error('Offline');
+            const targetRef = fbDb.collection('ngg_referrals').doc(val);
+            const targetDoc = await targetRef.get();
+            if (!targetDoc.exists) {
+              showToast('Invite code not found. Ask your friend to open Refer 50-50 once.');
+              btnC.disabled = false;
+              btnC.textContent = 'Claim +50 NGG Coins (50-50)';
+              return;
+            }
+            const tData = targetDoc.data() || {};
+            if ((tData.email || '').toLowerCase() === myEm) {
+              showToast('Cannot claim your own referral code.');
+              btnC.disabled = false;
+              btnC.textContent = 'Claim +50 NGG Coins (50-50)';
+              return;
+            }
+            await fbDb.collection('ngg_referral_claims').doc(myEm).set({
+              claimerEmail: myEm, code: val, inviterEmail: tData.email || '', ts: Date.now()
+            });
+            await targetRef.update({
+              invitedCount: Number(tData.invitedCount || 0) + 1,
+              pendingBonusCoins: Number(tData.pendingBonusCoins || 0) + 50
+            });
+            localStorage.setItem('ngg_ref_used', '1');
+            const b = addCoins(50);
+            showToast('🎁 50-50 Success! You & your friend both got +50 Coins (Your total: ' + b + ')');
+            trustModal.classList.add('hidden');
+          } catch (_) {
+            showToast('Could not verify code. Try again online.');
+            btnC.disabled = false;
+            btnC.textContent = 'Claim +50 NGG Coins (50-50)';
+          }
         });
       });
 
       // 8. Daily Missions
       const bMis = document.getElementById('btnV7Missions');
-      if (bMis) bMis.addEventListener('click', () => {
+      if (bMis) bMis.addEventListener('click', async () => {
         const today = new Date().toISOString().slice(0, 10);
+        const myEm = (currentUser && currentUser.email) ? currentUser.email.toLowerCase() : '';
+        const myUid = (currentUser && currentUser.uid) ? currentUser.uid : '';
+        const myVerifiedRegs = (Array.isArray(state.registrations) ? state.registrations : []).filter(r =>
+          ((myUid && r.uid === myUid) || (myEm && (r.email || '').toLowerCase() === myEm)) &&
+          String(r.status || '').toUpperCase() === 'VERIFIED'
+        ).length;
+        let invitedCount = Number(localStorage.getItem('ngg_my_invited_count') || 0);
+        if (typeof syncMyReferralDoc === 'function' && myEm) {
+          const ri = await syncMyReferralDoc();
+          invitedCount = ri.invitedCount;
+        }
+        const clipDone = localStorage.getItem('ngg_clip_submitted_' + today) === '1';
+
         const missions = [
-          { id: 'play1', title: 'Play 1 Daily Scrim', reward: 10 },
-          { id: 'inv3', title: 'Invite 3 Friends', reward: 30 },
-          { id: 'clip1', title: 'Submit 1 Clip of the Day', reward: 15 }
+          { id: 'play1', title: 'Play 1 Daily Scrim (Verified)', reward: 10, unlocked: myVerifiedRegs >= 1, prog: myVerifiedRegs + ' / 1 Verified Scrim' },
+          { id: 'inv3', title: 'Invite 3 Friends (50-50 Code)', reward: 30, unlocked: invitedCount >= 3, prog: invitedCount + ' / 3 Friends' },
+          { id: 'clip1', title: 'Submit 1 Clip of the Day', reward: 15, unlocked: clipDone, prog: clipDone ? '1 / 1 Submitted' : '0 / 1 Clip Today' }
         ];
         const html = missions.map(m => {
-          const done = localStorage.getItem('ngg_mis_' + m.id + '_' + today) === '1';
-          return '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 flex justify-between items-center">' +
-            '<div><div class="text-xs font-bold text-white">' + m.title + '</div><div class="text-[10px] text-amber-400 font-bold">+' + m.reward + ' Coins</div></div>' +
-            '<button type="button" data-mis-id="' + m.id + '" data-mis-rew="' + m.reward + '" ' + (done ? 'disabled' : '') + ' class="px-3 py-1 rounded-full text-[10px] font-bold ' + (done ? 'bg-zinc-800 text-zinc-500' : 'bg-yellow-500 text-black') + '">' + (done ? 'Claimed ✓' : 'Claim') + '</button></div>';
+          const claimed = localStorage.getItem('ngg_mis_' + m.id + '_' + today) === '1';
+          const btnTxt = claimed ? 'Claimed ✓' : (m.unlocked ? 'Claim' : 'Locked');
+          const btnCls = claimed ? 'bg-zinc-800 text-zinc-500' : (m.unlocked ? 'bg-yellow-500 hover:bg-yellow-400 text-black' : 'bg-zinc-900 border border-zinc-700 text-zinc-500');
+          return '<div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 flex justify-between items-center gap-2">' +
+            '<div><div class="text-xs font-bold text-white">' + m.title + '</div><div class="text-[10px] text-amber-400 font-bold">+' + m.reward + ' Coins <span class="text-zinc-400 font-normal">&bull; ' + m.prog + '</span></div></div>' +
+            '<button type="button" data-mis-id="' + m.id + '" data-mis-rew="' + m.reward + '" ' + ((claimed || !m.unlocked) ? 'disabled' : '') + ' class="px-3 py-1 rounded-full text-[10px] font-bold shrink-0 ' + btnCls + '">' + btnTxt + '</button></div>';
         }).join('');
-        showTrustModal('Daily Missions', '<div class="space-y-2">' + html + '</div>');
+        showTrustModal('Daily Missions (Verified)', '<div class="space-y-2">' + html + '<p class="text-[10px] text-zinc-500 text-center pt-1">Complete each real task to unlock its coin reward.</p></div>');
         trustBody.querySelectorAll('[data-mis-id]').forEach(btn => btn.addEventListener('click', () => {
+          if (btn.disabled) return;
           const id = btn.dataset.misId; const rew = Number(btn.dataset.misRew);
           localStorage.setItem('ngg_mis_' + id + '_' + today, '1');
           const bal = addCoins(rew);
           showToast('Mission claimed! +' + rew + ' Coins (Total: ' + bal + ')');
-          btn.disabled = true; btn.textContent = 'Claimed ✓'; btn.className = 'px-3 py-1 rounded-full text-[10px] font-bold bg-zinc-800 text-zinc-500';
+          btn.disabled = true; btn.textContent = 'Claimed ✓'; btn.className = 'px-3 py-1 rounded-full text-[10px] font-bold shrink-0 bg-zinc-800 text-zinc-500';
         }));
       });
 
@@ -3866,6 +3975,47 @@
       showToast('Data deletion request logged for ' + em);
     });
   })();
+
+
+  // --- v23 VIP Golden Badge UI & Live Helper ---
+  function getActiveVipInfo() {
+    if (typeof currentUser === 'undefined' || !currentUser || !currentUser.email) return null;
+    const em = currentUser.email.toLowerCase();
+    const list = (typeof state !== 'undefined' && Array.isArray(state.vipMembers)) ? state.vipMembers : [];
+    const hit = list.find(v => v && (v.email || '').toLowerCase() === em && Number(v.expiryTs || 0) > Date.now());
+    return hit || null;
+  }
+
+  function syncVipBadgeUI() {
+    const info = getActiveVipInfo();
+    const hdrBtn = document.getElementById('btnOpenAuth');
+    if (hdrBtn) {
+      const old = hdrBtn.querySelector('.ngg-vip-pill');
+      if (info && !old) {
+        const sp = document.createElement('span');
+        sp.className = 'ngg-vip-pill ml-1 px-1.5 py-0.5 rounded bg-amber-400 text-zinc-950 text-[9px] font-black align-middle';
+        sp.textContent = 'VIP';
+        hdrBtn.appendChild(sp);
+      } else if (!info && old) {
+        old.remove();
+      }
+    }
+    const drwName = document.getElementById('drawerName');
+    if (drwName) {
+      const oldD = drwName.querySelector('.ngg-vip-pill');
+      if (info && !oldD) {
+        const sp = document.createElement('span');
+        sp.className = 'ngg-vip-pill ml-1.5 px-1.5 py-0.5 rounded bg-amber-400 text-zinc-950 text-[9px] font-black align-middle';
+        sp.textContent = 'VIP';
+        drwName.appendChild(sp);
+      } else if (!info && oldD) {
+        oldD.remove();
+      }
+    }
+  }
+  window.syncVipBadgeUI = syncVipBadgeUI;
+  window.getActiveVipInfo = getActiveVipInfo;
+  setInterval(syncVipBadgeUI, 2500);
 
   // --- v16 Logo Splash Screen Auto-Dismiss ---
   (function initV16Splash() {
